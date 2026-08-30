@@ -111,6 +111,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* GLOBAL ANIMATIONS */}
+      <style>{`
+        @keyframes waveform-bar { 0%,100%{height:30%} 50%{height:100%} }
+        @keyframes record-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+        @keyframes progress-fill { 0%{width:0} 30%,70%{width:var(--fill)} 100%{width:0} }
+        @keyframes coin-float { 0%,100%{transform:translate(0,0) rotate(0)} 50%{transform:translate(var(--tx),var(--ty)) rotate(var(--tr))} }
+        @keyframes cash-pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+      `}</style>
+
       {/* HOW IT WORKS */}
       <section id="how-it-works" style={{ padding: '80px 32px', maxWidth: 1000, margin: '0 auto' }}>
         <h2 style={{
@@ -120,35 +130,171 @@ export default function HomePage() {
           How it <span style={{ fontStyle: 'italic', color: '#C9A4E8' }}>works</span>
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-          {[
-            { n: '01', title: 'Speak daily', desc: '60 seconds. One prompt. No script, no retakes. Just open the app, hit record, and riff.', label: '60 seconds / day' },
-            { n: '02', title: 'Get a detailed analysis', desc: "Every recording gets broken down — filler words, pauses, WPM, clarity, confidence. Know exactly what to fix.", label: 'Instant Feedback' },
-            { n: '03', title: 'Cash out', desc: 'Finish every day and $1/day comes back to you. 7 days → $7. 14 days → $14.', label: 'End of Challenge' },
-          ].map((s, i) => (
-            <div key={i} style={{
-              background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-              borderRadius: 24, padding: '28px', marginTop: i === 1 ? 80 : 0,
-              boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
+
+          {/* Card 1: Speak Daily */}
+          <div style={{
+            background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+            borderRadius: 24, padding: 28,
+            boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
+            display: 'flex', flexDirection: 'column', minHeight: 440,
+          }}>
+            <div style={{
+              background: 'rgba(26,23,20,0.8)', border: '1px solid rgba(245,240,232,0.05)',
+              borderRadius: 16, height: 128, display: 'flex', alignItems: 'center',
+              justifyContent: 'center', gap: 12, marginBottom: 24,
             }}>
               <div style={{
-                width: 44, height: 44, borderRadius: '50%', border: '2px solid rgba(201,164,232,0.5)',
-                background: '#1A1714', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                color: '#C9A4E8', fontSize: 16, marginBottom: 16,
-              }}>{s.n}</div>
-              <h3 style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 24, fontWeight: 700, marginBottom: 10,
-              }}>{s.title}</h3>
-              <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: 15, lineHeight: 1.6, marginBottom: 16 }}>
-                {s.desc}
-              </p>
-              <span style={{
-                fontSize: 11, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
-                letterSpacing: '0.22em', fontWeight: 600,
-              }}>{s.label}</span>
+                width: 12, height: 12, borderRadius: '50%', background: '#E85D5D',
+                animation: 'record-pulse 1.2s ease-in-out infinite',
+              }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 3, height: 32 }}>
+                {[0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64, 0.72].map((delay, i) => (
+                  <div key={i} style={{
+                    width: 3, background: '#C9A4E8', borderRadius: 3,
+                    animation: `waveform-bar 0.9s ease-in-out ${delay}s infinite`,
+                    transformOrigin: 'center',
+                  }} />
+                ))}
+              </div>
             </div>
-          ))}
+            <div style={{
+              width: 44, height: 44, borderRadius: '50%', border: '2px solid rgba(201,164,232,0.5)',
+              background: '#1A1714', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
+              color: '#C9A4E8', fontSize: 16, marginBottom: 16,
+            }}>01</div>
+            <h3 style={{
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontSize: 24, fontWeight: 700, marginBottom: 10,
+            }}>Speak daily</h3>
+            <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: 15, lineHeight: 1.6, flex: 1, marginBottom: 16 }}>
+              60 seconds. One prompt. No script, no retakes. Just open the app, hit record, and riff.
+            </p>
+            <span style={{
+              fontSize: 11, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
+              letterSpacing: '0.22em', fontWeight: 600,
+            }}>60 seconds / day</span>
+          </div>
+
+          {/* Card 2: Analysis - offset down */}
+          <div style={{
+            background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+            borderRadius: 24, padding: 28, marginTop: 80,
+            boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
+            display: 'flex', flexDirection: 'column', minHeight: 440,
+          }}>
+            <div style={{
+              background: 'rgba(26,23,20,0.8)', border: '1px solid rgba(245,240,232,0.05)',
+              borderRadius: 16, height: 128, display: 'flex', flexDirection: 'column',
+              justifyContent: 'center', gap: 10, padding: '0 20px', marginBottom: 24,
+            }}>
+              {[
+                { label: 'Clarity', color: '#C9A4E8', val: '82', fill: '82%', delay: '0s' },
+                { label: 'Confidence', color: '#F2C94C', val: '74', fill: '74%', delay: '0.25s' },
+                { label: 'Filler', color: '#60A5FA', val: '68', fill: '68%', delay: '0.5s' },
+              ].map((s, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 11 }}>
+                  <span style={{ color: 'rgba(245,240,232,0.7)', width: 68, fontWeight: 500 }}>{s.label}</span>
+                  <div style={{ flex: 1, height: 6, background: 'rgba(245,240,232,0.08)', borderRadius: 6, overflow: 'hidden' }}>
+                    <div style={{
+                      height: '100%', background: s.color, borderRadius: 6,
+                      animation: `progress-fill 3.2s ease-in-out ${s.delay} infinite`,
+                      '--fill': s.fill,
+                    } as any} />
+                  </div>
+                  <span style={{ color: '#F5F0E8', fontWeight: 700, width: 20, textAlign: 'right' as const }}>{s.val}</span>
+                </div>
+              ))}
+            </div>
+            <div style={{
+              width: 44, height: 44, borderRadius: '50%', border: '2px solid rgba(201,164,232,0.5)',
+              background: '#1A1714', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
+              color: '#C9A4E8', fontSize: 16, marginBottom: 16,
+            }}>02</div>
+            <h3 style={{
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontSize: 24, fontWeight: 700, marginBottom: 10,
+            }}>Get a detailed analysis</h3>
+            <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: 15, lineHeight: 1.6, flex: 1, marginBottom: 16 }}>
+              Every recording gets broken down — filler words, pauses, WPM, clarity, confidence. Know exactly what to fix.
+            </p>
+            <span style={{
+              fontSize: 11, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
+              letterSpacing: '0.22em', fontWeight: 600,
+            }}>Instant Feedback</span>
+          </div>
+
+          {/* Card 3: Cash Out */}
+          <div style={{
+            background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+            borderRadius: 24, padding: 28,
+            boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
+            display: 'flex', flexDirection: 'column', minHeight: 440,
+          }}>
+            <div style={{
+              background: 'rgba(26,23,20,0.8)', border: '1px solid rgba(245,240,232,0.05)',
+              borderRadius: 16, height: 128, position: 'relative', overflow: 'hidden',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24,
+            }}>
+              <div style={{
+                position: 'absolute', top: '14%', left: '18%', width: 22, height: 22,
+                borderRadius: '50%', background: '#F2C94C', color: '#1A1714', fontWeight: 700,
+                fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                border: '1px solid rgba(242,201,76,0.4)', boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                animation: 'coin-float 2.2s ease-in-out 0s infinite',
+                '--tx': '-4px', '--ty': '-6px', '--tr': '-12deg',
+              } as any}>$</div>
+              <div style={{
+                position: 'absolute', top: '58%', left: '10%', width: 18, height: 18,
+                borderRadius: '50%', background: '#F2C94C', color: '#1A1714', fontWeight: 700,
+                fontSize: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                border: '1px solid rgba(242,201,76,0.4)', boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                animation: 'coin-float 2.5s ease-in-out 0.3s infinite',
+                '--tx': '5px', '--ty': '5px', '--tr': '10deg',
+              } as any}>$</div>
+              <div style={{
+                position: 'absolute', top: '18%', right: '14%', width: 20, height: 20,
+                borderRadius: '50%', background: '#F2C94C', color: '#1A1714', fontWeight: 700,
+                fontSize: 11, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                border: '1px solid rgba(242,201,76,0.4)', boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                animation: 'coin-float 2.8s ease-in-out 0.15s infinite',
+                '--tx': '5px', '--ty': '-4px', '--tr': '14deg',
+              } as any}>$</div>
+              <div style={{
+                position: 'absolute', top: '60%', right: '20%', width: 24, height: 24,
+                borderRadius: '50%', background: '#F2C94C', color: '#1A1714', fontWeight: 700,
+                fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                border: '1px solid rgba(242,201,76,0.4)', boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                animation: 'coin-float 3.1s ease-in-out 0.45s infinite',
+                '--tx': '-5px', '--ty': '6px', '--tr': '-10deg',
+              } as any}>$</div>
+              <div style={{
+                position: 'relative', zIndex: 2, background: '#C9A4E8', color: '#1A1714',
+                fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 700, fontStyle: 'italic',
+                fontSize: 20, padding: '6px 20px', borderRadius: 50,
+                boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+                animation: 'cash-pop 2s ease-in-out infinite',
+              }}>+$7</div>
+            </div>
+            <div style={{
+              width: 44, height: 44, borderRadius: '50%', border: '2px solid rgba(201,164,232,0.5)',
+              background: '#1A1714', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
+              color: '#C9A4E8', fontSize: 16, marginBottom: 16,
+            }}>03</div>
+            <h3 style={{
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontSize: 24, fontWeight: 700, marginBottom: 10,
+            }}>Cash out</h3>
+            <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: 15, lineHeight: 1.6, flex: 1, marginBottom: 16 }}>
+              Finish every day and $1/day comes back to you. 7 days → $7. 14 days → $14.
+            </p>
+            <span style={{
+              fontSize: 11, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
+              letterSpacing: '0.22em', fontWeight: 600,
+            }}>End of Challenge</span>
+          </div>
         </div>
       </section>
 
@@ -167,7 +313,6 @@ export default function HomePage() {
           Watch the analysis unfold as the recording plays. No dashboards to dig through — feedback finds you.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'start' }}>
-          {/* Transcript */}
           <div style={{
             background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
             borderRadius: 16, padding: '28px 32px', boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
@@ -209,10 +354,8 @@ export default function HomePage() {
                 animation: 'blink 1s steps(1) infinite',
               }} />
             </div>
-            <style>{`@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}`}</style>
           </div>
 
-          {/* Scores */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {[
               { label: 'Clarity', score: 66, color: '#C9A4E8', note: 'Strong opening premise, but the middle loses shape.' },
