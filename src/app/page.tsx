@@ -1,4 +1,9 @@
 import Link from 'next/link'
+import SpeechCoachDemo from '@/components/landing/SpeechCoachDemo'
+import TopicSpinner from '@/components/landing/TopicSpinner'
+import FaqAccordion from '@/components/landing/FaqAccordion'
+import TestimonialsMasonry from '@/components/landing/TestimonialsMasonry'
+import FounderSection from '@/components/landing/FounderSection'
 
 export default function HomePage() {
   return (
@@ -22,6 +27,7 @@ export default function HomePage() {
           <a href="#how-it-works" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>How It Works</a>
           <a href="#topics" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>Topics</a>
           <a href="#feedback" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>Feedback</a>
+          <a href="#faq" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>FAQ</a>
           <Link href="/auth" style={{
             background: 'rgba(245,240,232,0.08)', border: '1px solid rgba(245,240,232,0.12)',
             borderRadius: 8, padding: '9px 20px', fontSize: 14, fontWeight: 600,
@@ -110,16 +116,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* GLOBAL ANIMATIONS */}
-      <style>{`
-        @keyframes waveform-bar { 0%,100%{height:30%} 50%{height:100%} }
-        @keyframes record-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-        @keyframes progress-fill { 0%{width:0} 30%,70%{width:var(--fill)} 100%{width:0} }
-        @keyframes coin-float { 0%,100%{transform:translate(0,0) rotate(0)} 50%{transform:translate(var(--tx),var(--ty)) rotate(var(--tr))} }
-        @keyframes cash-pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-      `}</style>
 
       {/* HOW IT WORKS */}
       <section id="how-it-works" style={{ padding: '80px 32px', maxWidth: 1000, margin: '0 auto' }}>
@@ -312,97 +308,7 @@ export default function HomePage() {
         }}>
           Watch the analysis unfold as the recording plays. No dashboards to dig through — feedback finds you.
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'start' }}>
-          <div style={{
-            background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-            borderRadius: 16, padding: '28px 32px', boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-              <span style={{
-                fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                color: '#C9A4E8', fontWeight: 600, fontSize: 14,
-              }}>Day 3 · Airplane mode</span>
-              <span style={{
-                fontSize: 10, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
-                letterSpacing: '0.2em', background: '#1A1714', padding: '4px 12px',
-                borderRadius: 20, border: '1px solid rgba(245,240,232,0.06)',
-              }}>Transcribing</span>
-            </div>
-            <div style={{ borderTop: '1px dashed rgba(245,240,232,0.06)', marginBottom: 20 }} />
-            <p style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: 32, fontWeight: 700, color: 'rgba(245,240,232,0.35)',
-              letterSpacing: 2, marginBottom: 20,
-            }}>
-              00:34 <span style={{ color: 'rgba(245,240,232,0.2)' }}>/</span> 01:00
-            </p>
-            <div style={{ fontSize: 17, lineHeight: 1.85, color: 'rgba(245,240,232,0.5)' }}>
-              So{' '}
-              <span style={{ color: '#E85D5D', fontStyle: 'italic', textDecoration: 'underline wavy #E85D5D', textUnderlineOffset: 3 }}>um</span>
-              , airplane mode is actually{' '}
-              <span style={{ color: '#F2C94C', fontStyle: 'italic' }}>kind of</span>
-              {' '}my favorite setting because it{' '}
-              <span style={{ color: '#C9A4E8', fontWeight: 700 }}>forces</span>
-              {' '}me to be present.{' '}
-              <span style={{ color: '#E85D5D', fontStyle: 'italic', textDecoration: 'underline wavy #E85D5D', textUnderlineOffset: 3 }}>Like</span>
-              , you can&apos;t reach for your phone, you can&apos;t{' '}
-              <span style={{ color: '#E85D5D', fontStyle: 'italic', textDecoration: 'underline wavy #E85D5D', textUnderlineOffset: 3 }}>you know</span>
-              {' '}scroll, and suddenly the flight becomes this{' '}
-              <span style={{
-                display: 'inline-block', width: 2, height: '1.1em',
-                background: '#C9A4E8', verticalAlign: 'text-bottom', marginLeft: 1,
-                animation: 'blink 1s steps(1) infinite',
-              }} />
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {[
-              { label: 'Clarity', score: 66, color: '#C9A4E8', note: 'Strong opening premise, but the middle loses shape.' },
-              { label: 'Filler Rate · 4 Flagged', score: 59, color: '#F2C94C', note: '"um," "like," "you know" cluster around your transitions. Replace with a half-second pause.' },
-              { label: 'Confidence', score: 54, color: '#60A5FA', note: 'Hedges ("kind of," "I guess") soften the closer.' },
-            ].map((s, i) => (
-              <div key={i} style={{
-                background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-                borderRadius: 16, padding: '20px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <span style={{
-                    fontSize: 10, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
-                    letterSpacing: '0.22em', fontWeight: 600,
-                  }}>{s.label}</span>
-                  <span style={{ fontSize: 24, fontWeight: 700, color: s.color }}>{s.score}</span>
-                </div>
-                <div style={{
-                  height: 8, background: 'rgba(245,240,232,0.06)', borderRadius: 8,
-                  overflow: 'hidden', marginBottom: 14,
-                }}>
-                  <div style={{
-                    height: '100%', width: `${s.score}%`, background: s.color, borderRadius: 8,
-                  }} />
-                </div>
-                <p style={{ fontSize: 13, color: 'rgba(245,240,232,0.45)', lineHeight: 1.5 }}>
-                  {s.note}
-                </p>
-              </div>
-            ))}
-            <div style={{
-              background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-              borderRadius: 16, padding: '20px 24px', opacity: 0.4,
-            }}>
-              <span style={{
-                fontSize: 10, color: 'rgba(245,240,232,0.3)', textTransform: 'uppercase',
-                letterSpacing: '0.22em', fontWeight: 600,
-              }}>Biggest room for improvement</span>
-              <blockquote style={{
-                borderLeft: '2px solid #C9A4E8', paddingLeft: 16, marginTop: 10,
-                fontStyle: 'italic', color: 'rgba(245,240,232,0.85)', fontSize: 14, lineHeight: 1.6,
-              }}>
-                &ldquo;Great image — &lsquo;a quiet pocket.&rsquo; Try opening with it instead of burying it in the middle.&rdquo;
-              </blockquote>
-            </div>
-          </div>
-        </div>
+        <SpeechCoachDemo />
       </section>
 
       {/* TOPICS */}
@@ -416,31 +322,7 @@ export default function HomePage() {
         <p style={{ textAlign: 'center', color: 'rgba(245,240,232,0.35)', marginBottom: 32, fontSize: 14 }}>
           7 categories · refreshed every session
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>
-          {[
-            { emoji: '🛋️', cat: 'Comfort', topic: 'A small lie I\'m glad I told.' },
-            { emoji: '💼', cat: 'Work', topic: 'The meeting that should have been an email.' },
-            { emoji: '✈️', cat: 'Travel', topic: 'Roast the middle seat on an airplane.' },
-            { emoji: '🔥', cat: 'Hot Takes', topic: 'Hustle culture is a scam.' },
-            { emoji: '📚', cat: 'Stories', topic: 'The moment I realized I was wrong.' },
-            { emoji: '🧠', cat: 'Philosophy', topic: 'Is free will an illusion?' },
-          ].map((c, i) => (
-            <div key={i} style={{
-              background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-              borderRadius: 12, padding: '16px 18px',
-            }}>
-              <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(245,240,232,0.45)' }}>
-                {c.emoji} {c.cat}
-              </span>
-              <p style={{
-                margin: '8px 0 0', fontSize: 15, fontWeight: 600,
-                color: 'rgba(245,240,232,0.7)', fontStyle: 'italic', lineHeight: 1.4,
-              }}>
-                &ldquo;{c.topic}&rdquo;
-              </p>
-            </div>
-          ))}
-        </div>
+        <TopicSpinner />
       </section>
 
       {/* TESTIMONIALS */}
@@ -451,36 +333,18 @@ export default function HomePage() {
         }}>
           See the <span style={{ fontStyle: 'italic', color: '#C9A4E8' }}>proof</span>
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
-          {[
-            { text: "By day four I stopped padding every sentence with qualifiers. By day ten I was saying things I actually believed.", name: 'Maya', color: '#C9A4E8' },
-            { text: "I can actually speak up at work now without stuttering. The daily practice changed everything.", name: 'Arjun', color: '#60A5FA' },
-            { text: "Day 1 and Day 14 are two different people. My filler words are basically gone.", name: 'Nina', color: '#A78BFA' },
-            { text: "The wheel killed my hesitation — there's nothing to prepare for, so you just go.", name: 'Jake', color: '#F2C94C' },
-            { text: "Cheaper than a speaking coach and you can do it in your pajamas.", name: 'Lauren', color: '#FB923C' },
-            { text: "I see myself speaking up more at work, sharing ideas I would've kept to myself before.", name: 'Sanjana', color: '#F472B6' },
-          ].map((q, i) => (
-            <div key={i} style={{
-              background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-              borderRadius: 16, padding: '22px', boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
-            }}>
-              <p style={{
-                fontSize: 14, color: 'rgba(245,240,232,0.65)', lineHeight: 1.6,
-                fontStyle: 'italic', marginBottom: 14,
-              }}>
-                &ldquo;{q.text}&rdquo;
-              </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{
-                  width: 34, height: 34, borderRadius: '50%', background: q.color,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 14, fontWeight: 800, color: '#1A1714',
-                }}>{q.name[0]}</div>
-                <span style={{ fontSize: 14, fontWeight: 500 }}>{q.name}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <TestimonialsMasonry />
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
+        <h2 style={{
+          fontFamily: "'Playfair Display', Georgia, serif",
+          fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 40,
+        }}>
+          Frequently asked <span style={{ fontStyle: 'italic', color: '#C9A4E8' }}>questions</span>
+        </h2>
+        <FaqAccordion />
       </section>
 
       {/* CTA */}
@@ -507,6 +371,8 @@ export default function HomePage() {
           Take your first one →
         </Link>
       </section>
+
+      <FounderSection />
 
       {/* FOOTER */}
       <footer style={{

@@ -1,0 +1,60 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextResponse } from 'next/server'
+import crypto from 'crypto'
+
+export async function POST(request: Request) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
+
+    const {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+      challengeType,
+    } = await request.json()
+
+    // Verify signature
+    const body = razorpay_order_id + '|' + razorpay_payment_id
+    const expectedSignature = crypto
+      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET!)
+      .update(body)
+      .digest('hex')
+
+    if (expectedSignature !== razorpay_signature) {
+      return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 })
+    }
+
+    // Payment verified — create the challenge
+    const days = challengeType === '7-day' ? 7 : 14
+    const startDate = new Date()
+    startDate.setDate(startDate.getDate() + 1) // starts tomorrow
+    const endDate = new Date(startDate)
+    endDate.setDate(endDate.getDate() + days)
+
+    const amount = challengeType === '7-day' ? 2000 : 3000
+
+    const { data: challenge, error } = await supabase
+      .from('challenges')
+      .insert({
+        user_id: user.id,
+        type: challengeType,
+        amount_paid: amount,
+        cashback_earned: 0,
+        start_date: startDate.toISOString().split('T')[0],
+        end_date: endDate.toISOString().split('T')[0],
+        status: 'active',
+        stripe_payment_intent: razorpay_payment_id, // reusing this column for razorpay ID
+      })
+      .select()
+      .single()
+
+    if (error) throw error
+
+    return NextResponse.json({ success: true, challenge })
+  } catch (err: any) {
+    console.error('Verification error:', err)
+    return NextResponse.json({ error: 'Payment verification failed' }, { status: 500 })
+  }
+}
