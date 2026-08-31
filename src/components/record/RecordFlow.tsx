@@ -208,7 +208,7 @@ export default function RecordFlow({
               }}>{topic.category}</span>
               <p style={{
                 fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                fontSize: 26, fontWeight: 600, color: '#F5F0E8', margin: '12px 0 0', lineHeight: 1.35,
+                fontSize: 'clamp(20px, 6vw, 26px)', fontWeight: 600, color: '#F5F0E8', margin: '12px 0 0', lineHeight: 1.35,
               }}>&ldquo;{topic.prompt}&rdquo;</p>
             </div>
 

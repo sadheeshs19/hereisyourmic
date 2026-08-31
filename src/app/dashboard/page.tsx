@@ -184,7 +184,7 @@ export default async function DashboardPage({
             background: '#242018', border: '1px solid rgba(245,240,232,0.08)',
             borderRadius: 20, padding: '24px', marginBottom: 20,
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
               <span style={{
                 fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
                 fontSize: 20, fontWeight: 700, color: '#F5F0E8',
@@ -307,9 +307,9 @@ export default async function DashboardPage({
                   <div key={r.id} style={{
                     background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
                     borderRadius: 14, padding: '16px 18px',
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
                   }}>
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <p style={{ margin: '0 0 3px', fontSize: 15, fontWeight: 600 }}>
                         {r.topic}
                       </p>
@@ -318,6 +318,7 @@ export default async function DashboardPage({
                       </p>
                     </div>
                     <div style={{
+                      flexShrink: 0,
                       background: `${scoreColor}15`, border: `1px solid ${scoreColor}35`,
                       borderRadius: 8, padding: '4px 10px',
                       fontSize: 14, fontWeight: 800, color: scoreColor,

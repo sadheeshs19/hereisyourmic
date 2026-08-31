@@ -1,7 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { sendEmail } from '@/lib/email/resend'
+import { challengeCompleteEmail, streakMilestoneEmail } from '@/lib/email/templates'
 
 const DAY_MS = 24 * 60 * 60 * 1000
+const STREAK_MILESTONES = [3, 7, 14]
 
 function toDateStr(d: Date) {
   return d.toISOString().slice(0, 10)
@@ -9,6 +12,16 @@ function toDateStr(d: Date) {
 
 function totalDaysFor(type: string) {
   return type === '14-day' ? 14 : 7
+}
+
+function computeStreak(completedDates: Set<string>, today: Date): number {
+  let cursor = new Date(today)
+  let streak = 0
+  while (completedDates.has(toDateStr(cursor))) {
+    streak++
+    cursor = new Date(cursor.getTime() - DAY_MS)
+  }
+  return streak
 }
 
 export async function POST(request: Request) {
@@ -30,12 +43,12 @@ export async function POST(request: Request) {
   const todayStr = toDateStr(new Date())
 
   // A day only "counts" toward streak/cashback once — extra takes are practice.
-  const { data: todaysRecords } = await supabase
+  const { data: existingRecords } = await supabase
     .from('daily_records')
     .select('id, completed_at')
     .eq('user_id', user.id)
 
-  const alreadyCountedToday = (todaysRecords ?? []).some((r) => toDateStr(new Date(r.completed_at)) === todayStr)
+  const alreadyCountedToday = (existingRecords ?? []).some((r) => toDateStr(new Date(r.completed_at)) === todayStr)
 
   let challenge: { id: string; type: string; status: string; start_date: string; cashback_earned: number } | null = null
   let dayNumber: number | null = null
@@ -85,18 +98,41 @@ export async function POST(request: Request) {
   }
 
   let updatedChallenge = null
+  const totalDays = challenge ? totalDaysFor(challenge.type) : 0
   const withinChallenge = challenge
     && challenge.status === 'active'
-    && dayNumber !== null && dayNumber >= 1 && dayNumber <= totalDaysFor(challenge.type)
+    && dayNumber !== null && dayNumber >= 1 && dayNumber <= totalDays
+  const isFinalDay = withinChallenge && dayNumber === totalDays
 
   if (!alreadyCountedToday && withinChallenge && challenge) {
     const { data } = await supabase
       .from('challenges')
-      .update({ cashback_earned: (challenge.cashback_earned || 0) + 100 })
+      .update({
+        cashback_earned: (challenge.cashback_earned || 0) + 100,
+        ...(isFinalDay ? { status: 'completed' } : {}),
+      })
       .eq('id', challenge.id)
       .select()
       .single()
     updatedChallenge = data
+
+    if (user.email && updatedChallenge) {
+      if (isFinalDay) {
+        const { subject, html } = challengeCompleteEmail({
+          type: challenge.type,
+          cashbackEarned: Math.floor(updatedChallenge.cashback_earned / 100),
+        })
+        void sendEmail(user.email, subject, html)
+      } else {
+        const completedDates = new Set((existingRecords ?? []).map((r) => toDateStr(new Date(r.completed_at))))
+        completedDates.add(todayStr)
+        const streak = computeStreak(completedDates, new Date())
+        if (STREAK_MILESTONES.includes(streak)) {
+          const { subject, html } = streakMilestoneEmail({ streak })
+          void sendEmail(user.email, subject, html)
+        }
+      }
+    }
   }
 
   return NextResponse.json({ success: true, record, challenge: updatedChallenge })

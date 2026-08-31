@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 import crypto from 'crypto'
+import { sendEmail } from '@/lib/email/resend'
+import { welcomeEmail } from '@/lib/email/templates'
 
 export async function POST(request: Request) {
   try {
@@ -51,6 +53,14 @@ export async function POST(request: Request) {
       .single()
 
     if (error) throw error
+
+    if (user.email) {
+      const { subject, html } = welcomeEmail({
+        type: challengeType,
+        startDate: startDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }),
+      })
+      void sendEmail(user.email, subject, html)
+    }
 
     return NextResponse.json({ success: true, challenge })
   } catch (err: any) {

@@ -24,10 +24,10 @@ export default function HomePage() {
           Here Is Your <span style={{ color: '#C9A4E8' }}>Mic</span>
         </div>
         <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
-          <a href="#how-it-works" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>How It Works</a>
-          <a href="#topics" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>Topics</a>
-          <a href="#feedback" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>Feedback</a>
-          <a href="#faq" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>FAQ</a>
+          <a href="#how-it-works" className="nav-link" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>How It Works</a>
+          <a href="#topics" className="nav-link" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>Topics</a>
+          <a href="#feedback" className="nav-link" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>Feedback</a>
+          <a href="#faq" className="nav-link" style={{ fontSize: 14, color: 'rgba(245,240,232,0.5)', textDecoration: 'none' }}>FAQ</a>
           <Link href="/auth" style={{
             background: 'rgba(245,240,232,0.08)', border: '1px solid rgba(245,240,232,0.12)',
             borderRadius: 8, padding: '9px 20px', fontSize: 14, fontWeight: 600,
@@ -82,7 +82,7 @@ export default function HomePage() {
 
       {/* DAY PROGRESSION */}
       <section style={{ padding: '16px 32px 80px', maxWidth: 900, margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, textAlign: 'center' }}>
+        <div className="day-progression-grid" style={{ textAlign: 'center' }}>
           {[
             { day: 'Day 1', topic: 'Quiet People', emoji: '😬', tags: ['Not confident', 'Rambling', 'Too many fillers'], tagColor: '#E85D5D' },
             { day: 'Day 7', topic: 'The Word "Later"', emoji: '🤔', tags: ['Better structure', 'Clearer points', 'Good flow'], tagColor: '#F2C94C' },
@@ -125,7 +125,7 @@ export default function HomePage() {
         }}>
           How it <span style={{ fontStyle: 'italic', color: '#C9A4E8' }}>works</span>
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+        <div className="how-it-works-grid">
 
           {/* Card 1: Speak Daily */}
           <div style={{
@@ -173,9 +173,9 @@ export default function HomePage() {
           </div>
 
           {/* Card 2: Analysis - offset down */}
-          <div style={{
+          <div className="how-it-works-card-offset" style={{
             background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-            borderRadius: 24, padding: 28, marginTop: 80,
+            borderRadius: 24, padding: 28,
             boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
             display: 'flex', flexDirection: 'column', minHeight: 440,
           }}>

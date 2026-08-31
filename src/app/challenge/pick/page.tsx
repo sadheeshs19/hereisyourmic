@@ -112,7 +112,7 @@ export default function PickChallengePage() {
           <span style={{ color: '#F5F0E8', fontWeight: 600 }}>₹1 back per day</span>.
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }}>
+        <div className="pricing-grid">
           {/* 7-Day Card */}
           <div style={{
             background: '#EDE6D0', color: '#1A1714', borderRadius: '16px 16px 0 0',
