@@ -4,20 +4,24 @@ import { useState } from 'react'
 
 const FAQS = [
   {
-    q: 'How do the 7 and 14 day challenges work?',
-    a: "Pick a 7-day or 14-day run and pay the one-time fee. Every day you get a fresh, surprise topic and 60 seconds to speak — no script, no retakes. Finish every scheduled day and the full cashback comes back to you.",
+    q: 'What are the two plans?',
+    a: "A 14-Day Challenge (₹899) — a fixed 14-day run where you bank a growing share of your fee back, up to 50% (₹450), if you finish every day. Or a Monthly Plan (₹399) — unlimited daily takes for 30 days, no cashback, just reps.",
+  },
+  {
+    q: 'How does the 50% cashback work?',
+    a: "On the 14-day challenge, each day you complete banks a slice of your ₹899 back. Do all 14 days and those slices add up to exactly 50% — ₹450. Miss a day and you simply don't earn that day's slice; there's no penalty beyond that.",
   },
   {
     q: 'How does the payment work?',
-    a: 'Checkout runs on Razorpay — cards, UPI, netbanking, and wallets all work. You pay once upfront (₹20 for 7 days, ₹30 for 14 days), and your ₹1/day cashback is tracked automatically as you complete each day.',
+    a: 'Checkout runs on Razorpay — cards, UPI, netbanking, and wallets all work. You pay once upfront (₹899 for the 14-day challenge or ₹399 for the monthly plan) and any cashback is tracked automatically as you complete each day.',
   },
   {
     q: 'What happens if I miss a day?',
-    a: "The challenge doesn't cancel — you can keep going and still bank cashback for every day you do show up. You just forfeit that missed day's ₹1, since cashback is earned one day at a time.",
+    a: "The challenge doesn't cancel — keep going and you still bank cashback for every day you do show up. You just forfeit that missed day's slice, since it's earned one day at a time.",
   },
   {
     q: 'Can I practice more than once a day?',
-    a: "Yes — record as many extra takes as you want. Only your first recording of the day counts toward your streak and that day's cashback, so the rest are pure practice with no pressure.",
+    a: "Yes — record as many extra takes as you want. Only your first recording of the day counts toward your streak and that day's cashback (if you're on the challenge), so the rest are pure practice with no pressure.",
   },
   {
     q: 'How does the feedback work?',
@@ -29,13 +33,12 @@ export default function FaqAccordion() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 720, margin: '0 auto' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 720, margin: '0 auto' }}>
       {FAQS.map((item, i) => {
         const isOpen = open === i
         return (
           <div key={i} style={{
-            background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
-            borderRadius: 14, overflow: 'hidden',
+            background: 'var(--surface)',
           }}>
             <button
               onClick={() => setOpen(isOpen ? null : i)}
@@ -45,9 +48,9 @@ export default function FaqAccordion() {
                 padding: '18px 22px', textAlign: 'left',
               }}
             >
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#F5F0E8' }}>{item.q}</span>
+              <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--heading)', fontFamily: 'var(--font-display)' }}>{item.q}</span>
               <span style={{
-                display: 'inline-block', color: '#C9A4E8', fontSize: 18, flexShrink: 0, marginLeft: 16,
+                display: 'inline-block', color: 'var(--accent)', fontSize: 18, flexShrink: 0, marginLeft: 16,
                 transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.25s ease',
               }}>⌄</span>
             </button>
@@ -59,7 +62,7 @@ export default function FaqAccordion() {
               <div style={{ overflow: 'hidden' }}>
                 <p style={{
                   margin: 0, padding: '0 22px 20px', fontSize: 14, lineHeight: 1.65,
-                  color: 'rgba(245,240,232,0.5)',
+                  color: 'var(--body)',
                 }}>{item.a}</p>
               </div>
             </div>

@@ -45,17 +45,20 @@ function heading(text: string): string {
   return `<h1 style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 12px;color:#F5F0E8;">${text}</h1>`
 }
 
-function totalDaysFor(type: string) {
-  return type === '14-day' ? 14 : 7
-}
-
 export function welcomeEmail({ type, startDate }: { type: string; startDate: string }) {
-  const days = totalDaysFor(type)
+  const isMonthly = type === 'monthly'
+  const planLabel = isMonthly ? 'Monthly Plan' : '14-Day Challenge'
   return {
-    subject: `You're in! Your ${type} challenge starts ${startDate}`,
+    subject: isMonthly
+      ? `You're in! Your monthly plan starts ${startDate}`
+      : `You're in! Your 14-day challenge starts ${startDate}`,
     html: emailShell(`
       ${heading('You&rsquo;re in \u{1F399}️')}
-      <p>Your <strong>${type} challenge</strong> is locked in and starts <strong>${startDate}</strong>. Finish every day and ₹1 comes back to you — up to <strong>₹${days}</strong> if you complete the whole run.</p>
+      <p>Your <strong>${planLabel}</strong> is locked in and starts <strong>${startDate}</strong>. ${
+        isMonthly
+          ? 'Unlimited daily takes for 30 days — no retakes, no cashback, just reps.'
+          : 'Finish every one of the 14 days and <strong>50% (₹450)</strong> comes back to you — a little more banked with every day you show up.'
+      }</p>
       <p>One surprise topic. Sixty seconds. No retakes.</p>
       ${ctaButton(`${siteUrl}/dashboard`, 'Go to your dashboard →')}
     `),
@@ -67,7 +70,7 @@ export function dailyReminderEmail({ dayNumber, totalDays, streak }: { dayNumber
     subject: streak > 0 ? `Keep your ${streak}-day streak alive` : `Day ${dayNumber} is waiting for you`,
     html: emailShell(`
       ${heading("Today's take is ready")}
-      <p>Day ${dayNumber} of ${totalDays}. Sixty seconds is all it takes to bank today's ₹1${streak > 0 ? ` and keep your ${streak}-day streak going` : ''}.</p>
+      <p>Day ${dayNumber} of ${totalDays}. Sixty seconds is all it takes${streak > 0 ? ` to keep your ${streak}-day streak going` : ''}.</p>
       ${ctaButton(`${siteUrl}/record`, "Record today's take →")}
     `),
   }

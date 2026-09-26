@@ -16,7 +16,7 @@ type DailyRecord = {
 
 type Challenge = {
   id: string
-  type: '7-day' | '14-day'
+  type: '14-day' | 'monthly'
   amount_paid: number
   cashback_earned: number
   start_date: string
@@ -33,7 +33,7 @@ function formatShort(dateStr: string) {
 }
 
 function totalDaysFor(challenge: Challenge) {
-  return challenge.type === '14-day' ? 14 : 7
+  return challenge.type === 'monthly' ? 30 : 14
 }
 
 function computeStreak(completedDates: Set<string>, today: Date): number {
@@ -116,8 +116,8 @@ export default async function DashboardPage({
 
   return (
     <div style={{
-      minHeight: '100vh', background: '#1A1714',
-      fontFamily: "'DM Sans', system-ui, sans-serif", color: '#F5F0E8',
+      minHeight: '100vh', background: 'var(--bg)',
+      fontFamily: 'var(--font-body)', color: 'var(--body)',
     }}>
       {/* Header */}
       <header style={{
@@ -125,10 +125,10 @@ export default async function DashboardPage({
         padding: '18px 24px', maxWidth: 700, margin: '0 auto',
       }}>
         <div style={{
-          fontFamily: "'Playfair Display', Georgia, serif",
-          fontSize: 18, fontWeight: 700, fontStyle: 'italic',
+          fontFamily: 'var(--font-display)',
+          fontSize: 18, fontWeight: 700, color: 'var(--heading)',
         }}>
-          Here Is Your <span style={{ color: '#C9A4E8' }}>Mic</span>
+          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
         </div>
         <SignOutButton />
       </header>
@@ -144,7 +144,7 @@ export default async function DashboardPage({
           }}>
             <span style={{ fontSize: 20 }}>🎉</span>
             <p style={{ margin: 0, fontSize: 14, fontWeight: 600, color: '#34D399' }}>
-              Challenge started! Day 1 begins tomorrow.
+              Plan started! Day 1 begins tomorrow.
             </p>
           </div>
         )}
@@ -152,54 +152,54 @@ export default async function DashboardPage({
         {/* Welcome */}
         <div style={{ padding: '32px 0 24px' }}>
           <h1 style={{
-            fontFamily: "'Playfair Display', Georgia, serif",
-            fontSize: 32, fontWeight: 700, margin: '0 0 4px',
+            fontFamily: 'var(--font-display)',
+            fontSize: 32, fontWeight: 700, margin: '0 0 4px', color: 'var(--heading)',
           }}>
             Hey, {name} 👋
           </h1>
-          <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: 15, margin: 0 }}>
+          <p style={{ color: 'var(--body)', fontSize: 15, margin: 0 }}>
             Ready to sharpen your voice today?
           </p>
         </div>
 
         {/* Streak */}
         <div style={{
-          background: '#242018', border: '1px solid rgba(245,240,232,0.08)',
+          background: 'var(--surface)', border: '1px solid var(--hairline)',
           borderRadius: 20, padding: '24px', textAlign: 'center', marginBottom: 20,
         }}>
-          <p style={{ fontSize: 48, fontWeight: 800, margin: '0 0 2px', lineHeight: 1 }}>
-            🔥 <span style={{ color: '#C9A4E8' }}>{streak}</span>
+          <p style={{ fontSize: 48, fontWeight: 800, margin: '0 0 2px', lineHeight: 1, fontFamily: 'var(--font-display)' }}>
+            🔥 <span style={{ color: 'var(--accent)' }}>{streak}</span>
           </p>
           <p style={{
-            fontSize: 12, color: 'rgba(245,240,232,0.4)', margin: 0, fontWeight: 600,
+            fontSize: 12, color: 'var(--muted)', margin: 0, fontWeight: 600,
             textTransform: 'uppercase', letterSpacing: '0.12em',
           }}>
             Day streak
           </p>
         </div>
 
-        {/* Challenge progress / pick-a-challenge */}
+        {/* Challenge progress / pick-a-plan */}
         {challenge ? (
           <div style={{
-            background: '#242018', border: '1px solid rgba(245,240,232,0.08)',
+            background: 'var(--surface)', border: '1px solid var(--hairline)',
             borderRadius: 20, padding: '24px', marginBottom: 20,
           }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
               <span style={{
-                fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                fontSize: 20, fontWeight: 700, color: '#F5F0E8',
+                fontFamily: 'var(--font-display)',
+                fontSize: 20, fontWeight: 700, color: 'var(--heading)',
               }}>
-                {challenge.type} Challenge
+                {challenge.type === 'monthly' ? 'Monthly Plan' : '14-Day Challenge'}
               </span>
-              <span style={{ fontSize: 13, color: 'rgba(245,240,232,0.4)' }}>
+              <span style={{ fontSize: 13, color: 'var(--muted)' }}>
                 {formatShort(challenge.start_date)} – {formatShort(challenge.end_date)}
               </span>
             </div>
-            <p style={{ margin: '0 0 20px', fontSize: 14, color: 'rgba(245,240,232,0.5)' }}>
+            <p style={{ margin: '0 0 20px', fontSize: 14, color: 'var(--body)' }}>
               {dayNumber < 1
                 ? `Starts ${formatShort(challenge.start_date)}`
                 : dayNumber > totalDays
-                  ? `Day ${totalDays} of ${totalDays} · Challenge complete`
+                  ? `Day ${totalDays} of ${totalDays} · Complete`
                   : `Day ${dayNumber} of ${totalDays}`}
             </p>
 
@@ -213,22 +213,22 @@ export default async function DashboardPage({
                   : cell.isFuture
                     ? 'transparent'
                     : cell.isToday
-                      ? 'rgba(201,164,232,0.1)'
-                      : 'rgba(232,93,93,0.12)'
+                      ? 'rgba(245,158,11,0.12)'
+                      : 'rgba(248,113,113,0.12)'
                 const border = cell.isToday
-                  ? '2px solid #C9A4E8'
+                  ? '2px solid var(--accent)'
                   : cell.isCompleted
                     ? '1px solid rgba(52,211,153,0.4)'
                     : cell.isFuture
-                      ? '1px dashed rgba(245,240,232,0.15)'
-                      : '1px solid rgba(232,93,93,0.35)'
+                      ? '1px dashed var(--hairline)'
+                      : '1px solid rgba(248,113,113,0.35)'
                 const color = cell.isCompleted
                   ? '#34D399'
                   : cell.isFuture
-                    ? 'rgba(245,240,232,0.3)'
+                    ? 'var(--muted)'
                     : cell.isToday
-                      ? '#C9A4E8'
-                      : '#E85D5D'
+                      ? 'var(--accent)'
+                      : '#F87171'
                 return (
                   <div key={cell.dateStr} style={{
                     aspectRatio: '1', borderRadius: 10, background: bg, border,
@@ -241,29 +241,41 @@ export default async function DashboardPage({
               })}
             </div>
 
-            <div style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              paddingTop: 16, borderTop: '1px dashed rgba(245,240,232,0.08)',
-            }}>
-              <span style={{ fontSize: 13, color: 'rgba(245,240,232,0.45)' }}>Cashback earned</span>
-              <span style={{ fontSize: 18, fontWeight: 700, color: '#F2C94C' }}>
-                ₹{earnedRupees} <span style={{ color: 'rgba(245,240,232,0.3)', fontWeight: 500 }}>of ₹{totalDays}</span>
-              </span>
-            </div>
+            {challenge.type !== 'monthly' ? (
+              <div style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                paddingTop: 16, borderTop: '1px dashed var(--hairline)',
+              }}>
+                <span style={{ fontSize: 13, color: 'var(--body)' }}>Cashback earned</span>
+                <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--accent)', fontFamily: 'var(--font-display)' }}>
+                  ₹{earnedRupees} <span style={{ color: 'var(--muted)', fontWeight: 500 }}>of ₹450</span>
+                </span>
+              </div>
+            ) : (
+              <div style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                paddingTop: 16, borderTop: '1px dashed var(--hairline)',
+              }}>
+                <span style={{ fontSize: 13, color: 'var(--body)' }}>Access</span>
+                <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--heading)' }}>
+                  Unlimited daily takes until {formatShort(challenge.end_date)}
+                </span>
+              </div>
+            )}
           </div>
         ) : (
           <Link href="/challenge/pick" style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             gap: 6, textAlign: 'center',
-            background: 'rgba(201,164,232,0.08)', border: '1px solid rgba(201,164,232,0.22)',
-            color: '#C9A4E8', borderRadius: 20, padding: '28px 20px',
+            background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)',
+            color: 'var(--accent)', borderRadius: 20, padding: '28px 20px',
             textDecoration: 'none', marginBottom: 20,
           }}>
-            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic', fontSize: 20, fontWeight: 700 }}>
-              Pick a Challenge
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700 }}>
+              Pick a Plan
             </span>
-            <span style={{ fontSize: 14, color: 'rgba(201,164,232,0.8)' }}>
-              Earn ₹1 back per day you finish →
+            <span style={{ fontSize: 14, color: 'rgba(245,158,11,0.8)' }}>
+              14-day challenge · up to 50% back, or go monthly →
             </span>
           </Link>
         )}
@@ -281,9 +293,9 @@ export default async function DashboardPage({
         ) : (
           <Link href="/record" style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-            background: '#F5F0E8', color: '#1A1714', borderRadius: 16,
+            background: 'var(--accent)', color: 'var(--accent-ink)', borderRadius: 999,
             padding: '20px', fontSize: 17, fontWeight: 700, textDecoration: 'none',
-            marginBottom: 28, boxShadow: '0 4px 20px rgba(245,240,232,0.1)',
+            marginBottom: 28,
           }}>
             🎙️ Start Today&apos;s Take
           </Link>
@@ -294,7 +306,7 @@ export default async function DashboardPage({
           <div>
             <h2 style={{
               fontSize: 14, fontWeight: 700, textTransform: 'uppercase',
-              letterSpacing: '0.1em', color: 'rgba(245,240,232,0.35)',
+              letterSpacing: '0.1em', color: 'var(--muted)',
               marginBottom: 14,
             }}>
               Past Takes
@@ -302,18 +314,18 @@ export default async function DashboardPage({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {records.map((r) => {
                 const score = r.clarity_score ?? 0
-                const scoreColor = score >= 70 ? '#34D399' : score >= 50 ? '#F2C94C' : '#E85D5D'
+                const scoreColor = score >= 70 ? '#34D399' : score >= 50 ? '#FBBF24' : '#F87171'
                 return (
                   <div key={r.id} style={{
-                    background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+                    background: 'var(--surface)', border: '1px solid var(--hairline)',
                     borderRadius: 14, padding: '16px 18px',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
                   }}>
                     <div style={{ minWidth: 0 }}>
-                      <p style={{ margin: '0 0 3px', fontSize: 15, fontWeight: 600 }}>
+                      <p style={{ margin: '0 0 3px', fontSize: 15, fontWeight: 600, color: 'var(--heading)' }}>
                         {r.topic}
                       </p>
-                      <p style={{ margin: 0, fontSize: 12, color: 'rgba(245,240,232,0.3)' }}>
+                      <p style={{ margin: 0, fontSize: 12, color: 'var(--muted)' }}>
                         Day {r.day_number} · {new Date(r.completed_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -335,11 +347,11 @@ export default async function DashboardPage({
         {(!records || records.length === 0) && (
           <div style={{
             textAlign: 'center', padding: '40px 20px',
-            background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+            background: 'var(--surface)', border: '1px solid var(--hairline)',
             borderRadius: 16,
           }}>
             <p style={{ fontSize: 36, margin: '0 0 8px' }}>🎙️</p>
-            <p style={{ color: 'rgba(245,240,232,0.45)', fontSize: 15, margin: 0 }}>
+            <p style={{ color: 'var(--body)', fontSize: 15, margin: 0 }}>
               No recordings yet. Take your first one!
             </p>
           </div>

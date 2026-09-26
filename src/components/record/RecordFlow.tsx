@@ -26,7 +26,7 @@ type Analysis = {
 type Step = 'loading-topic' | 'ready' | 'recording' | 'processing' | 'results' | 'error'
 
 function totalDaysFor(type: string | null) {
-  return type === '14-day' ? 14 : 7
+  return type === 'monthly' ? 30 : 14
 }
 
 function pickMimeType() {
@@ -163,16 +163,16 @@ export default function RecordFlow({
 
   return (
     <div style={{
-      minHeight: '100vh', background: '#1A1714', color: '#F5F0E8',
-      fontFamily: "'DM Sans', system-ui, sans-serif",
+      minHeight: '100vh', background: 'var(--bg)', color: 'var(--body)',
+      fontFamily: 'var(--font-body)',
     }}>
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         padding: '18px 24px', maxWidth: 640, margin: '0 auto',
       }}>
-        <Link href="/dashboard" style={{ color: 'rgba(245,240,232,0.4)', fontSize: 14, textDecoration: 'none' }}>← Back</Link>
-        <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 18, fontWeight: 700, fontStyle: 'italic' }}>
-          Here Is Your <span style={{ color: '#C9A4E8' }}>Mic</span>
+        <Link href="/dashboard" style={{ color: 'var(--muted)', fontSize: 14, textDecoration: 'none' }}>← Back</Link>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--heading)' }}>
+          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
         </div>
         <div style={{ width: 40 }} />
       </div>
@@ -181,8 +181,8 @@ export default function RecordFlow({
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <span style={{
             fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em',
-            color: '#C9A4E8', background: 'rgba(201,164,232,0.1)', border: '1px solid rgba(201,164,232,0.25)',
-            borderRadius: 20, padding: '6px 16px',
+            color: 'var(--accent)', background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.25)',
+            borderRadius: 999, padding: '6px 16px',
           }}>
             {challengeId && dayNumber !== null
               ? `Day ${dayNumber} of ${totalDaysFor(challengeType)}`
@@ -191,7 +191,7 @@ export default function RecordFlow({
         </div>
 
         {step === 'loading-topic' && (
-          <div style={{ textAlign: 'center', padding: '60px 0', color: 'rgba(245,240,232,0.4)' }}>
+          <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--muted)' }}>
             Drawing a topic…
           </div>
         )}
@@ -199,16 +199,16 @@ export default function RecordFlow({
         {(step === 'ready' || step === 'recording') && topic && (
           <>
             <div style={{
-              background: '#242018', border: '1px solid rgba(245,240,232,0.08)',
+              background: 'var(--surface)', border: '1px solid var(--hairline)',
               borderRadius: 20, padding: '36px 28px', textAlign: 'center', marginBottom: 32,
             }}>
               <span style={{
                 fontSize: 11, fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase',
-                color: 'rgba(245,240,232,0.35)',
+                color: 'var(--muted)',
               }}>{topic.category}</span>
               <p style={{
-                fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                fontSize: 'clamp(20px, 6vw, 26px)', fontWeight: 600, color: '#F5F0E8', margin: '12px 0 0', lineHeight: 1.35,
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(20px, 6vw, 26px)', fontWeight: 600, color: 'var(--heading)', margin: '12px 0 0', lineHeight: 1.35,
               }}>&ldquo;{topic.prompt}&rdquo;</p>
             </div>
 
@@ -218,12 +218,12 @@ export default function RecordFlow({
                   <button
                     onClick={handleStart}
                     style={{
-                      width: 96, height: 96, borderRadius: '50%', border: '3px solid #C9A4E8',
-                      background: '#242018', color: '#F5F0E8', fontSize: 32, cursor: 'pointer',
+                      width: 96, height: 96, borderRadius: '50%', border: '3px solid var(--accent)',
+                      background: 'var(--surface)', color: 'var(--heading)', fontSize: 32, cursor: 'pointer',
                       marginBottom: 16,
                     }}
                   >🎙️</button>
-                  <p style={{ color: 'rgba(245,240,232,0.4)', fontSize: 14, margin: 0 }}>
+                  <p style={{ color: 'var(--muted)', fontSize: 14, margin: 0 }}>
                     Tap to start · 60 seconds, no retakes
                   </p>
                 </>
@@ -234,22 +234,22 @@ export default function RecordFlow({
                   }}>
                     {[0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56].map((delay, i) => (
                       <div key={i} style={{
-                        width: 4, background: '#E85D5D', borderRadius: 4, height: 24,
+                        width: 4, background: '#F87171', borderRadius: 4, height: 24,
                         animation: `waveform-bar 0.9s ease-in-out ${delay}s infinite`,
                       }} />
                     ))}
                   </div>
                   <p style={{
-                    fontFamily: "'Playfair Display', Georgia, serif", fontSize: 40, fontWeight: 700,
-                    margin: '0 0 16px', color: secondsLeft <= 10 ? '#E85D5D' : '#F5F0E8',
+                    fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 700,
+                    margin: '0 0 16px', color: secondsLeft <= 10 ? '#F87171' : 'var(--heading)',
                   }}>
                     0:{String(secondsLeft).padStart(2, '0')}
                   </p>
                   <button
                     onClick={handleStop}
                     style={{
-                      background: 'rgba(232,93,93,0.12)', border: '1px solid rgba(232,93,93,0.4)',
-                      color: '#E85D5D', borderRadius: 50, padding: '10px 28px', fontSize: 14, fontWeight: 700,
+                      background: 'rgba(248,113,113,0.12)', border: '1px solid rgba(248,113,113,0.4)',
+                      color: '#F87171', borderRadius: 999, padding: '10px 28px', fontSize: 14, fontWeight: 700,
                       cursor: 'pointer',
                     }}
                   >Stop</button>
@@ -262,44 +262,44 @@ export default function RecordFlow({
         {step === 'processing' && (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
             <p style={{ fontSize: 36, margin: '0 0 12px' }}>🎧</p>
-            <p style={{ color: 'rgba(245,240,232,0.5)', fontSize: 15 }}>Transcribing &amp; analyzing your take…</p>
+            <p style={{ color: 'var(--body)', fontSize: 15 }}>Transcribing &amp; analyzing your take…</p>
           </div>
         )}
 
         {step === 'results' && analysis && (
           <div>
             <div style={{
-              background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+              background: 'var(--surface)', border: '1px solid var(--hairline)',
               borderRadius: 16, padding: '20px 24px', marginBottom: 16,
             }}>
-              <p style={{ fontSize: 15, lineHeight: 1.7, color: 'rgba(245,240,232,0.6)', margin: 0 }}>
+              <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--body)', margin: 0 }}>
                 {analysis.transcript}
               </p>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
               {[
-                { label: 'Clarity', score: analysis.clarity_score, color: '#C9A4E8' },
+                { label: 'Clarity', score: analysis.clarity_score, color: 'var(--accent)' },
                 { label: 'Confidence', score: analysis.confidence_score, color: '#60A5FA' },
-                { label: 'Filler Control', score: analysis.filler_score, color: '#F2C94C' },
+                { label: 'Filler Control', score: analysis.filler_score, color: '#FBBF24' },
                 { label: 'Structure', score: analysis.structure_score, color: '#34D399' },
               ].map((s) => (
                 <div key={s.label} style={{
-                  background: '#242018', border: '1px solid rgba(245,240,232,0.06)',
+                  background: 'var(--surface)', border: '1px solid var(--hairline)',
                   borderRadius: 14, padding: '14px 16px',
                 }}>
-                  <p style={{ fontSize: 11, color: 'rgba(245,240,232,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 6px' }}>
+                  <p style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 6px' }}>
                     {s.label}
                   </p>
-                  <p style={{ fontSize: 26, fontWeight: 800, color: s.color, margin: 0 }}>{s.score}</p>
+                  <p style={{ fontSize: 26, fontWeight: 800, color: s.color, margin: 0, fontFamily: 'var(--font-display)' }}>{s.score}</p>
                 </div>
               ))}
             </div>
 
             {analysis.feedback && (
               <blockquote style={{
-                borderLeft: '2px solid #C9A4E8', paddingLeft: 16, margin: '0 0 24px',
-                fontStyle: 'italic', color: 'rgba(245,240,232,0.75)', fontSize: 14, lineHeight: 1.6,
+                borderLeft: '2px solid var(--accent)', paddingLeft: 16, margin: '0 0 24px',
+                fontStyle: 'italic', color: 'var(--heading)', fontSize: 14, lineHeight: 1.6,
               }}>
                 &ldquo;{analysis.feedback}&rdquo;{analysis.tip ? ` ${analysis.tip}` : ''}
               </blockquote>
@@ -309,8 +309,8 @@ export default function RecordFlow({
               onClick={handleSave}
               disabled={saving}
               style={{
-                width: '100%', background: '#F5F0E8', color: '#1A1714', fontWeight: 700, fontSize: 16,
-                padding: 16, borderRadius: 16, border: 'none', cursor: saving ? 'wait' : 'pointer',
+                width: '100%', background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 16,
+                padding: 16, borderRadius: 999, border: 'none', cursor: saving ? 'wait' : 'pointer',
                 opacity: saving ? 0.7 : 1,
               }}
             >{saving ? 'Saving…' : 'Save & Continue'}</button>
@@ -320,12 +320,12 @@ export default function RecordFlow({
         {step === 'error' && (
           <div style={{ textAlign: 'center', padding: '40px 0' }}>
             <p style={{ fontSize: 36, margin: '0 0 12px' }}>⚠️</p>
-            <p style={{ color: 'rgba(245,240,232,0.5)', fontSize: 15, marginBottom: 20 }}>{errorMessage}</p>
+            <p style={{ color: 'var(--body)', fontSize: 15, marginBottom: 20 }}>{errorMessage}</p>
             <button
               onClick={fetchTopic}
               style={{
-                background: 'rgba(201,164,232,0.1)', border: '1px solid rgba(201,164,232,0.3)',
-                color: '#C9A4E8', borderRadius: 50, padding: '12px 28px', fontSize: 14, fontWeight: 700,
+                background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)',
+                color: 'var(--accent)', borderRadius: 999, padding: '12px 28px', fontSize: 14, fontWeight: 700,
                 cursor: 'pointer',
               }}
             >Try Again</button>

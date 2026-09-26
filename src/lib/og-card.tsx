@@ -8,7 +8,7 @@ export function BrandCard() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#1A1714',
+        background: '#0C0A09',
         position: 'relative',
       }}
     >
@@ -20,7 +20,7 @@ export function BrandCard() {
           width: 420,
           height: 420,
           borderRadius: '50%',
-          background: 'rgba(201,164,232,0.16)',
+          background: 'rgba(245,158,11,0.16)',
           display: 'flex',
         }}
       />
@@ -39,13 +39,13 @@ export function BrandCard() {
       <div
         style={{
           display: 'flex',
-          background: 'rgba(201,164,232,0.12)',
-          border: '2px solid rgba(201,164,232,0.4)',
-          color: '#C9A4E8',
+          background: 'rgba(245,158,11,0.12)',
+          border: '2px solid rgba(245,158,11,0.4)',
+          color: '#F59E0B',
           fontSize: 24,
           fontWeight: 700,
           padding: '10px 28px',
-          borderRadius: 40,
+          borderRadius: 999,
           marginBottom: 32,
         }}
       >
@@ -56,17 +56,16 @@ export function BrandCard() {
           display: 'flex',
           fontSize: 76,
           fontWeight: 700,
-          fontStyle: 'italic',
-          color: '#F5F0E8',
+          color: '#FAFAF9',
         }}
       >
-        Here Is Your&nbsp;<span style={{ color: '#C9A4E8' }}>Mic</span>
+        Here Is Your&nbsp;<span style={{ color: '#F59E0B' }}>Mic</span>
       </div>
       <div
         style={{
           display: 'flex',
           fontSize: 32,
-          color: 'rgba(245,240,232,0.55)',
+          color: '#A8A29E',
           marginTop: 20,
         }}
       >

@@ -13,10 +13,10 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#1A1714',
+          background: '#0C0A09',
         }}
       >
-        <span style={{ fontSize: 104, fontWeight: 700, fontStyle: 'italic', color: '#C9A4E8' }}>
+        <span style={{ fontSize: 104, fontWeight: 700, color: '#F59E0B' }}>
           M
         </span>
       </div>

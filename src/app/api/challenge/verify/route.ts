@@ -29,13 +29,13 @@ export async function POST(request: Request) {
     }
 
     // Payment verified — create the challenge
-    const days = challengeType === '7-day' ? 7 : 14
+    const days = challengeType === 'monthly' ? 30 : 14
     const startDate = new Date()
     startDate.setDate(startDate.getDate() + 1) // starts tomorrow
     const endDate = new Date(startDate)
     endDate.setDate(endDate.getDate() + days)
 
-    const amount = challengeType === '7-day' ? 2000 : 3000
+    const amount = challengeType === 'monthly' ? 39900 : 89900
 
     const { data: challenge, error } = await supabase
       .from('challenges')
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true, challenge })
-  } catch (err: any) {
+  } catch (err) {
     console.error('Verification error:', err)
     return NextResponse.json({ error: 'Payment verification failed' }, { status: 500 })
   }

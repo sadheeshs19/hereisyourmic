@@ -4,17 +4,37 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
+type RazorpayPaymentResponse = {
+  razorpay_order_id: string
+  razorpay_payment_id: string
+  razorpay_signature: string
+}
+
+type RazorpayOptions = {
+  key: string
+  amount: number
+  currency: string
+  order_id: string
+  name: string
+  description: string
+  theme: { color: string }
+  handler: (response: RazorpayPaymentResponse) => void | Promise<void>
+  modal: { ondismiss: () => void }
+}
+
 declare global {
   interface Window {
-    Razorpay: any
+    Razorpay: new (options: RazorpayOptions) => { open: () => void }
   }
 }
 
+type PlanType = '14-day' | 'monthly'
+
 export default function PickChallengePage() {
-  const [loading, setLoading] = useState<string | null>(null)
+  const [loading, setLoading] = useState<PlanType | null>(null)
   const router = useRouter()
 
-  const handlePurchase = async (type: '7-day' | '14-day') => {
+  const handlePurchase = async (type: PlanType) => {
     setLoading(type)
 
     try {
@@ -41,9 +61,9 @@ export default function PickChallengePage() {
         currency: order.currency,
         order_id: order.orderId,
         name: 'Here Is Your Mic',
-        description: `${type} Speaking Challenge`,
-        theme: { color: '#C9A4E8' },
-        handler: async (response: any) => {
+        description: type === 'monthly' ? 'Monthly Plan' : '14-Day Speaking Challenge',
+        theme: { color: '#F59E0B' },
+        handler: async (response: RazorpayPaymentResponse) => {
           // Verify payment
           const verifyRes = await fetch('/api/challenge/verify', {
             method: 'POST',
@@ -78,8 +98,8 @@ export default function PickChallengePage() {
 
   return (
     <div style={{
-      minHeight: '100vh', background: '#1A1714', color: '#F5F0E8',
-      fontFamily: "'DM Sans', system-ui, sans-serif",
+      minHeight: '100vh', background: 'var(--bg)', color: 'var(--heading)',
+      fontFamily: 'var(--font-body)',
     }}>
       {/* Header */}
       <div style={{
@@ -87,191 +107,144 @@ export default function PickChallengePage() {
         padding: '18px 24px', maxWidth: 800, margin: '0 auto',
       }}>
         <Link href="/dashboard" style={{
-          color: 'rgba(245,240,232,0.4)', fontSize: 14, textDecoration: 'none',
+          color: 'var(--muted)', fontSize: 14, textDecoration: 'none',
         }}>← Back</Link>
         <div style={{
-          fontFamily: "'Playfair Display', Georgia, serif",
-          fontSize: 18, fontWeight: 700, fontStyle: 'italic',
+          fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18,
         }}>
-          Here Is Your <span style={{ color: '#C9A4E8' }}>Mic</span>
+          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
         </div>
         <div style={{ width: 40 }} />
       </div>
 
-      <div style={{ maxWidth: 760, margin: '0 auto', padding: '40px 24px 60px' }}>
+      <div style={{ maxWidth: 800, margin: '0 auto', padding: '40px 24px 60px' }}>
         <h1 style={{
-          fontFamily: "'Playfair Display', Georgia, serif",
-          fontSize: 36, fontWeight: 700, textAlign: 'center', marginBottom: 8,
+          fontFamily: 'var(--font-display)', fontWeight: 700,
+          fontSize: 36, textAlign: 'center', marginBottom: 8, color: 'var(--heading)',
         }}>
-          Pick a <span style={{ fontStyle: 'italic', color: '#C9A4E8' }}>challenge</span>
+          Pick your <span style={{ color: 'var(--accent)' }}>plan</span>
         </h1>
         <p style={{
-          textAlign: 'center', color: 'rgba(245,240,232,0.45)', marginBottom: 40, fontSize: 15,
+          textAlign: 'center', color: 'var(--body)', marginBottom: 40, fontSize: 15,
         }}>
-          Every recording gets a full AI speech analysis. Finish the challenge and earn{' '}
-          <span style={{ color: '#F5F0E8', fontWeight: 600 }}>₹1 back per day</span>.
+          Every recording gets a full AI speech analysis, no matter which plan you pick.
         </p>
 
-        <div className="pricing-grid">
-          {/* 7-Day Card */}
-          <div style={{
-            background: '#EDE6D0', color: '#1A1714', borderRadius: '16px 16px 0 0',
-            overflow: 'hidden',
-          }}>
-            <div style={{ padding: '32px 28px 24px' }}>
-              <p style={{
-                fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                fontSize: 24, fontWeight: 700, textAlign: 'center', marginBottom: 4,
-              }}>7-day Challenge</p>
-              <p style={{
-                fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
-                color: 'rgba(26,23,20,0.5)', textAlign: 'center', marginBottom: 20,
-              }}>Starter pack</p>
+        <div className="pricing-grid seam-grid" style={{ maxWidth: 720, margin: '0 auto' }}>
+          {/* 14-Day Challenge */}
+          <div style={{ background: 'var(--surface)', padding: '32px 28px 28px', position: 'relative' }}>
+            <div style={{
+              position: 'absolute', top: 20, right: 20,
+              background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.3)',
+              color: 'var(--accent)', fontSize: 10, fontWeight: 700, textTransform: 'uppercase',
+              letterSpacing: '0.12em', padding: '5px 10px', borderRadius: 999,
+            }}>Most popular</div>
 
-              {[
-                { label: 'Challenge fee', value: '₹20' },
-                { label: 'Daily impromptu topic', value: 'Incl.' },
-                { label: 'Filler word & pause analysis', value: 'Incl.' },
-                { label: 'Clarity & confidence coaching', value: 'Incl.' },
-              ].map((line, i) => (
-                <div key={i} style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-                  padding: '10px 0', borderTop: '1px dotted rgba(26,23,20,0.25)',
-                }}>
-                  <span style={{ fontSize: 14 }}>{line.label}</span>
-                  <span style={{
-                    fontFamily: i === 0 ? "'Playfair Display', Georgia, serif" : 'inherit',
-                    fontSize: i === 0 ? 20 : 11, fontWeight: i === 0 ? 700 : 600,
-                    color: i === 0 ? '#1A1714' : 'rgba(26,23,20,0.45)',
-                    textTransform: i === 0 ? 'none' : 'uppercase',
-                    letterSpacing: i === 0 ? '0' : '0.15em',
-                  }}>{line.value}</span>
-                </div>
-              ))}
+            <p style={{
+              fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
+              color: 'var(--muted)', marginBottom: 10, fontWeight: 600,
+            }}>14-Day Challenge</p>
+            <p style={{
+              fontFamily: 'var(--font-display)', fontWeight: 700,
+              fontSize: 40, color: 'var(--heading)', marginBottom: 4,
+            }}>₹899</p>
+            <p style={{ fontSize: 13, color: 'var(--body)', marginBottom: 24 }}>one-time · 14 days</p>
 
-              <div style={{
-                display: 'flex', justifyContent: 'space-between', padding: '10px 0',
-                borderTop: '1px dotted rgba(26,23,20,0.25)', color: '#1E7E5A', fontWeight: 600,
+            {[
+              'Daily impromptu topic',
+              'Filler word & pause analysis',
+              'Clarity & confidence coaching',
+              'A growing % back — every day you show up',
+            ].map((line, i) => (
+              <div key={i} style={{
+                display: 'flex', alignItems: 'baseline', gap: 8,
+                padding: '9px 0', borderTop: '1px solid var(--hairline)',
               }}>
-                <span style={{ fontSize: 14 }}>Earn back · 7 × ₹1</span>
-                <span style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: 20, fontWeight: 700,
-                }}>−₹7</span>
+                <span style={{ color: 'var(--accent)', fontSize: 13 }}>+</span>
+                <span style={{ fontSize: 14, color: 'var(--body)' }}>{line}</span>
               </div>
+            ))}
 
-              <div style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-                padding: '16px 0', borderTop: '1px solid rgba(26,23,20,0.8)',
-              }}>
-                <span style={{
-                  fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700,
-                }}>Net if you finish</span>
-                <span style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: 40, fontWeight: 700, color: '#C9A4E8',
-                }}>₹13</span>
-              </div>
-
-              <button
-                onClick={() => handlePurchase('7-day')}
-                disabled={loading !== null}
-                style={{
-                  width: '100%', padding: 14, borderRadius: 50, border: 'none',
-                  background: '#2A221E', color: '#F5F0E8', fontWeight: 600, fontSize: 14,
-                  cursor: loading ? 'wait' : 'pointer', marginTop: 16,
-                  opacity: loading === '14-day' ? 0.5 : 1,
-                }}
-              >
-                {loading === '7-day' ? 'Processing...' : 'Start 7-day challenge — ₹20 →'}
-              </button>
+            <div style={{
+              display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+              padding: '16px 0 4px', borderTop: '1px solid var(--hairline)', marginTop: 4,
+            }}>
+              <span style={{
+                fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700,
+                color: 'var(--muted)',
+              }}>Finish all 14 days</span>
+              <span style={{
+                fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--accent)',
+              }}>50% back</span>
             </div>
+
+            <button
+              onClick={() => handlePurchase('14-day')}
+              disabled={loading !== null}
+              style={{
+                width: '100%', padding: 15, borderRadius: 999, border: 'none',
+                background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 14,
+                cursor: loading ? 'wait' : 'pointer', marginTop: 20,
+                opacity: loading === 'monthly' ? 0.5 : 1,
+              }}
+            >
+              {loading === '14-day' ? 'Processing...' : 'Start the 14-day challenge →'}
+            </button>
           </div>
 
-          {/* 14-Day Card */}
-          <div style={{ position: 'relative' }}>
-            <div style={{
-              position: 'absolute', top: -12, right: -8, zIndex: 5,
-              background: '#E85D5D', color: '#F5F0E8', fontSize: 10, fontWeight: 700,
-              textTransform: 'uppercase', letterSpacing: '0.12em', textAlign: 'center',
-              padding: '6px 12px', transform: 'rotate(6deg)',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.3)', lineHeight: 1.3,
-            }}>Most<br />Popular</div>
+          {/* Monthly Plan */}
+          <div style={{ background: 'var(--surface)', padding: '32px 28px 28px' }}>
+            <p style={{
+              fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
+              color: 'var(--muted)', marginBottom: 10, fontWeight: 600,
+            }}>Monthly Plan</p>
+            <p style={{
+              fontFamily: 'var(--font-display)', fontWeight: 700,
+              fontSize: 40, color: 'var(--heading)', marginBottom: 4,
+            }}>₹399</p>
+            <p style={{ fontSize: 13, color: 'var(--body)', marginBottom: 24 }}>one-time · 30 days access</p>
 
-            <div style={{
-              background: '#EDE6D0', color: '#1A1714', borderRadius: '16px 16px 0 0',
-              overflow: 'hidden',
-            }}>
-              <div style={{ padding: '32px 28px 24px' }}>
-                <p style={{
-                  fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic',
-                  fontSize: 24, fontWeight: 700, textAlign: 'center', marginBottom: 4,
-                }}>14-day Challenge</p>
-                <p style={{
-                  fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
-                  color: 'rgba(26,23,20,0.5)', textAlign: 'center', marginBottom: 20,
-                }}>For the committed</p>
-
-                {[
-                  { label: 'Challenge fee', value: '₹30' },
-                  { label: 'Daily impromptu topic', value: 'Incl.' },
-                  { label: 'Filler word & pause analysis', value: 'Incl.' },
-                  { label: 'Clarity & confidence coaching', value: 'Incl.' },
-                  { label: 'Deeper practice for more growth', value: 'Incl.' },
-                ].map((line, i) => (
-                  <div key={i} style={{
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-                    padding: '10px 0', borderTop: '1px dotted rgba(26,23,20,0.25)',
-                  }}>
-                    <span style={{ fontSize: 14 }}>{line.label}</span>
-                    <span style={{
-                      fontFamily: i === 0 ? "'Playfair Display', Georgia, serif" : 'inherit',
-                      fontSize: i === 0 ? 20 : 11, fontWeight: i === 0 ? 700 : 600,
-                      color: i === 0 ? '#1A1714' : 'rgba(26,23,20,0.45)',
-                      textTransform: i === 0 ? 'none' : 'uppercase',
-                      letterSpacing: i === 0 ? '0' : '0.15em',
-                    }}>{line.value}</span>
-                  </div>
-                ))}
-
-                <div style={{
-                  display: 'flex', justifyContent: 'space-between', padding: '10px 0',
-                  borderTop: '1px dotted rgba(26,23,20,0.25)', color: '#1E7E5A', fontWeight: 600,
-                }}>
-                  <span style={{ fontSize: 14 }}>Earn back · 14 × ₹1</span>
-                  <span style={{
-                    fontFamily: "'Playfair Display', Georgia, serif",
-                    fontSize: 20, fontWeight: 700,
-                  }}>−₹14</span>
-                </div>
-
-                <div style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-                  padding: '16px 0', borderTop: '1px solid rgba(26,23,20,0.8)',
-                }}>
-                  <span style={{
-                    fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700,
-                  }}>Net if you finish</span>
-                  <span style={{
-                    fontFamily: "'Playfair Display', Georgia, serif",
-                    fontSize: 40, fontWeight: 700, color: '#F2C94C',
-                  }}>₹16</span>
-                </div>
-
-                <button
-                  onClick={() => handlePurchase('14-day')}
-                  disabled={loading !== null}
-                  style={{
-                    width: '100%', padding: 14, borderRadius: 50, border: 'none',
-                    background: '#F2C94C', color: '#1A1714', fontWeight: 600, fontSize: 14,
-                    cursor: loading ? 'wait' : 'pointer', marginTop: 16,
-                    opacity: loading === '7-day' ? 0.5 : 1,
-                  }}
-                >
-                  {loading === '14-day' ? 'Processing...' : 'Start 14-day challenge — ₹30 →'}
-                </button>
+            {[
+              'Daily impromptu topic',
+              'Filler word & pause analysis',
+              'Clarity & confidence coaching',
+              'Unlimited takes, every day, for 30 days',
+            ].map((line, i) => (
+              <div key={i} style={{
+                display: 'flex', alignItems: 'baseline', gap: 8,
+                padding: '9px 0', borderTop: '1px solid var(--hairline)',
+              }}>
+                <span style={{ color: 'var(--accent)', fontSize: 13 }}>+</span>
+                <span style={{ fontSize: 14, color: 'var(--body)' }}>{line}</span>
               </div>
+            ))}
+
+            <div style={{
+              display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+              padding: '16px 0 4px', borderTop: '1px solid var(--hairline)', marginTop: 4,
+            }}>
+              <span style={{
+                fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700,
+                color: 'var(--muted)',
+              }}>For the committed</span>
+              <span style={{
+                fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--heading)',
+              }}>No limits</span>
             </div>
+
+            <button
+              onClick={() => handlePurchase('monthly')}
+              disabled={loading !== null}
+              style={{
+                width: '100%', padding: 15, borderRadius: 999,
+                border: '1px solid var(--hairline)',
+                background: 'transparent', color: 'var(--heading)', fontWeight: 700, fontSize: 14,
+                cursor: loading ? 'wait' : 'pointer', marginTop: 20,
+                opacity: loading === '14-day' ? 0.5 : 1,
+              }}
+            >
+              {loading === 'monthly' ? 'Processing...' : 'Start the monthly plan →'}
+            </button>
           </div>
         </div>
       </div>

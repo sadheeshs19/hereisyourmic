@@ -14,8 +14,8 @@ export default function SignOutButton() {
 
   return (
     <button onClick={handleSignOut} style={{
-      background: 'rgba(245,240,232,0.06)', border: '1px solid rgba(245,240,232,0.1)',
-      borderRadius: 10, padding: '8px 16px', color: 'rgba(245,240,232,0.5)',
+      background: 'transparent', border: '1px solid var(--hairline)',
+      borderRadius: 999, padding: '8px 16px', color: 'var(--body)',
       fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
     }}>
       Sign Out

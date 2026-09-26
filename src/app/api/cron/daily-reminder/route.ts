@@ -10,7 +10,7 @@ function toDateStr(d: Date) {
 }
 
 function totalDaysFor(type: string) {
-  return type === '14-day' ? 14 : 7
+  return type === 'monthly' ? 30 : 14
 }
 
 function computeStreak(completedDates: Set<string>, from: Date): number {

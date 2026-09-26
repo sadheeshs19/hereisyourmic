@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 
     const { type } = await request.json()
-    const amount = type === '7-day' ? 2000 : 3000 // in paise (₹20 or ₹30) — change to cents if USD
+    const amount = type === 'monthly' ? 39900 : 89900 // in paise (₹399 monthly or ₹899 for the 14-day challenge)
 
     const order = await razorpay.orders.create({
       amount,
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       currency: order.currency,
       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
     })
-  } catch (err: any) {
+  } catch (err) {
     console.error('Razorpay order error:', err)
     return NextResponse.json({ error: 'Failed to create order' }, { status: 500 })
   }

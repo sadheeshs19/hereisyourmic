@@ -11,8 +11,17 @@ function toDateStr(d: Date) {
 }
 
 function totalDaysFor(type: string) {
-  return type === '14-day' ? 14 : 7
+  return type === 'monthly' ? 30 : 14
 }
+
+// 14-day challenge: ~50% of the ₹899 fee paid back across the 14 days, but only
+// if every day is actually recorded — no top-up if a day is missed. Rounded up
+// to a clean ₹450 (45000 paise) so it matches the "50% back" marketing copy
+// exactly once displayed as whole rupees (true 50% of 89900 is 44950 — 449.5).
+const CHALLENGE_CASHBACK_TARGET = 45000
+const CHALLENGE_DAYS = 14
+const DAILY_CASHBACK_BASE = Math.floor(CHALLENGE_CASHBACK_TARGET / CHALLENGE_DAYS)
+const FINAL_DAY_CASHBACK = CHALLENGE_CASHBACK_TARGET - DAILY_CASHBACK_BASE * (CHALLENGE_DAYS - 1)
 
 function computeStreak(completedDates: Set<string>, today: Date): number {
   let cursor = new Date(today)
@@ -104,11 +113,14 @@ export async function POST(request: Request) {
     && dayNumber !== null && dayNumber >= 1 && dayNumber <= totalDays
   const isFinalDay = withinChallenge && dayNumber === totalDays
 
-  if (!alreadyCountedToday && withinChallenge && challenge) {
+  const isCashbackChallenge = challenge?.type === '14-day'
+
+  if (!alreadyCountedToday && withinChallenge && challenge && isCashbackChallenge) {
+    const dayCashback = isFinalDay ? FINAL_DAY_CASHBACK : DAILY_CASHBACK_BASE
     const { data } = await supabase
       .from('challenges')
       .update({
-        cashback_earned: (challenge.cashback_earned || 0) + 100,
+        cashback_earned: (challenge.cashback_earned || 0) + dayCashback,
         ...(isFinalDay ? { status: 'completed' } : {}),
       })
       .eq('id', challenge.id)
