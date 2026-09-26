@@ -92,9 +92,19 @@ export function challengeCompleteEmail({ type, cashbackEarned }: { type: string;
     subject: `You finished your ${type} challenge`,
     html: emailShell(`
       ${heading('Challenge complete \u{1F389}')}
-      <p>Every single day, done. <strong>₹${cashbackEarned}</strong> is coming back to you as promised.</p>
-      <p>Ready to keep the streak alive with another round?</p>
-      ${ctaButton(`${siteUrl}/challenge/pick`, 'Start another challenge →')}
+      <p>Every single day, done. <strong>₹${cashbackEarned}</strong> is coming back to you as promised &mdash; just tell us where to send it.</p>
+      ${ctaButton(`${siteUrl}/challenge/claim`, 'Claim your cashback →')}
+    `),
+  }
+}
+
+export function payoutFailedEmail({ amount, supportEmail }: { amount: number; supportEmail: string }) {
+  return {
+    subject: `We couldn't send your ₹${amount} cashback`,
+    html: emailShell(`
+      ${heading('Your cashback didn&rsquo;t go through')}
+      <p>We tried to send <strong>₹${amount}</strong> to your UPI ID, but the transfer failed. This usually means the UPI ID was mistyped or the account can&rsquo;t receive payments right now.</p>
+      <p>Email <a href="mailto:${supportEmail}" style="color:#C9A4E8;">${supportEmail}</a> with the correct UPI ID and we&rsquo;ll sort it out.</p>
     `),
   }
 }

@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 import { sendEmail } from '@/lib/email/resend'
 import { challengeCompleteEmail, streakMilestoneEmail } from '@/lib/email/templates'
+import { CHALLENGE_CASHBACK_TARGET, CHALLENGE_DAYS } from '@/lib/payout'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const STREAK_MILESTONES = [3, 7, 14]
@@ -18,8 +19,6 @@ function totalDaysFor(type: string) {
 // if every day is actually recorded — no top-up if a day is missed. Rounded up
 // to a clean ₹450 (45000 paise) so it matches the "50% back" marketing copy
 // exactly once displayed as whole rupees (true 50% of 89900 is 44950 — 449.5).
-const CHALLENGE_CASHBACK_TARGET = 45000
-const CHALLENGE_DAYS = 14
 const DAILY_CASHBACK_BASE = Math.floor(CHALLENGE_CASHBACK_TARGET / CHALLENGE_DAYS)
 const FINAL_DAY_CASHBACK = CHALLENGE_CASHBACK_TARGET - DAILY_CASHBACK_BASE * (CHALLENGE_DAYS - 1)
 

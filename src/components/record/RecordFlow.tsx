@@ -154,7 +154,8 @@ export default function RecordFlow({
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Could not save your take')
-      router.push('/dashboard')
+      // Final day of a cashback challenge — go straight to claiming it.
+      router.push(data.challenge?.status === 'completed' ? '/challenge/claim' : '/dashboard')
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : 'Could not save your take')
       setSaving(false)
