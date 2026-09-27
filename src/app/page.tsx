@@ -57,8 +57,9 @@ export default function HomePage() {
       {/* HERO */}
       <div className="hero-shell">
       <Snowfall />
+      <MountainHero />
       <section className="landing-section" style={{
-        textAlign: 'center', padding: '72px 32px 0',
+        textAlign: 'center', padding: '8px 32px 0',
         maxWidth: 780, margin: '0 auto',
       }}>
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
@@ -107,8 +108,7 @@ export default function HomePage() {
           Free · No signup needed for your first take
         </p>
       </section>
-      <MountainHero />
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '0 16px', marginTop: -8, position: 'relative' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '0 16px', marginTop: 36, position: 'relative' }}>
         <TopicTicker />
       </div>
       </div>

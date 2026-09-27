@@ -1,20 +1,23 @@
-// Hero illustration: layered snowy mountains with a glowing studio mic planted
-// in the snow in front of the main peak. Pure SVG so it stays crisp at any
-// width; the glow, sound rings and sparkles are animated in globals.css.
+// Hero illustration: layered snowy mountains with a glowing wireless mic
+// floating over the snow in front of the main peak, bobbing like a game
+// pickup. Pure SVG so it stays crisp at any width; the bob, glow, sound rings
+// and sparkles are animated in globals.css.
 
 const SPARKLES = [
-  { x: 610, y: 230, r: 2.5, d: '0s' },
-  { x: 842, y: 205, r: 2, d: '0.8s' },
-  { x: 575, y: 330, r: 1.8, d: '1.6s' },
-  { x: 880, y: 320, r: 2.4, d: '0.4s' },
-  { x: 660, y: 170, r: 1.6, d: '2.1s' },
-  { x: 795, y: 150, r: 2, d: '1.2s' },
+  { x: 600, y: 200, r: 2.5, d: '0s' },
+  { x: 846, y: 170, r: 2, d: '0.8s' },
+  { x: 586, y: 330, r: 1.8, d: '1.6s' },
+  { x: 870, y: 300, r: 2.4, d: '0.4s' },
+  { x: 650, y: 120, r: 1.6, d: '2.1s' },
+  { x: 800, y: 110, r: 2, d: '1.2s' },
+  { x: 630, y: 420, r: 1.8, d: '2.6s' },
+  { x: 820, y: 430, r: 2.2, d: '1.9s' },
 ]
 
 export default function MountainHero() {
   return (
     <div className="mountain-hero" aria-hidden>
-      <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+      <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
         <defs>
           <linearGradient id="mh-far" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#d3e1f4" />
@@ -64,8 +67,14 @@ export default function MountainHero() {
             <stop offset="1" stopColor="#64748b" />
           </linearGradient>
           <clipPath id="mh-head-clip">
-            <ellipse cx="720" cy="268" rx="46" ry="62" />
+            <circle cx="720" cy="226" r="52" />
           </clipPath>
+          <radialGradient id="mh-sheen" cx="0.32" cy="0.28" r="0.75">
+            <stop offset="0" stopColor="#fffbeb" stopOpacity="0.9" />
+            <stop offset="0.25" stopColor="#fffbeb" stopOpacity="0.25" />
+            <stop offset="0.7" stopColor="#78350f" stopOpacity="0" />
+            <stop offset="1" stopColor="#78350f" stopOpacity="0.35" />
+          </radialGradient>
           <filter id="mh-soft" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="6" />
           </filter>
@@ -91,46 +100,54 @@ export default function MountainHero() {
           <path d="M856 216 L900 290" />
         </g>
 
-        {/* Glow behind the mic */}
-        <circle className="mh-glow" cx="720" cy="272" r="150" fill="url(#mh-glow)" />
-        <ellipse cx="720" cy="505" rx="210" ry="34" fill="url(#mh-ground-glow)" />
-
-        {/* Sound rings */}
-        <g fill="none" stroke="#fbbf24" strokeWidth="2">
-          <circle className="mh-ring" cx="720" cy="268" r="80" />
-          <circle className="mh-ring mh-ring-2" cx="720" cy="268" r="80" />
-          <circle className="mh-ring mh-ring-3" cx="720" cy="268" r="80" />
-        </g>
-
         {/* Foreground snow drifts */}
         <path fill="#e3edf9" d="M0 520 C200 470 420 486 600 494 C760 500 900 470 1080 478 C1240 486 1360 470 1440 480 V600 H0 Z" />
         <path fill="url(#mh-snow)" d="M0 548 C220 510 470 520 720 508 C980 496 1200 520 1440 530 V600 H0 Z" />
 
-        {/* The mic: stand planted in the snow */}
-        <g>
-          <ellipse cx="720" cy="512" rx="62" ry="10" fill="#94a3b8" opacity="0.35" />
-          <path d="M680 510 Q720 496 760 510 L756 516 Q720 505 684 516 Z" fill="#334155" />
-          <rect x="716" y="382" width="8" height="126" rx="4" fill="url(#mh-body)" />
-          {/* Yoke */}
-          <path d="M688 300 Q688 368 720 372 Q752 368 752 300" fill="none" stroke="#475569" strokeWidth="6" strokeLinecap="round" />
-          <circle cx="688" cy="300" r="6" fill="#64748b" />
-          <circle cx="752" cy="300" r="6" fill="#64748b" />
+        {/* Warm light pooled on the snow, and the mic's shadow — both breathe with the bob */}
+        <ellipse cx="720" cy="522" rx="220" ry="30" fill="url(#mh-ground-glow)" />
+        <ellipse className="mh-shadow" cx="720" cy="530" rx="64" ry="9" fill="#475569" />
+
+        {/* The floating wireless mic */}
+        <g className="mh-bob">
+          <circle className="mh-glow" cx="720" cy="236" r="160" fill="url(#mh-glow)" />
+          <g fill="none" stroke="#fbbf24" strokeWidth="2">
+            <circle className="mh-ring" cx="720" cy="236" r="70" />
+            <circle className="mh-ring mh-ring-2" cx="720" cy="236" r="70" />
+            <circle className="mh-ring mh-ring-3" cx="720" cy="236" r="70" />
+          </g>
+
           {/* Body */}
-          <path d="M698 322 L742 322 L736 372 Q720 380 704 372 Z" fill="url(#mh-body)" />
-          <rect x="694" y="314" width="52" height="12" rx="4" fill="url(#mh-band)" />
-          {/* Head */}
-          <ellipse cx="720" cy="268" rx="50" ry="66" fill="#fbbf24" opacity="0.55" filter="url(#mh-soft)" />
-          <ellipse cx="720" cy="268" rx="46" ry="62" fill="url(#mh-grille)" />
-          <g clipPath="url(#mh-head-clip)" stroke="#92400e" strokeOpacity="0.45" strokeWidth="1.5">
-            {Array.from({ length: 15 }, (_, i) => (
-              <line key={`h${i}`} x1="660" x2="780" y1={210 + i * 8} y2={210 + i * 8} />
+          <path d="M682 292 L758 292 L743 468 Q720 486 697 468 Z" fill="url(#mh-body)" />
+          <path d="M700 300 L712 300 L706 462 L700 458 Z" fill="#ffffff" opacity="0.12" />
+          <rect x="705" y="340" width="30" height="18" rx="4" fill="#0b1220" />
+          <rect x="708" y="343" width="24" height="12" rx="2" fill="#38bdf8" opacity="0.85" />
+          <circle className="mh-led" cx="720" cy="322" r="3.5" fill="#34d399" />
+          <g stroke="#0f172a" strokeWidth="2" opacity="0.6">
+            <line x1="701" y1="416" x2="739" y2="416" />
+            <line x1="702" y1="426" x2="738" y2="426" />
+            <line x1="703" y1="436" x2="737" y2="436" />
+          </g>
+          {/* Stub antenna */}
+          <rect x="712" y="472" width="16" height="24" rx="6" fill="#0f172a" />
+          <rect x="715" y="490" width="10" height="6" rx="3" fill="#fbbf24" />
+
+          {/* Collar */}
+          <path d="M672 272 L768 272 L760 296 L680 296 Z" fill="url(#mh-band)" />
+          <rect x="672" y="270" width="96" height="6" rx="3" fill="#e2e8f0" />
+
+          {/* Ball grille head */}
+          <circle cx="720" cy="226" r="56" fill="#fbbf24" opacity="0.55" filter="url(#mh-soft)" />
+          <circle cx="720" cy="226" r="52" fill="url(#mh-grille)" />
+          <g clipPath="url(#mh-head-clip)" stroke="#92400e" strokeOpacity="0.4" strokeWidth="1.4">
+            {Array.from({ length: 14 }, (_, i) => (
+              <line key={`h${i}`} x1="660" x2="780" y1={176 + i * 8} y2={176 + i * 8} />
             ))}
-            {Array.from({ length: 11 }, (_, i) => (
-              <line key={`v${i}`} y1="200" y2="340" x1={680 + i * 8} x2={680 + i * 8} />
+            {Array.from({ length: 14 }, (_, i) => (
+              <line key={`v${i}`} y1="170" y2="290" x1={668 + i * 8} x2={668 + i * 8} />
             ))}
           </g>
-          <ellipse cx="704" cy="238" rx="12" ry="22" fill="#fffbeb" opacity="0.65" />
-          <rect x="672" y="264" width="96" height="8" rx="3" fill="url(#mh-band)" opacity="0.9" />
+          <circle cx="720" cy="226" r="52" fill="url(#mh-sheen)" />
         </g>
 
         {/* Sparkles */}

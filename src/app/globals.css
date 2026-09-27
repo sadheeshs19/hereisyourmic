@@ -410,11 +410,38 @@ section[id] { scroll-margin-top: 80px; }
 
 /* ═══ MOUNTAIN HERO ═══ */
 
+/* Slow game-style hover: float up, settle, with a gentle tilt. */
+.mh-bob {
+  transform-box: view-box;
+  transform-origin: 720px 380px;
+  animation: mh-bob 3.2s ease-in-out infinite;
+}
+@keyframes mh-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-26px) rotate(3deg); }
+}
+
+/* Shadow shrinks and fades as the mic rises. */
+.mh-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mh-shadow 3.2s ease-in-out infinite;
+}
+@keyframes mh-shadow {
+  0%, 100% { transform: scale(1); opacity: 0.32; }
+  50% { transform: scale(0.72); opacity: 0.16; }
+}
+
+.mh-led { animation: record-pulse 1.6s ease-in-out infinite; }
+
 .mountain-hero {
   position: relative;
   width: 100%;
-  height: clamp(400px, 44vw, 600px);
-  margin-top: clamp(-40px, -3vw, -8px);
+  /* Height tracks width (viewBox is 1440x560) so the same slice of sky is
+     cropped at every desktop size and the peak never gets clipped. */
+  height: clamp(340px, 38vw, 760px);
+  mask-image: linear-gradient(180deg, #000 86%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent);
 }
 
 .mh-glow {
