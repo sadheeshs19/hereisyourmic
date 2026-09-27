@@ -7,7 +7,7 @@ import FounderSection from '@/components/landing/FounderSection'
 import TopicTicker from '@/components/landing/TopicTicker'
 import Snowfall from '@/components/landing/Snowfall'
 import MountainHero from '@/components/landing/MountainHero'
-import AudiencePhoto from '@/components/landing/AudiencePhoto'
+import HeroPhoto from '@/components/landing/HeroPhoto'
 
 const STEPS = [
   { title: 'Draw a surprise topic', text: 'A fresh prompt every session. Nothing to prepare, nothing to rehearse.' },
@@ -63,8 +63,7 @@ export default function HomePage() {
 
       <main>
         <div className="hero-shell">
-          <Snowfall />
-          <MountainHero />
+          <HeroPhoto />
           <section className="hero-copy">
             <h1 className="hero-title rise">Become dangerously articulate.</h1>
             <p className="hero-lede rise rise-1">
@@ -81,8 +80,6 @@ export default function HomePage() {
             </div>
           </section>
         </div>
-
-        <AudiencePhoto />
 
         <section id="how-it-works" className="section">
           <div className="wrap">
@@ -186,8 +183,10 @@ export default function HomePage() {
 
         <FounderSection />
 
-        <section className="closing">
-          <div className="wrap">
+        <section className="closing-scene">
+          <Snowfall />
+          <MountainHero />
+          <div className="wrap closing">
             <h2 className="h2">One take. One minute.<br />No retakes.</h2>
             <Link href="/record" className="btn btn-lg btn-ink">Take your first one</Link>
           </div>

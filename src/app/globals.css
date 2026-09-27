@@ -164,12 +164,19 @@ section[id] { scroll-margin-top: 88px; }
 
 /* Hero */
 .hero-shell { position: relative; isolation: isolate; }
-.hero-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(180deg, #e4edf8 0%, #edf3fa 38%, var(--bg) 70%);
+/* Full-bleed opening photo; fades into the page at its base like the
+   mountain scene does. */
+.hero-photo {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 48vw, 62svh);
+  margin-bottom: 40px;
+  mask-image: linear-gradient(180deg, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
+}
+.hero-photo-img {
+  object-fit: cover;
+  object-position: 50% 72%;
 }
 
 .hero-copy {
@@ -237,32 +244,6 @@ section[id] { scroll-margin-top: 88px; }
   margin: 0;
   max-width: 36em;
   text-wrap: pretty;
-}
-
-/* Audience photo */
-.audience { margin: 0; }
-.audience-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2000 / 1131;
-  object-fit: cover;
-  object-position: 50% 70%;
-  border-radius: 28px;
-  box-shadow: var(--shadow-soft);
-}
-.audience-caption {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 48px;
-  align-items: end;
-  margin-top: 32px;
-}
-@media (max-width: 900px) {
-  .audience-caption { grid-template-columns: 1fr; gap: 16px; }
-}
-@media (max-width: 640px) {
-  .audience-img { border-radius: 20px; aspect-ratio: 4 / 3; }
 }
 
 /* How it works: a real sequence, so numerals earn their place. */
@@ -354,8 +335,21 @@ section[id] { scroll-margin-top: 88px; }
   align-items: start;
 }
 
-/* Closing */
-.closing { text-align: center; padding: 140px 0 120px; }
+/* Closing: the snowy mountain and floating mic, then the last call to action */
+.closing-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 120px;
+}
+.closing-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, var(--bg) 0%, #e8eff8 30%, #edf3fa 60%, var(--bg) 100%);
+}
+.closing { text-align: center; padding: 8px 0 120px; }
 .closing .h2 { font-size: clamp(40px, 6.4vw, 80px); margin-bottom: 36px; }
 
 .site-footer { border-top: 1px solid var(--hairline); }
@@ -395,7 +389,8 @@ section[id] { scroll-margin-top: 88px; }
   .steps { grid-template-columns: 1fr; }
   .step-num { margin-bottom: 16px; }
   .price-main, .price-list { padding: 32px 24px; }
-  .closing { padding: 100px 0 88px; }
+  .closing { padding: 8px 0 88px; }
+  .closing-scene { margin-top: 88px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
