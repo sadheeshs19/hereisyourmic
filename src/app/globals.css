@@ -149,6 +149,60 @@ section[id] { scroll-margin-top: 88px; }
 .btn-ink { background: var(--heading); color: #ffffff; }
 .btn-ink:hover { background: var(--accent); }
 .btn-line { border: 1px solid var(--hairline); color: var(--heading); background: transparent; }
+
+/* Start button: every few seconds the label dashes forward, streaking off to
+   the right and sliding back in from the left. Hover plays the dash at once. */
+.btn-go {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-go-label {
+  display: inline-block;
+  animation: go-dash 3.6s cubic-bezier(0.6, 0, 0.2, 1) 1.2s infinite;
+}
+.btn-go::before,
+.btn-go::after {
+  content: "";
+  position: absolute;
+  left: -45%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75));
+  opacity: 0;
+  pointer-events: none;
+  animation: go-streak 3.6s cubic-bezier(0.6, 0, 0.2, 1) 1.2s infinite;
+}
+.btn-go::before { top: 36%; width: 42%; }
+.btn-go::after { top: 62%; width: 28%; animation-delay: 1.26s; }
+.btn-go:hover .btn-go-label { animation: go-dash-once 0.75s cubic-bezier(0.6, 0, 0.2, 1) 1; }
+.btn-go:hover::before,
+.btn-go:hover::after { animation: go-streak-once 0.75s cubic-bezier(0.6, 0, 0.2, 1) 1; }
+
+@keyframes go-dash {
+  0%, 62% { transform: translateX(0) skewX(0deg); opacity: 1; }
+  72% { transform: translateX(150%) skewX(-18deg); opacity: 0; }
+  73% { transform: translateX(-150%) skewX(-18deg); opacity: 0; }
+  86% { transform: translateX(5%) skewX(-6deg); opacity: 1; }
+  92%, 100% { transform: translateX(0) skewX(0deg); opacity: 1; }
+}
+@keyframes go-streak {
+  0%, 62% { transform: translateX(0); opacity: 0; }
+  66% { opacity: 1; }
+  76%, 100% { transform: translateX(420%); opacity: 0; }
+}
+@keyframes go-dash-once {
+  0% { transform: translateX(0) skewX(0deg); opacity: 1; }
+  40% { transform: translateX(150%) skewX(-18deg); opacity: 0; }
+  41% { transform: translateX(-150%) skewX(-18deg); opacity: 0; }
+  80% { transform: translateX(5%) skewX(-6deg); opacity: 1; }
+  100% { transform: translateX(0) skewX(0deg); opacity: 1; }
+}
+@keyframes go-streak-once {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  45%, 100% { transform: translateX(420%); opacity: 0; }
+}
 .btn-line:hover { border-color: rgba(var(--ink-rgb), 0.35); }
 .text-link {
   color: var(--accent);
@@ -186,12 +240,14 @@ section[id] { scroll-margin-top: 88px; }
   padding: clamp(48px, 9vh, 104px) 24px 56px;
 }
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 7.6vw, 96px);
-  font-weight: 650;
-  font-variation-settings: "wdth" 94, "opsz" 56;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-family: var(--font-speed), var(--font-display);
+  font-style: italic;
+  font-size: clamp(48px, 8.6vw, 112px);
+  font-weight: 850;
+  font-stretch: 72%;
+  font-variation-settings: "wdth" 72;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   color: var(--heading);
   margin: 0 0 24px;
   text-wrap: balance;
