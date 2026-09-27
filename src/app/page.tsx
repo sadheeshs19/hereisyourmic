@@ -7,6 +7,7 @@ import FounderSection from '@/components/landing/FounderSection'
 import TopicTicker from '@/components/landing/TopicTicker'
 import Snowfall from '@/components/landing/Snowfall'
 import MountainHero from '@/components/landing/MountainHero'
+import AudiencePhoto from '@/components/landing/AudiencePhoto'
 
 const STEPS = [
   { title: 'Draw a surprise topic', text: 'A fresh prompt every session. Nothing to prepare, nothing to rehearse.' },
@@ -80,6 +81,8 @@ export default function HomePage() {
             </div>
           </section>
         </div>
+
+        <AudiencePhoto />
 
         <section id="how-it-works" className="section">
           <div className="wrap">
