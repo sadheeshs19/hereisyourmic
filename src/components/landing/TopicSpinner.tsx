@@ -59,8 +59,8 @@ export default function TopicSpinner() {
             key={cat}
             onClick={() => handleFilter(cat)}
             style={{
-              background: active === cat ? 'rgba(245,158,11,0.15)' : 'transparent',
-              border: `1px solid ${active === cat ? 'rgba(245,158,11,0.4)' : 'var(--hairline)'}`,
+              background: active === cat ? 'rgba(var(--accent-rgb), 0.15)' : 'transparent',
+              border: `1px solid ${active === cat ? 'rgba(var(--accent-rgb), 0.4)' : 'var(--hairline)'}`,
               color: active === cat ? 'var(--accent)' : 'var(--body)',
               borderRadius: 999, padding: '8px 16px', fontSize: 13, fontWeight: 600,
               cursor: 'pointer', transition: 'all 0.2s',
@@ -87,7 +87,7 @@ export default function TopicSpinner() {
                 fontFamily: 'var(--font-display)',
                 fontWeight: isCurrent ? 700 : 500,
                 color: isCurrent ? 'var(--accent-ink)' : 'var(--heading)',
-                background: isCurrent ? 'var(--accent)' : 'rgba(250,250,249,0.04)',
+                background: isCurrent ? 'var(--accent)' : 'rgba(var(--ink-rgb), 0.04)',
                 border: `1px solid ${isCurrent ? 'var(--accent)' : 'var(--hairline)'}`,
                 display: 'inline-flex', alignItems: 'center', gap: 8,
                 animation: isCurrent ? 'cloud-pulse 0.6s ease' : undefined,

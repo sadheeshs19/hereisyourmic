@@ -180,7 +180,7 @@ export default function RecordFlow({
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <span style={{
             fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em',
-            color: 'var(--accent)', background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.25)',
+            color: 'var(--accent)', background: 'rgba(var(--accent-rgb), 0.1)', border: '1px solid rgba(var(--accent-rgb), 0.25)',
             borderRadius: 999, padding: '6px 16px',
           }}>
             {challengeId && dayNumber !== null
@@ -233,22 +233,22 @@ export default function RecordFlow({
                   }}>
                     {[0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56].map((delay, i) => (
                       <div key={i} style={{
-                        width: 4, background: '#F87171', borderRadius: 4, height: 24,
+                        width: 4, background: '#DC2626', borderRadius: 4, height: 24,
                         animation: `waveform-bar 0.9s ease-in-out ${delay}s infinite`,
                       }} />
                     ))}
                   </div>
                   <p style={{
                     fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 700,
-                    margin: '0 0 16px', color: secondsLeft <= 10 ? '#F87171' : 'var(--heading)',
+                    margin: '0 0 16px', color: secondsLeft <= 10 ? '#DC2626' : 'var(--heading)',
                   }}>
                     0:{String(secondsLeft).padStart(2, '0')}
                   </p>
                   <button
                     onClick={handleStop}
                     style={{
-                      background: 'rgba(248,113,113,0.12)', border: '1px solid rgba(248,113,113,0.4)',
-                      color: '#F87171', borderRadius: 999, padding: '10px 28px', fontSize: 14, fontWeight: 700,
+                      background: 'rgba(220, 38, 38, 0.12)', border: '1px solid rgba(220, 38, 38, 0.4)',
+                      color: '#DC2626', borderRadius: 999, padding: '10px 28px', fontSize: 14, fontWeight: 700,
                       cursor: 'pointer',
                     }}
                   >Stop</button>
@@ -279,9 +279,9 @@ export default function RecordFlow({
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
               {[
                 { label: 'Clarity', score: analysis.clarity_score, color: 'var(--accent)' },
-                { label: 'Confidence', score: analysis.confidence_score, color: '#60A5FA' },
-                { label: 'Filler Control', score: analysis.filler_score, color: '#FBBF24' },
-                { label: 'Structure', score: analysis.structure_score, color: '#34D399' },
+                { label: 'Confidence', score: analysis.confidence_score, color: '#0284C7' },
+                { label: 'Filler Control', score: analysis.filler_score, color: '#D97706' },
+                { label: 'Structure', score: analysis.structure_score, color: '#059669' },
               ].map((s) => (
                 <div key={s.label} style={{
                   background: 'var(--surface)', border: '1px solid var(--hairline)',
@@ -323,7 +323,7 @@ export default function RecordFlow({
             <button
               onClick={fetchTopic}
               style={{
-                background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)',
+                background: 'rgba(var(--accent-rgb), 0.1)', border: '1px solid rgba(var(--accent-rgb), 0.3)',
                 color: 'var(--accent)', borderRadius: 999, padding: '12px 28px', fontSize: 14, fontWeight: 700,
                 cursor: 'pointer',
               }}

@@ -4,7 +4,7 @@ export default function FounderSection() {
       <div className="founder-grid">
         <div style={{
           width: 160, height: 160, borderRadius: '50%', background: 'var(--surface)',
-          border: '2px solid rgba(245,158,11,0.3)', display: 'flex',
+          border: '2px solid rgba(var(--accent-rgb), 0.3)', display: 'flex',
           alignItems: 'center', justifyContent: 'center', fontSize: 64,
           margin: '0 auto',
         }}>🎙️</div>

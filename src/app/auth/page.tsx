@@ -98,7 +98,7 @@ export default function AuthPage() {
           />
 
           {error && (
-            <p style={{ color: '#F87171', fontSize: 13, margin: 0, textAlign: 'center' }}>
+            <p style={{ color: '#DC2626', fontSize: 13, margin: 0, textAlign: 'center' }}>
               {error}
             </p>
           )}

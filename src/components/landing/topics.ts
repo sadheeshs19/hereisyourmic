@@ -3,11 +3,11 @@ export type Topic = { category: string; text: string }
 export const CATEGORIES = ['All Topics', 'Technology', 'Business', 'Culture', 'Philosophy', 'Hot Takes']
 
 export const CATEGORY_COLOR: Record<string, string> = {
-  Technology: '#60A5FA',
-  Business: '#34D399',
-  Culture: '#F472B6',
-  Philosophy: '#A78BFA',
-  'Hot Takes': '#F59E0B',
+  Technology: '#0284C7',
+  Business: '#059669',
+  Culture: '#DB2777',
+  Philosophy: '#7C3AED',
+  'Hot Takes': '#D97706',
 }
 
 export const TOPICS: Topic[] = [

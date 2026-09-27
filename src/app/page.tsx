@@ -7,6 +7,7 @@ import FounderSection from '@/components/landing/FounderSection'
 import Reveal from '@/components/landing/Reveal'
 import TopicTicker from '@/components/landing/TopicTicker'
 import TopicMarquee from '@/components/landing/TopicMarquee'
+import Snowfall from '@/components/landing/Snowfall'
 
 const STATS = [
   { value: '60s', label: 'per take — that\'s it' },
@@ -16,10 +17,10 @@ const STATS = [
 ]
 
 const JOURNEY_STOPS = [
-  { day: 1, emoji: '😬', label: 'Day 1', tags: ['Rambling', 'Too many fillers'], color: '#F87171' },
-  { day: 3, emoji: '🙂', label: 'Day 3', tags: ['Finding rhythm'], color: '#FBBF24' },
-  { day: 5, emoji: '🤔', label: 'Day 5', tags: ['Clearer structure'], color: '#F59E0B' },
-  { day: 7, emoji: '😎', label: 'Day 7', tags: ['Confident', 'Clear opening'], color: '#34D399' },
+  { day: 1, emoji: '😬', label: 'Day 1', tags: ['Rambling', 'Too many fillers'], color: '#DC2626' },
+  { day: 3, emoji: '🙂', label: 'Day 3', tags: ['Finding rhythm'], color: '#D97706' },
+  { day: 5, emoji: '🤔', label: 'Day 5', tags: ['Clearer structure'], color: '#D97706' },
+  { day: 7, emoji: '😎', label: 'Day 7', tags: ['Confident', 'Clear opening'], color: '#059669' },
 ]
 
 export default function HomePage() {
@@ -54,6 +55,7 @@ export default function HomePage() {
 
       {/* HERO */}
       <div className="hero-shell">
+      <Snowfall />
       <section className="landing-section" style={{
         textAlign: 'center', padding: '68px 32px 52px',
         maxWidth: 780, margin: '0 auto',
@@ -66,8 +68,8 @@ export default function HomePage() {
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
           {['1) Draw a surprise prompt', '2) Talk for 60 seconds', '3) Get scored by AI'].map((s, i) => (
             <span key={i} style={{
-              background: i === 0 ? 'rgba(245,158,11,0.1)' : 'rgba(250,250,249,0.03)',
-              border: `1px solid ${i === 0 ? 'rgba(245,158,11,0.3)' : 'var(--hairline)'}`,
+              background: i === 0 ? 'rgba(var(--accent-rgb), 0.1)' : 'rgba(var(--ink-rgb), 0.03)',
+              border: `1px solid ${i === 0 ? 'rgba(var(--accent-rgb), 0.3)' : 'var(--hairline)'}`,
               borderRadius: 999, padding: '6px 14px', fontSize: 13, fontWeight: 600,
               color: i === 0 ? 'var(--accent)' : 'var(--muted)',
             }}>{s}</span>
@@ -154,7 +156,7 @@ export default function HomePage() {
               {['AI?', 'Hustle', 'Airplane mode', 'Free will'].map((t, i) => (
                 <span key={i} style={{
                   fontSize: 11, fontWeight: 600, padding: '6px 12px', borderRadius: 999,
-                  background: i === 2 ? 'var(--accent)' : 'rgba(250,250,249,0.05)',
+                  background: i === 2 ? 'var(--accent)' : 'rgba(var(--ink-rgb), 0.05)',
                   color: i === 2 ? 'var(--accent-ink)' : 'var(--muted)',
                   border: i === 2 ? 'none' : '1px solid var(--hairline)',
                 }}>{t}</span>
@@ -181,7 +183,7 @@ export default function HomePage() {
               justifyContent: 'center', gap: 12, marginBottom: 24,
             }}>
               <div style={{
-                width: 12, height: 12, borderRadius: '50%', background: '#F87171',
+                width: 12, height: 12, borderRadius: '50%', background: '#DC2626',
                 animation: 'record-pulse 1.2s ease-in-out infinite',
               }} />
               <div style={{ display: 'flex', alignItems: 'center', gap: 3, height: 32 }}>
@@ -216,12 +218,12 @@ export default function HomePage() {
             }}>
               {[
                 { label: 'Clarity', color: 'var(--accent)', val: '82', fill: '82%', delay: '0s' },
-                { label: 'Confidence', color: '#FBBF24', val: '74', fill: '74%', delay: '0.25s' },
-                { label: 'Filler', color: '#60A5FA', val: '68', fill: '68%', delay: '0.5s' },
+                { label: 'Confidence', color: '#D97706', val: '74', fill: '74%', delay: '0.25s' },
+                { label: 'Filler', color: '#0284C7', val: '68', fill: '68%', delay: '0.5s' },
               ].map((s, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 11 }}>
                   <span style={{ color: 'var(--body)', width: 68, fontWeight: 500 }}>{s.label}</span>
-                  <div style={{ flex: 1, height: 6, background: 'rgba(250,250,249,0.08)', borderRadius: 6, overflow: 'hidden' }}>
+                  <div style={{ flex: 1, height: 6, background: 'rgba(var(--ink-rgb), 0.08)', borderRadius: 6, overflow: 'hidden' }}>
                     <div style={{
                       height: '100%', background: s.color, borderRadius: 6,
                       animation: `progress-fill 3.2s ease-in-out ${s.delay} infinite`,
@@ -254,7 +256,7 @@ export default function HomePage() {
             }}>
               <div style={{
                 position: 'absolute', width: 160, height: 160, borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(245,158,11,0.25), transparent 70%)',
+                background: 'radial-gradient(circle, rgba(var(--accent-rgb), 0.25), transparent 70%)',
               }} />
               <div style={{
                 position: 'relative', zIndex: 2, background: 'var(--accent)', color: 'var(--accent-ink)',
@@ -381,7 +383,7 @@ export default function HomePage() {
               }}>Monthly Plan</p>
               <span style={{
                 fontSize: 11, fontWeight: 700, color: 'var(--accent)',
-                background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.3)',
+                background: 'rgba(var(--accent-rgb), 0.12)', border: '1px solid rgba(var(--accent-rgb), 0.3)',
                 padding: '4px 10px', borderRadius: 999,
               }}>≈ ₹13 / day</span>
             </div>

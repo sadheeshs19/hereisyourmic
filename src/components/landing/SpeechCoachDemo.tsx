@@ -21,15 +21,15 @@ const TOKENS: Tok[] = [
 ]
 
 const STYLE_COLOR: Record<string, string> = {
-  filler: '#F87171',
-  hedge: '#FBBF24',
-  emphasis: '#F59E0B',
+  filler: '#DC2626',
+  hedge: '#D97706',
+  emphasis: '#D97706',
 }
 
 const SCORES = [
-  { label: 'Clarity', score: 66, color: '#F59E0B', note: 'Strong opening premise, but the middle loses shape.' },
-  { label: 'Filler Rate · 4 Flagged', score: 59, color: '#FBBF24', note: '"um," "like," "you know" cluster around your transitions. Replace with a half-second pause.' },
-  { label: 'Confidence', score: 54, color: '#60A5FA', note: 'Hedges ("kind of," "I guess") soften the closer.' },
+  { label: 'Clarity', score: 66, color: '#D97706', note: 'Strong opening premise, but the middle loses shape.' },
+  { label: 'Filler Rate · 4 Flagged', score: 59, color: '#D97706', note: '"um," "like," "you know" cluster around your transitions. Replace with a half-second pause.' },
+  { label: 'Confidence', score: 54, color: '#0284C7', note: 'Hedges ("kind of," "I guess") soften the closer.' },
 ]
 
 const TOTAL_SECONDS = 47
@@ -92,7 +92,7 @@ export default function SpeechCoachDemo() {
             color: 'var(--accent)', fontSize: 14,
           }}>Day 3 · Airplane mode</span>
           <span style={{
-            fontSize: 10, color: done ? '#34D399' : 'var(--muted)', textTransform: 'uppercase',
+            fontSize: 10, color: done ? '#059669' : 'var(--muted)', textTransform: 'uppercase',
             letterSpacing: '0.2em', background: 'var(--bg)', padding: '4px 12px',
             borderRadius: 20, border: '1px solid var(--hairline)',
             transition: 'color 0.4s',
@@ -104,7 +104,7 @@ export default function SpeechCoachDemo() {
           fontSize: 32, fontWeight: 700, color: 'var(--muted)',
           letterSpacing: 2, marginBottom: 20,
         }}>
-          00:{String(elapsed).padStart(2, '0')} <span style={{ color: 'rgba(120,113,108,0.5)' }}>/</span> 01:00
+          00:{String(elapsed).padStart(2, '0')} <span style={{ color: 'var(--muted)' }}>/</span> 01:00
         </p>
         <div style={{ fontSize: 17, lineHeight: 1.85, color: 'var(--body)', minHeight: '5.6em' }}>
           {TOKENS.slice(0, revealed).map((t, i) => (
@@ -114,7 +114,7 @@ export default function SpeechCoachDemo() {
                 color: t.style ? STYLE_COLOR[t.style] : undefined,
                 fontStyle: t.style === 'filler' || t.style === 'hedge' ? 'italic' : undefined,
                 fontWeight: t.style === 'emphasis' ? 700 : undefined,
-                textDecoration: t.style === 'filler' ? 'underline wavy #F87171' : undefined,
+                textDecoration: t.style === 'filler' ? 'underline wavy #DC2626' : undefined,
                 textUnderlineOffset: t.style === 'filler' ? 3 : undefined,
               }}
             >

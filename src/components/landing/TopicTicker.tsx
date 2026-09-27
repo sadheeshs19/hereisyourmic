@@ -19,17 +19,17 @@ export default function TopicTicker() {
   return (
     <div style={{
       display: 'inline-flex', alignItems: 'center', gap: 12, maxWidth: '100%',
-      background: 'rgba(250,250,249,0.03)', border: '1px solid var(--hairline)',
+      background: 'rgba(var(--ink-rgb), 0.03)', border: '1px solid var(--hairline)',
       borderRadius: 999, padding: '8px 18px 8px 8px',
     }}>
       <span style={{
         display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0,
-        background: 'rgba(248,113,113,0.12)', color: '#F87171',
+        background: 'rgba(220, 38, 38, 0.12)', color: '#DC2626',
         fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
         padding: '5px 10px', borderRadius: 999,
       }}>
         <span style={{
-          width: 7, height: 7, borderRadius: '50%', background: '#F87171',
+          width: 7, height: 7, borderRadius: '50%', background: '#DC2626',
           animation: 'record-pulse 1.2s ease-in-out infinite',
         }} />
         Live prompt
