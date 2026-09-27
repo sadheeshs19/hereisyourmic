@@ -313,53 +313,24 @@ section[id] { scroll-margin-top: 88px; }
 }
 .step p { font-size: 15px; line-height: 1.6; margin: 0; }
 
-/* 30-day progress chart */
-.progress-chart {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: 28px;
-  box-shadow: var(--shadow-soft);
-  padding: clamp(16px, 3vw, 36px) clamp(12px, 3vw, 36px) clamp(8px, 2vw, 20px);
-}
-.progress-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.pc-day {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  fill: var(--heading);
-}
-.milestones {
-  list-style: none;
-  margin: 28px 0 0;
-  padding: 0;
+/* First week */
+.week {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--hairline);
 }
-.milestones li {
-  border-top: 2px solid var(--hairline);
-  padding-top: 14px;
-  opacity: 0.4;
-  transition: opacity 0.5s ease, border-color 0.5s ease;
-}
-.milestones li.is-on { opacity: 1; border-color: var(--heading); }
-.m-day {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 6px;
-}
-.m-text {
-  display: block;
+.week-day { padding: 18px 12px 0 0; border-right: 1px solid transparent; }
+.week-day .d { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.week-day .n {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.01em;
   color: var(--heading);
+  margin-top: 10px;
+  letter-spacing: -0.01em;
 }
-.pc-note { font-size: 14px; color: var(--muted); margin: 24px 0 0; }
+.week-day .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
 
 /* Pricing */
 .price-panel {
@@ -442,10 +413,9 @@ section[id] { scroll-margin-top: 88px; }
 }
 
 @media (max-width: 760px) {
-  .milestones { grid-template-columns: 1fr; gap: 0; }
-  .pc-day { display: none; }
-  .milestones li { padding: 14px 0; display: grid; grid-template-columns: 72px 1fr; align-items: baseline; }
-  .m-day { margin: 0; }
+  .week { grid-template-columns: 1fr; border-top: 0; }
+  .week-day { padding: 14px 0; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: 64px 1fr; align-items: baseline; }
+  .week-day .n { margin-top: 0; }
 }
 
 @media (max-width: 680px) {

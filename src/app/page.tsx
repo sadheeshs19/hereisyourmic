@@ -11,13 +11,22 @@ import MountainScene from '@/components/landing/MountainScene'
 import SmoothScroll from '@/components/landing/SmoothScroll'
 import HeroPhoto from '@/components/landing/HeroPhoto'
 import StepVisual from '@/components/landing/StepVisual'
-import ProgressChart from '@/components/landing/ProgressChart'
 
 const STEPS = [
   { title: 'Draw a surprise topic', text: 'A fresh prompt every session. Nothing to prepare, nothing to rehearse.' },
   { title: 'Speak for sixty seconds', text: 'No script and no retakes. Hit record and answer out loud.' },
   { title: 'Read your feedback', text: 'Filler words, pauses, pace, clarity and confidence, the moment you stop talking.' },
   { title: 'Come back tomorrow', text: 'A new topic every day. Your streak and past takes show how far you’ve come.' },
+]
+
+const WEEK = [
+  { day: 1, note: 'Rambling, lots of filler', color: '#DC2626' },
+  { day: 2 },
+  { day: 3, note: 'Finding a rhythm', color: '#D97706' },
+  { day: 4 },
+  { day: 5, note: 'Clearer structure', color: '#D97706' },
+  { day: 6 },
+  { day: 7, note: 'A confident opening', color: '#059669' },
 ]
 
 const INCLUDED = [
@@ -112,15 +121,24 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="progress" className="section">
+        <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <h2 className="h2">In 30 days, you will…</h2>
-              <p className="lede">
-                One take a day adds up. Here’s what the practice builds, milestone by milestone.
-              </p>
+              <h2 className="h2">What your first week looks like</h2>
+              <p className="lede">One take a day. Most people hear the difference by day seven.</p>
             </div>
-            <ProgressChart />
+            <div className="week">
+              {WEEK.map((w) => (
+                <div key={w.day} className="week-day">
+                  <div className="d">Day {w.day}</div>
+                  {w.note ? (
+                    <div className="n"><span className="dot" style={{ background: w.color }} />{w.note}</div>
+                  ) : (
+                    <div className="n" style={{ color: 'var(--muted)', fontWeight: 400 }} aria-hidden>&nbsp;</div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
