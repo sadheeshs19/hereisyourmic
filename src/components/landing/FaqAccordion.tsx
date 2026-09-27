@@ -29,26 +29,31 @@ export default function FaqAccordion() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 720, margin: '0 auto' }}>
+    <div style={{ borderTop: '1px solid var(--hairline)' }}>
       {FAQS.map((item, i) => {
         const isOpen = open === i
         return (
-          <div key={i} style={{
-            background: 'var(--surface)',
-          }}>
+          <div key={i} style={{ borderBottom: '1px solid var(--hairline)' }}>
             <button
               onClick={() => setOpen(isOpen ? null : i)}
+              aria-expanded={isOpen}
               style={{
                 width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 background: 'transparent', border: 'none', cursor: 'pointer',
-                padding: '18px 22px', textAlign: 'left',
+                padding: '22px 0', textAlign: 'left', gap: 24,
               }}
             >
-              <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--heading)', fontFamily: 'var(--font-display)' }}>{item.q}</span>
               <span style={{
-                display: 'inline-block', color: 'var(--accent)', fontSize: 18, flexShrink: 0, marginLeft: 16,
-                transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.25s ease',
-              }}>⌄</span>
+                fontSize: 19, fontWeight: 600, color: 'var(--heading)',
+                fontFamily: 'var(--font-display)', letterSpacing: '-0.01em',
+              }}>{item.q}</span>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden style={{ flexShrink: 0, color: 'var(--heading)' }}>
+                <path d="M3 9h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path
+                  d="M9 3v12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"
+                  style={{ transformOrigin: 'center', transform: isOpen ? 'scaleY(0)' : 'scaleY(1)', transition: 'transform 0.25s ease' }}
+                />
+              </svg>
             </button>
             <div style={{
               display: 'grid',
@@ -57,8 +62,8 @@ export default function FaqAccordion() {
             }}>
               <div style={{ overflow: 'hidden' }}>
                 <p style={{
-                  margin: 0, padding: '0 22px 20px', fontSize: 14, lineHeight: 1.65,
-                  color: 'var(--body)',
+                  margin: 0, padding: '0 40px 24px 0', fontSize: 16, lineHeight: 1.65,
+                  color: 'var(--body)', maxWidth: '38em',
                 }}>{item.a}</p>
               </div>
             </div>
