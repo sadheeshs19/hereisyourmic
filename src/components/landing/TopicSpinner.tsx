@@ -91,7 +91,7 @@ export default function TopicSpinner() {
                 color: isCurrent ? '#ffffff' : 'var(--heading)',
                 background: isCurrent ? 'var(--heading)' : 'var(--bg)',
                 border: `1px solid ${isCurrent ? 'var(--heading)' : 'var(--hairline)'}`,
-                boxShadow: isCurrent ? '0 0 0 6px rgba(224, 163, 58, 0.22)' : undefined,
+                boxShadow: isCurrent ? '0 0 0 6px rgba(125, 211, 252, 0.35)' : undefined,
                 display: 'inline-flex', alignItems: 'center', gap: 8,
                 animation: isCurrent ? 'cloud-pulse 0.6s ease' : undefined,
               }}

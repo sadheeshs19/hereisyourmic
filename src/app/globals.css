@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Alpine palette: snow base, glacier ink, lapis for interaction, and gold
-   reserved for the mic's glow. One typeface (Bricolage Grotesque) set via
+/* Alpine palette: snow base, glacier ink, lapis for interaction, and an icy
+   glow reserved for the mic. One typeface (Bricolage Grotesque) set via
    next/font in layout.tsx as --font-sans. */
 :root {
   --bg: #f5f8fb;
@@ -11,7 +11,6 @@
   --accent-rgb: 30, 71, 184;
   --accent-hover: #173a99;
   --accent-ink: #ffffff;
-  --gold: #e0a33a;
   --ink-rgb: 14, 26, 43;
   --heading: #0e1a2b;
   --body: #44546a;

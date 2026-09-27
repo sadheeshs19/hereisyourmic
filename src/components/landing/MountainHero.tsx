@@ -1,7 +1,20 @@
-// Hero illustration: layered snowy mountains with a glowing wireless mic
+// Hero illustration: layered snowy mountains with a glowing platinum wireless mic
 // floating over the snow in front of the main peak, bobbing like a game
 // pickup. Pure SVG so it stays crisp at any width; the bob, glow, sound rings
 // and sparkles are animated in globals.css.
+
+// Platinum head with an icy glow, to sit in the snowy palette. Swap these to
+// recolor the mic.
+const MIC = {
+  grille: ['#64748b', '#f8fafc', '#cbd5e1', '#475569'],
+  mesh: '#334155',
+  highlight: '#ffffff',
+  shade: '#0f172a',
+  glowCore: '#e0f2fe',
+  glow: '#7dd3fc',
+  groundGlow: '#bae6fd',
+  sparkle: '#f0f9ff',
+}
 
 const SPARKLES = [
   { x: 600, y: 200, r: 2.5, d: '0s' },
@@ -41,19 +54,19 @@ export default function MountainHero() {
             <stop offset="1" stopColor="#f3f7fc" />
           </linearGradient>
           <radialGradient id="mh-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#fde68a" stopOpacity="0.95" />
-            <stop offset="0.35" stopColor="#fbbf24" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#fbbf24" stopOpacity="0" />
+            <stop offset="0" stopColor={MIC.glowCore} stopOpacity="0.95" />
+            <stop offset="0.35" stopColor={MIC.glow} stopOpacity="0.45" />
+            <stop offset="1" stopColor={MIC.glow} stopOpacity="0" />
           </radialGradient>
           <radialGradient id="mh-ground-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#fcd34d" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#fcd34d" stopOpacity="0" />
+            <stop offset="0" stopColor={MIC.groundGlow} stopOpacity="0.6" />
+            <stop offset="1" stopColor={MIC.groundGlow} stopOpacity="0" />
           </radialGradient>
           <linearGradient id="mh-grille" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#b45309" />
-            <stop offset="0.35" stopColor="#fde68a" />
-            <stop offset="0.6" stopColor="#fbbf24" />
-            <stop offset="1" stopColor="#92400e" />
+            <stop offset="0" stopColor={MIC.grille[0]} />
+            <stop offset="0.35" stopColor={MIC.grille[1]} />
+            <stop offset="0.6" stopColor={MIC.grille[2]} />
+            <stop offset="1" stopColor={MIC.grille[3]} />
           </linearGradient>
           <linearGradient id="mh-body" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#1e293b" />
@@ -70,10 +83,10 @@ export default function MountainHero() {
             <circle cx="720" cy="226" r="52" />
           </clipPath>
           <radialGradient id="mh-sheen" cx="0.32" cy="0.28" r="0.75">
-            <stop offset="0" stopColor="#fffbeb" stopOpacity="0.9" />
-            <stop offset="0.25" stopColor="#fffbeb" stopOpacity="0.25" />
-            <stop offset="0.7" stopColor="#78350f" stopOpacity="0" />
-            <stop offset="1" stopColor="#78350f" stopOpacity="0.35" />
+            <stop offset="0" stopColor={MIC.highlight} stopOpacity="0.9" />
+            <stop offset="0.25" stopColor={MIC.highlight} stopOpacity="0.25" />
+            <stop offset="0.7" stopColor={MIC.shade} stopOpacity="0" />
+            <stop offset="1" stopColor={MIC.shade} stopOpacity="0.35" />
           </radialGradient>
           <filter id="mh-soft" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="6" />
@@ -111,7 +124,7 @@ export default function MountainHero() {
         {/* The floating wireless mic */}
         <g className="mh-bob">
           <circle className="mh-glow" cx="720" cy="236" r="160" fill="url(#mh-glow)" />
-          <g fill="none" stroke="#fbbf24" strokeWidth="2">
+          <g fill="none" stroke={MIC.glow} strokeWidth="2">
             <circle className="mh-ring" cx="720" cy="236" r="70" />
             <circle className="mh-ring mh-ring-2" cx="720" cy="236" r="70" />
             <circle className="mh-ring mh-ring-3" cx="720" cy="236" r="70" />
@@ -130,16 +143,16 @@ export default function MountainHero() {
           </g>
           {/* Stub antenna */}
           <rect x="712" y="472" width="16" height="24" rx="6" fill="#0f172a" />
-          <rect x="715" y="490" width="10" height="6" rx="3" fill="#fbbf24" />
+          <rect x="715" y="490" width="10" height="6" rx="3" fill={MIC.glow} />
 
           {/* Collar */}
           <path d="M672 272 L768 272 L760 296 L680 296 Z" fill="url(#mh-band)" />
           <rect x="672" y="270" width="96" height="6" rx="3" fill="#e2e8f0" />
 
           {/* Ball grille head */}
-          <circle cx="720" cy="226" r="56" fill="#fbbf24" opacity="0.55" filter="url(#mh-soft)" />
+          <circle cx="720" cy="226" r="56" fill={MIC.glow} opacity="0.55" filter="url(#mh-soft)" />
           <circle cx="720" cy="226" r="52" fill="url(#mh-grille)" />
-          <g clipPath="url(#mh-head-clip)" stroke="#92400e" strokeOpacity="0.4" strokeWidth="1.4">
+          <g clipPath="url(#mh-head-clip)" stroke={MIC.mesh} strokeOpacity="0.4" strokeWidth="1.4">
             {Array.from({ length: 14 }, (_, i) => (
               <line key={`h${i}`} x1="660" x2="780" y1={176 + i * 8} y2={176 + i * 8} />
             ))}
@@ -152,7 +165,7 @@ export default function MountainHero() {
 
         {/* Sparkles */}
         {SPARKLES.map((s, i) => (
-          <circle key={i} className="mh-sparkle" cx={s.x} cy={s.y} r={s.r} fill="#fef3c7" style={{ animationDelay: s.d }} />
+          <circle key={i} className="mh-sparkle" cx={s.x} cy={s.y} r={s.r} fill={MIC.sparkle} style={{ animationDelay: s.d }} />
         ))}
       </svg>
     </div>
