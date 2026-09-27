@@ -4,6 +4,16 @@ import SpeechCoachDemo from '@/components/landing/SpeechCoachDemo'
 import TopicSpinner from '@/components/landing/TopicSpinner'
 import FaqAccordion from '@/components/landing/FaqAccordion'
 import FounderSection from '@/components/landing/FounderSection'
+import Reveal from '@/components/landing/Reveal'
+import TopicTicker from '@/components/landing/TopicTicker'
+import TopicMarquee from '@/components/landing/TopicMarquee'
+
+const STATS = [
+  { value: '60s', label: 'per take — that\'s it' },
+  { value: '5', label: 'things scored, every take' },
+  { value: '0', label: 'scripts or retakes' },
+  { value: '₹399', label: 'once. No subscription' },
+]
 
 const JOURNEY_STOPS = [
   { day: 1, emoji: '😬', label: 'Day 1', tags: ['Rambling', 'Too many fillers'], color: '#F87171' },
@@ -20,33 +30,38 @@ export default function HomePage() {
     }}>
 
       {/* NAV */}
-      <nav style={{
+      <header className="site-nav">
+      <nav className="site-nav-inner" style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '20px 32px', maxWidth: 1100, margin: '0 auto',
+        padding: '12px 32px', maxWidth: 1100, margin: '0 auto',
       }}>
-        <Link href="/">
-          <Logo height={56} />
+        <Link href="/" aria-label="Here Is Your Mic home">
+          <Logo height={44} />
         </Link>
         <div style={{ display: 'flex', gap: 22, alignItems: 'center' }}>
           <a href="#how-it-works" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>How It Works</a>
           <a href="#topics" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>Topics</a>
           <a href="#pricing" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>Pricing</a>
           <a href="#faq" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>FAQ</a>
-          <Link href="/auth" style={{
+          <Link href="/auth" className="btn-ghost" style={{
             background: 'transparent', border: '1px solid var(--hairline)',
             borderRadius: 999, padding: '9px 20px', fontSize: 14, fontWeight: 600,
             color: 'var(--heading)', textDecoration: 'none',
           }}>Sign In</Link>
         </div>
       </nav>
+      </header>
 
       {/* HERO */}
-      <section style={{
+      <div className="hero-shell">
+      <section className="landing-section" style={{
         textAlign: 'center', padding: '68px 32px 52px',
         maxWidth: 780, margin: '0 auto',
       }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}>
-          <Logo height={200} preload />
+          <div className="hero-logo">
+            <Logo height={200} preload />
+          </div>
         </div>
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
           {['1) Draw a surprise prompt', '2) Talk for 60 seconds', '3) Get scored by AI'].map((s, i) => (
@@ -64,7 +79,7 @@ export default function HomePage() {
           lineHeight: 1.08, margin: '0 0 20px', letterSpacing: '-0.02em', color: 'var(--heading)',
         }}>
           Become dangerously{' '}
-          <span style={{ color: 'var(--accent)' }}>articulate</span>
+          <span className="text-shine">articulate</span>
         </h1>
         <p style={{
           fontSize: 18, color: 'var(--body)', lineHeight: 1.65,
@@ -74,20 +89,51 @@ export default function HomePage() {
           that trains you to think on your feet and speak with{' '}
           <span style={{ color: 'var(--accent)', fontWeight: 600 }}>confidence</span>.
         </p>
-        <Link href="/record" style={{
-          display: 'inline-flex', alignItems: 'center', gap: 8,
-          background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 16,
-          padding: '14px 32px', borderRadius: 999, textDecoration: 'none',
-        }}>
-          Take your first one →
-        </Link>
-        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12 }}>
+        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link href="/record" className="btn-primary" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 16,
+            padding: '14px 32px', borderRadius: 999, textDecoration: 'none',
+          }}>
+            Take your first one <span className="arrow">→</span>
+          </Link>
+          <a href="#feedback" className="btn-ghost" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            border: '1px solid var(--hairline)', color: 'var(--heading)', fontWeight: 600, fontSize: 16,
+            padding: '14px 28px', borderRadius: 999, textDecoration: 'none',
+          }}>
+            See the feedback
+          </a>
+        </div>
+        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 14, marginBottom: 36 }}>
           Free · No signup needed for your first take
         </p>
+        <TopicTicker />
+      </section>
+      </div>
+
+      {/* TOPIC MARQUEE */}
+      <section aria-label="Sample topics" style={{ padding: '24px 0 8px' }}>
+        <TopicMarquee />
       </section>
 
+      {/* STATS */}
+      <Reveal as="section" className="landing-section" style={{ padding: '56px 32px 0', maxWidth: 1100, margin: '0 auto' }}>
+        <div className="seam-grid stats-grid">
+          {STATS.map((s) => (
+            <div key={s.label} className="seam-card" style={{ background: 'var(--surface)', padding: '28px 24px', textAlign: 'center' }}>
+              <p style={{
+                fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(30px, 4vw, 42px)',
+                color: 'var(--heading)', lineHeight: 1, margin: '0 0 8px',
+              }}>{s.value}</p>
+              <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
       {/* HOW IT WORKS — 4 steps */}
-      <section id="how-it-works" style={{ padding: '80px 32px', maxWidth: 1100, margin: '0 auto' }}>
+      <Reveal as="section" id="how-it-works" className="landing-section" style={{ padding: '80px 32px', maxWidth: 1100, margin: '0 auto' }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 48,
@@ -99,7 +145,7 @@ export default function HomePage() {
         <div className="seam-grid how-it-works-grid">
 
           {/* Step 1: Draw a topic */}
-          <div style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
+          <div className="seam-card" style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
             <div style={{
               background: 'var(--bg)', border: '1px solid var(--hairline)',
               borderRadius: 16, height: 128, display: 'flex', alignItems: 'center',
@@ -128,7 +174,7 @@ export default function HomePage() {
           </div>
 
           {/* Step 2: Speak Daily */}
-          <div style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
+          <div className="seam-card" style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
             <div style={{
               background: 'var(--bg)', border: '1px solid var(--hairline)',
               borderRadius: 16, height: 128, display: 'flex', alignItems: 'center',
@@ -162,7 +208,7 @@ export default function HomePage() {
           </div>
 
           {/* Step 3: Analysis */}
-          <div style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
+          <div className="seam-card" style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
             <div style={{
               background: 'var(--bg)', border: '1px solid var(--hairline)',
               borderRadius: 16, height: 128, display: 'flex', flexDirection: 'column',
@@ -200,7 +246,7 @@ export default function HomePage() {
           </div>
 
           {/* Step 4: Build the streak */}
-          <div style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
+          <div className="seam-card" style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
             <div style={{
               background: 'var(--bg)', border: '1px solid var(--hairline)',
               borderRadius: 16, height: 128, display: 'flex', alignItems: 'center',
@@ -230,10 +276,10 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* SPEECH COACH DEMO */}
-      <section id="feedback" style={{ padding: '80px 32px', maxWidth: 1000, margin: '0 auto' }}>
+      <Reveal as="section" id="feedback" className="landing-section" style={{ padding: '80px 32px', maxWidth: 1000, margin: '0 auto' }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 16,
@@ -248,10 +294,10 @@ export default function HomePage() {
           Watch the analysis unfold as the recording plays. No dashboards to dig through — feedback finds you.
         </p>
         <SpeechCoachDemo />
-      </section>
+      </Reveal>
 
       {/* 7-DAY JOURNEY TIMELINE */}
-      <section style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
+      <Reveal as="section" className="landing-section" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 12,
@@ -295,10 +341,10 @@ export default function HomePage() {
             )
           })}
         </div>
-      </section>
+      </Reveal>
 
       {/* TOPIC CLOUD */}
-      <section id="topics" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
+      <Reveal as="section" id="topics" className="landing-section" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 12,
@@ -310,10 +356,10 @@ export default function HomePage() {
           6 categories · shuffled fresh every session
         </p>
         <TopicSpinner />
-      </section>
+      </Reveal>
 
       {/* PRICING */}
-      <section id="pricing" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
+      <Reveal as="section" id="pricing" className="landing-section" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 12,
@@ -325,13 +371,20 @@ export default function HomePage() {
           One-time payment. No subscriptions, no auto-renewal.
         </p>
 
-        <div className="seam-grid pricing-grid">
+        <div className="price-card">
           {/* Monthly Plan */}
-          <div style={{ background: 'var(--surface)', padding: '32px 28px 28px' }}>
-            <p style={{
-              fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
-              color: 'var(--muted)', marginBottom: 10, fontWeight: 600,
-            }}>Monthly Plan</p>
+          <div style={{ background: 'var(--surface)', padding: '32px 28px 28px', borderRadius: 23 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+              <p style={{
+                fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
+                color: 'var(--muted)', margin: 0, fontWeight: 600,
+              }}>Monthly Plan</p>
+              <span style={{
+                fontSize: 11, fontWeight: 700, color: 'var(--accent)',
+                background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.3)',
+                padding: '4px 10px', borderRadius: 999,
+              }}>≈ ₹13 / day</span>
+            </div>
             <p style={{
               fontFamily: 'var(--font-display)', fontWeight: 700,
               fontSize: 44, color: 'var(--heading)', marginBottom: 4,
@@ -348,7 +401,7 @@ export default function HomePage() {
                 display: 'flex', alignItems: 'baseline', gap: 8,
                 padding: '9px 0', borderTop: '1px solid var(--hairline)',
               }}>
-                <span style={{ color: 'var(--accent)', fontSize: 13 }}>+</span>
+                <span style={{ color: 'var(--accent)', fontSize: 13, fontWeight: 700 }}>✓</span>
                 <span style={{ fontSize: 14, color: 'var(--body)' }}>{line}</span>
               </div>
             ))}
@@ -364,20 +417,20 @@ export default function HomePage() {
                 fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--heading)',
               }}>No limits</span>
             </div>
-            <Link href="/challenge/pick" style={{
+            <Link href="/challenge/pick" className="btn-primary" style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               width: '100%', padding: 15, borderRadius: 999, border: 'none',
               background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 14,
               marginTop: 20, textDecoration: 'none',
             }}>
-              Start the monthly plan →
+              Start the monthly plan <span className="arrow">→</span>
             </Link>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* FAQ */}
-      <section id="faq" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
+      <Reveal as="section" id="faq" className="landing-section" style={{ padding: '80px 32px', maxWidth: 900, margin: '0 auto' }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 40,
@@ -386,50 +439,61 @@ export default function HomePage() {
           Frequently asked <span style={{ color: 'var(--accent)' }}>questions</span>
         </h2>
         <FaqAccordion />
-      </section>
+      </Reveal>
 
       {/* FOUNDER */}
       <FounderSection />
 
       {/* FINAL CTA */}
-      <section style={{
-        textAlign: 'center', padding: '64px 32px 40px',
-        maxWidth: 560, margin: '0 auto',
-      }}>
-        <h2 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 32, fontWeight: 700, lineHeight: 1.15, margin: '0 0 12px', color: 'var(--heading)',
-        }}>
-          One take. One minute.<br />
-          <span style={{ color: 'var(--accent)' }}>No retakes.</span>
-        </h2>
-        <p style={{ fontSize: 15, color: 'var(--body)', margin: '0 0 28px' }}>
-          Tomorrow morning — a topic, a microphone, and you.
-        </p>
-        <Link href="/record" style={{
-          display: 'inline-flex', alignItems: 'center', gap: 8,
-          background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 17,
-          padding: '16px 44px', borderRadius: 999, textDecoration: 'none',
-        }}>
-          Take your first one →
-        </Link>
-      </section>
+      <Reveal as="section" className="landing-section" style={{ padding: '48px 32px 72px', maxWidth: 900, margin: '0 auto' }}>
+        <div className="cta-panel" style={{ textAlign: 'center', padding: 'clamp(40px, 7vw, 72px) 24px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, height: 36, marginBottom: 24 }}>
+            {Array.from({ length: 24 }, (_, i) => (
+              <div key={i} style={{
+                width: 3, background: 'var(--accent)', borderRadius: 3, opacity: 0.4 + (i % 5) * 0.12,
+                animation: `waveform-bar ${0.7 + (i % 4) * 0.15}s ease-in-out ${(i * 0.06).toFixed(2)}s infinite`,
+              }} />
+            ))}
+          </div>
+          <h2 style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(30px, 5vw, 48px)', fontWeight: 700, lineHeight: 1.1, margin: '0 0 14px',
+            color: 'var(--heading)', letterSpacing: '-0.02em',
+          }}>
+            One take. One minute.<br />
+            <span className="text-shine">No retakes.</span>
+          </h2>
+          <p style={{ fontSize: 16, color: 'var(--body)', margin: '0 0 32px' }}>
+            Tomorrow morning — a topic, a microphone, and you.
+          </p>
+          <Link href="/record" className="btn-primary" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 17,
+            padding: '16px 44px', borderRadius: 999, textDecoration: 'none',
+          }}>
+            Here&apos;s your mic <span className="arrow">→</span>
+          </Link>
+        </div>
+      </Reveal>
 
       {/* FOOTER */}
       <footer style={{
         borderTop: '1px solid var(--hairline)',
-        padding: '20px 32px', maxWidth: 900, margin: '0 auto',
+        padding: '28px 32px', maxWidth: 1100, margin: '0 auto',
       }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="footer-grid">
           <span style={{
             fontFamily: 'var(--font-display)',
             fontSize: 16, fontWeight: 700, color: 'var(--heading)',
           }}>
             Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
           </span>
-          <div style={{ display: 'flex', gap: 20 }}>
-            <a href="#" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>Privacy</a>
-            <a href="#" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>Terms</a>
+          <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+            <a className="footer-link" href="#how-it-works" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>How It Works</a>
+            <a className="footer-link" href="#pricing" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>Pricing</a>
+            <a className="footer-link" href="#faq" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>FAQ</a>
+            <a className="footer-link" href="#" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>Privacy</a>
+            <a className="footer-link" href="#" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>Terms</a>
           </div>
         </div>
       </footer>
