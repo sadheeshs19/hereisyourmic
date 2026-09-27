@@ -80,15 +80,9 @@ export default function HomePage() {
             </div>
             <p className="hero-note rise rise-2">Your first take is free, and you don’t need an account.</p>
           </section>
-          <div className="wrap rise rise-3">
-            <HeroPhoto />
-            <div className="hero-ticker">
-              <TopicTicker />
-            </div>
-          </div>
         </div>
 
-        <section id="how-it-works" className="section">
+        <section id="how-it-works" className="section section-after-hero">
           <div className="wrap">
             <div className="section-head">
               <h2 className="h2">How it works</h2>
@@ -106,6 +100,15 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="section" aria-label="The room you’re practising for">
+          <div className="wrap">
+            <HeroPhoto />
+            <div className="hero-ticker">
+              <TopicTicker />
+            </div>
           </div>
         </section>
 

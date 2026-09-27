@@ -286,6 +286,7 @@ section[id] { scroll-margin-top: 88px; }
 
 /* Sections */
 .section { padding: 120px 0 0; }
+.section-after-hero { padding-top: 72px; }
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -492,6 +493,7 @@ section[id] { scroll-margin-top: 88px; }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   .section { padding-top: 88px; }
+  .section-after-hero { padding-top: 56px; }
   .steps { grid-template-columns: 1fr; }
   .price-main, .price-list { padding: 32px 24px; }
   .closing { padding: 8px 0 88px; }
