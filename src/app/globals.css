@@ -231,7 +231,72 @@ section[id] { scroll-margin-top: 88px; }
   object-fit: cover;
   object-position: 50% 68%;
 }
-.hero-ticker { margin-top: 24px; text-align: center; }
+/* "Topic: …" button under the hero kicker; topics roll up one by one. */
+.topic-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: min(540px, 100%);
+  margin: 0 0 24px;
+  padding: 8px 8px 8px 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  color: var(--heading);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.topic-button:hover { border-color: rgba(var(--ink-rgb), 0.3); }
+.topic-button-label {
+  flex-shrink: 0;
+  font-family: var(--font-speed), var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--accent);
+}
+.topic-button-window {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 1.5em;
+  overflow: hidden;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5em;
+}
+.topic-button-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: topic-roll 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.topic-button-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; }
+.topic-button-copy { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 480px) {
+  .topic-button { padding-left: 16px; gap: 8px; }
+  .topic-button-label { font-size: 15px; }
+  .topic-button-window { font-size: 14px; }
+}
+.topic-button-go {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--heading);
+  color: #ffffff;
+  transition: background 0.2s;
+}
+.topic-button:hover .topic-button-go { background: var(--accent); }
+@keyframes topic-roll {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
 
 .hero-copy {
   text-align: center;

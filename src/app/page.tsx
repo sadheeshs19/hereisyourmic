@@ -4,7 +4,7 @@ import SpeechCoachDemo from '@/components/landing/SpeechCoachDemo'
 import TopicSpinner from '@/components/landing/TopicSpinner'
 import FaqAccordion from '@/components/landing/FaqAccordion'
 import FounderSection from '@/components/landing/FounderSection'
-import TopicTicker from '@/components/landing/TopicTicker'
+import TopicButton from '@/components/landing/TopicButton'
 import Snowfall from '@/components/landing/Snowfall'
 import MountainHero from '@/components/landing/MountainHero'
 import MountainScene from '@/components/landing/MountainScene'
@@ -70,6 +70,9 @@ export default function HomePage() {
           <section className="hero-copy">
             <h1 className="hero-title rise">Become dangerously articulate.</h1>
             <p className="hero-kicker rise rise-1">One minute a day.</p>
+            <div className="rise rise-1">
+              <TopicButton />
+            </div>
             <p className="hero-lede rise rise-1">
               One surprise topic, answered out loud with no script, then feedback on your
               clarity, filler words and confidence.
@@ -106,9 +109,6 @@ export default function HomePage() {
         <section className="section" aria-label="The room you’re practising for">
           <div className="wrap">
             <HeroPhoto />
-            <div className="hero-ticker">
-              <TopicTicker />
-            </div>
           </div>
         </section>
 
