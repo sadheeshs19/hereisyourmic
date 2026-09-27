@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Bricolage_Grotesque } from "next/font/google";
+import { Bricolage_Grotesque, Saira } from "next/font/google";
 import "./globals.css";
 
 // One family for display and body; the opsz and wdth axes let headlines run
@@ -11,8 +11,8 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-// Condensed heavy italic for the main headline only: fast and sharp.
-const archivo = Archivo({
+// Angular condensed italic for the main headline only: fast and sharp.
+const saira = Saira({
   subsets: ["latin"],
   style: ["italic"],
   axes: ["wdth"],
@@ -60,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${archivo.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${saira.variable}`}>
       <body>{children}</body>
     </html>
   );
