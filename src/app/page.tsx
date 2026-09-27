@@ -198,7 +198,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Step 4: Finish, get 50% back */}
+          {/* Step 4: Build the streak */}
           <div style={{ background: 'var(--surface)', padding: 28, display: 'flex', flexDirection: 'column', minHeight: 400 }}>
             <div style={{
               background: 'var(--bg)', border: '1px solid var(--hairline)',
@@ -214,7 +214,7 @@ export default function HomePage() {
                 fontFamily: 'var(--font-display)', fontWeight: 700,
                 fontSize: 22, padding: '8px 22px', borderRadius: 999,
                 animation: 'cash-pop 2s ease-in-out infinite',
-              }}>50% back</div>
+              }}>🔥 Day 30</div>
             </div>
             <span style={{
               fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase',
@@ -223,9 +223,9 @@ export default function HomePage() {
             <h3 style={{
               fontFamily: 'var(--font-display)',
               fontSize: 22, fontWeight: 700, marginBottom: 10, color: 'var(--heading)',
-            }}>Finish the challenge</h3>
+            }}>Build the streak</h3>
             <p style={{ color: 'var(--body)', fontSize: 14, lineHeight: 1.6, flex: 1 }}>
-              Complete all 14 days of the challenge and 50% of your fee comes straight back to you.
+              Come back tomorrow for a new topic. Your streak and past takes show how far you&apos;ve come.
             </p>
           </div>
         </div>
@@ -318,66 +318,13 @@ export default function HomePage() {
           fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, textAlign: 'center', marginBottom: 12,
           color: 'var(--heading)',
         }}>
-          Pick your <span style={{ color: 'var(--accent)' }}>plan</span>
+          Simple <span style={{ color: 'var(--accent)' }}>pricing</span>
         </h2>
         <p style={{ textAlign: 'center', color: 'var(--muted)', marginBottom: 44, fontSize: 14 }}>
           One-time payment. No subscriptions, no auto-renewal.
         </p>
 
         <div className="seam-grid pricing-grid">
-          {/* 14-Day Challenge */}
-          <div style={{ background: 'var(--surface)', padding: '32px 28px 28px', position: 'relative' }}>
-            <div style={{
-              position: 'absolute', top: 24, right: 24,
-              background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.3)',
-              color: 'var(--accent)', fontSize: 10, fontWeight: 700, textTransform: 'uppercase',
-              letterSpacing: '0.12em', padding: '5px 10px', borderRadius: 999,
-            }}>Most popular</div>
-            <p style={{
-              fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
-              color: 'var(--muted)', marginBottom: 10, fontWeight: 600,
-            }}>14-Day Challenge</p>
-            <p style={{
-              fontFamily: 'var(--font-display)', fontWeight: 700,
-              fontSize: 44, color: 'var(--heading)', marginBottom: 4,
-            }}>₹899</p>
-            <p style={{ fontSize: 13, color: 'var(--body)', marginBottom: 24 }}>one-time · 14 days</p>
-            {[
-              'Daily impromptu topic',
-              'Filler word & pause analysis',
-              'Clarity & confidence coaching',
-              'A growing % back every day you show up',
-            ].map((line, i) => (
-              <div key={i} style={{
-                display: 'flex', alignItems: 'baseline', gap: 8,
-                padding: '9px 0', borderTop: '1px solid var(--hairline)',
-              }}>
-                <span style={{ color: 'var(--accent)', fontSize: 13 }}>+</span>
-                <span style={{ fontSize: 14, color: 'var(--body)' }}>{line}</span>
-              </div>
-            ))}
-            <div style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-              padding: '16px 0 4px', borderTop: '1px solid var(--hairline)', marginTop: 4,
-            }}>
-              <span style={{
-                fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700,
-                color: 'var(--muted)',
-              }}>Finish all 14 days</span>
-              <span style={{
-                fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--accent)',
-              }}>50% back</span>
-            </div>
-            <Link href="/challenge/pick" style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              width: '100%', padding: 15, borderRadius: 999, border: 'none',
-              background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 14,
-              marginTop: 20, textDecoration: 'none',
-            }}>
-              Start the 14-day challenge →
-            </Link>
-          </div>
-
           {/* Monthly Plan */}
           <div style={{ background: 'var(--surface)', padding: '32px 28px 28px' }}>
             <p style={{
@@ -394,6 +341,7 @@ export default function HomePage() {
               'Filler word & pause analysis',
               'Clarity & confidence coaching',
               'Unlimited takes, every day, for 30 days',
+              'Streak tracking & your full take history',
             ].map((line, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'baseline', gap: 8,
@@ -417,9 +365,8 @@ export default function HomePage() {
             </div>
             <Link href="/challenge/pick" style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              width: '100%', padding: 15, borderRadius: 999,
-              border: '1px solid var(--hairline)',
-              background: 'transparent', color: 'var(--heading)', fontWeight: 700, fontSize: 14,
+              width: '100%', padding: 15, borderRadius: 999, border: 'none',
+              background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 14,
               marginTop: 20, textDecoration: 'none',
             }}>
               Start the monthly plan →

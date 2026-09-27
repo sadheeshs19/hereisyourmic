@@ -14,7 +14,8 @@ export async function POST(request: Request) {
     if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 
     const { type } = await request.json()
-    const amount = type === 'monthly' ? 39900 : 89900 // in paise (₹399 monthly or ₹899 for the 14-day challenge)
+    if (type !== 'monthly') return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
+    const amount = 39900 // in paise (₹399 monthly plan)
 
     const order = await razorpay.orders.create({
       amount,

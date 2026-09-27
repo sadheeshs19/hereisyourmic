@@ -45,20 +45,12 @@ function heading(text: string): string {
   return `<h1 style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 12px;color:#F5F0E8;">${text}</h1>`
 }
 
-export function welcomeEmail({ type, startDate }: { type: string; startDate: string }) {
-  const isMonthly = type === 'monthly'
-  const planLabel = isMonthly ? 'Monthly Plan' : '14-Day Challenge'
+export function welcomeEmail({ startDate }: { startDate: string }) {
   return {
-    subject: isMonthly
-      ? `You're in! Your monthly plan starts ${startDate}`
-      : `You're in! Your 14-day challenge starts ${startDate}`,
+    subject: `You're in! Your monthly plan starts ${startDate}`,
     html: emailShell(`
       ${heading('You&rsquo;re in \u{1F399}️')}
-      <p>Your <strong>${planLabel}</strong> is locked in and starts <strong>${startDate}</strong>. ${
-        isMonthly
-          ? 'Unlimited daily takes for 30 days — no retakes, no cashback, just reps.'
-          : 'Finish every one of the 14 days and <strong>50% (₹450)</strong> comes back to you — a little more banked with every day you show up.'
-      }</p>
+      <p>Your <strong>Monthly Plan</strong> is locked in and starts <strong>${startDate}</strong>. Unlimited daily takes for 30 days, each with full AI feedback.</p>
       <p>One surprise topic. Sixty seconds. No retakes.</p>
       ${ctaButton(`${siteUrl}/dashboard`, 'Go to your dashboard →')}
     `),
@@ -87,24 +79,14 @@ export function streakMilestoneEmail({ streak }: { streak: number }) {
   }
 }
 
-export function challengeCompleteEmail({ type, cashbackEarned }: { type: string; cashbackEarned: number }) {
+export function challengeCompleteEmail({ type }: { type: string }) {
+  const planLabel = type === 'monthly' ? 'monthly plan' : `${type} challenge`
   return {
-    subject: `You finished your ${type} challenge`,
+    subject: `You finished your ${planLabel}`,
     html: emailShell(`
-      ${heading('Challenge complete \u{1F389}')}
-      <p>Every single day, done. <strong>₹${cashbackEarned}</strong> is coming back to you as promised &mdash; just tell us where to send it.</p>
-      ${ctaButton(`${siteUrl}/challenge/claim`, 'Claim your cashback →')}
-    `),
-  }
-}
-
-export function payoutFailedEmail({ amount, supportEmail }: { amount: number; supportEmail: string }) {
-  return {
-    subject: `We couldn't send your ₹${amount} cashback`,
-    html: emailShell(`
-      ${heading('Your cashback didn&rsquo;t go through')}
-      <p>We tried to send <strong>₹${amount}</strong> to your UPI ID, but the transfer failed. This usually means the UPI ID was mistyped or the account can&rsquo;t receive payments right now.</p>
-      <p>Email <a href="mailto:${supportEmail}" style="color:#C9A4E8;">${supportEmail}</a> with the correct UPI ID and we&rsquo;ll sort it out.</p>
+      ${heading('Plan complete \u{1F389}')}
+      <p>Every single day, done. Look back at your takes and see how far your voice has come.</p>
+      ${ctaButton(`${siteUrl}/dashboard`, 'See your progress →')}
     `),
   }
 }

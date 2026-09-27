@@ -47,13 +47,13 @@ body {
   100% { width: 0%; }
 }
 
-/* Amber tokens floating - completion / payout card */
+/* Amber tokens floating - completion card */
 @keyframes coin-float {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   50% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); }
 }
 
-/* Payout tag pop */
+/* Tag pop */
 @keyframes cash-pop {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.08); }
@@ -126,7 +126,9 @@ body {
 }
 
 .pricing-grid {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
 .topic-cloud-grid {
@@ -140,7 +142,6 @@ body {
 
 @media (max-width: 640px) {
   .how-it-works-grid { grid-template-columns: 1fr; }
-  .pricing-grid { grid-template-columns: 1fr; }
   .topic-cloud-grid { grid-template-columns: 1fr; }
 }
 

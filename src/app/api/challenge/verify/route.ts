@@ -28,14 +28,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 })
     }
 
+    if (challengeType !== 'monthly') {
+      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
+    }
+
     // Payment verified — create the challenge
-    const days = challengeType === 'monthly' ? 30 : 14
+    const days = 30
     const startDate = new Date()
     startDate.setDate(startDate.getDate() + 1) // starts tomorrow
     const endDate = new Date(startDate)
     endDate.setDate(endDate.getDate() + days)
 
-    const amount = challengeType === 'monthly' ? 39900 : 89900
+    const amount = 39900
 
     const { data: challenge, error } = await supabase
       .from('challenges')
@@ -43,7 +47,6 @@ export async function POST(request: Request) {
         user_id: user.id,
         type: challengeType,
         amount_paid: amount,
-        cashback_earned: 0,
         start_date: startDate.toISOString().split('T')[0],
         end_date: endDate.toISOString().split('T')[0],
         status: 'active',
@@ -56,7 +59,6 @@ export async function POST(request: Request) {
 
     if (user.email) {
       const { subject, html } = welcomeEmail({
-        type: challengeType,
         startDate: startDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }),
       })
       void sendEmail(user.email, subject, html)

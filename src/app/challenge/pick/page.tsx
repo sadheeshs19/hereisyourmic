@@ -28,7 +28,7 @@ declare global {
   }
 }
 
-type PlanType = '14-day' | 'monthly'
+type PlanType = 'monthly'
 
 export default function PickChallengePage() {
   const [loading, setLoading] = useState<PlanType | null>(null)
@@ -61,7 +61,7 @@ export default function PickChallengePage() {
         currency: order.currency,
         order_id: order.orderId,
         name: 'Here Is Your Mic',
-        description: type === 'monthly' ? 'Monthly Plan' : '14-Day Speaking Challenge',
+        description: 'Monthly Plan',
         theme: { color: '#F59E0B' },
         handler: async (response: RazorpayPaymentResponse) => {
           // Verify payment
@@ -122,76 +122,15 @@ export default function PickChallengePage() {
           fontFamily: 'var(--font-display)', fontWeight: 700,
           fontSize: 36, textAlign: 'center', marginBottom: 8, color: 'var(--heading)',
         }}>
-          Pick your <span style={{ color: 'var(--accent)' }}>plan</span>
+          Start your <span style={{ color: 'var(--accent)' }}>plan</span>
         </h1>
         <p style={{
           textAlign: 'center', color: 'var(--body)', marginBottom: 40, fontSize: 15,
         }}>
-          Every recording gets a full AI speech analysis, no matter which plan you pick.
+          Every recording gets a full AI speech analysis.
         </p>
 
-        <div className="pricing-grid seam-grid" style={{ maxWidth: 720, margin: '0 auto' }}>
-          {/* 14-Day Challenge */}
-          <div style={{ background: 'var(--surface)', padding: '32px 28px 28px', position: 'relative' }}>
-            <div style={{
-              position: 'absolute', top: 20, right: 20,
-              background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.3)',
-              color: 'var(--accent)', fontSize: 10, fontWeight: 700, textTransform: 'uppercase',
-              letterSpacing: '0.12em', padding: '5px 10px', borderRadius: 999,
-            }}>Most popular</div>
-
-            <p style={{
-              fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.25em',
-              color: 'var(--muted)', marginBottom: 10, fontWeight: 600,
-            }}>14-Day Challenge</p>
-            <p style={{
-              fontFamily: 'var(--font-display)', fontWeight: 700,
-              fontSize: 40, color: 'var(--heading)', marginBottom: 4,
-            }}>₹899</p>
-            <p style={{ fontSize: 13, color: 'var(--body)', marginBottom: 24 }}>one-time · 14 days</p>
-
-            {[
-              'Daily impromptu topic',
-              'Filler word & pause analysis',
-              'Clarity & confidence coaching',
-              'A growing % back — every day you show up',
-            ].map((line, i) => (
-              <div key={i} style={{
-                display: 'flex', alignItems: 'baseline', gap: 8,
-                padding: '9px 0', borderTop: '1px solid var(--hairline)',
-              }}>
-                <span style={{ color: 'var(--accent)', fontSize: 13 }}>+</span>
-                <span style={{ fontSize: 14, color: 'var(--body)' }}>{line}</span>
-              </div>
-            ))}
-
-            <div style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-              padding: '16px 0 4px', borderTop: '1px solid var(--hairline)', marginTop: 4,
-            }}>
-              <span style={{
-                fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700,
-                color: 'var(--muted)',
-              }}>Finish all 14 days</span>
-              <span style={{
-                fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--accent)',
-              }}>50% back</span>
-            </div>
-
-            <button
-              onClick={() => handlePurchase('14-day')}
-              disabled={loading !== null}
-              style={{
-                width: '100%', padding: 15, borderRadius: 999, border: 'none',
-                background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 14,
-                cursor: loading ? 'wait' : 'pointer', marginTop: 20,
-                opacity: loading === 'monthly' ? 0.5 : 1,
-              }}
-            >
-              {loading === '14-day' ? 'Processing...' : 'Start the 14-day challenge →'}
-            </button>
-          </div>
-
+        <div className="pricing-grid seam-grid">
           {/* Monthly Plan */}
           <div style={{ background: 'var(--surface)', padding: '32px 28px 28px' }}>
             <p style={{
@@ -209,6 +148,7 @@ export default function PickChallengePage() {
               'Filler word & pause analysis',
               'Clarity & confidence coaching',
               'Unlimited takes, every day, for 30 days',
+              'Streak tracking & your full take history',
             ].map((line, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'baseline', gap: 8,
@@ -236,11 +176,9 @@ export default function PickChallengePage() {
               onClick={() => handlePurchase('monthly')}
               disabled={loading !== null}
               style={{
-                width: '100%', padding: 15, borderRadius: 999,
-                border: '1px solid var(--hairline)',
-                background: 'transparent', color: 'var(--heading)', fontWeight: 700, fontSize: 14,
+                width: '100%', padding: 15, borderRadius: 999, border: 'none',
+                background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 14,
                 cursor: loading ? 'wait' : 'pointer', marginTop: 20,
-                opacity: loading === '14-day' ? 0.5 : 1,
               }}
             >
               {loading === 'monthly' ? 'Processing...' : 'Start the monthly plan →'}

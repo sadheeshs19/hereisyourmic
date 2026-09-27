@@ -2,7 +2,6 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import SignOutButton from './sign-out-button'
-import { CHALLENGE_CASHBACK_TARGET, SUPPORT_EMAIL, type PayoutStatus } from '@/lib/payout'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -19,11 +18,9 @@ type Challenge = {
   id: string
   type: '14-day' | 'monthly'
   amount_paid: number
-  cashback_earned: number
   start_date: string
   end_date: string
   status: string
-  payout_status: PayoutStatus
 }
 
 function toDateStr(d: Date) {
@@ -96,16 +93,6 @@ export default async function DashboardPage({
     .eq('status', 'active')
     .single<Challenge>()
 
-  const { data: completedChallenge } = await supabase
-    .from('challenges')
-    .select('*')
-    .eq('user_id', user.id)
-    .eq('type', '14-day')
-    .eq('status', 'completed')
-    .order('start_date', { ascending: false })
-    .limit(1)
-    .maybeSingle<Challenge>()
-
   const { data: records } = await supabase
     .from('daily_records')
     .select('*')
@@ -124,10 +111,6 @@ export default async function DashboardPage({
     ? Math.floor((new Date(`${todayStr}T00:00:00Z`).getTime() - new Date(`${challenge.start_date}T00:00:00Z`).getTime()) / DAY_MS) + 1
     : 0
   const calendar = challenge ? buildCalendar(challenge, completedDates, todayStr) : []
-  const earnedRupees = challenge ? Math.floor((challenge.cashback_earned || 0) / 100) : 0
-  const payoutRupees = completedChallenge
-    ? Math.floor(Math.min(completedChallenge.cashback_earned || 0, CHALLENGE_CASHBACK_TARGET) / 100)
-    : 0
 
   return (
     <div style={{
@@ -192,46 +175,6 @@ export default async function DashboardPage({
             Day streak
           </p>
         </div>
-
-        {/* Cashback payout status */}
-        {completedChallenge && payoutRupees > 0 && (
-          completedChallenge.payout_status === 'pending' ? (
-            <Link href="/challenge/claim" style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
-              background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)',
-              borderRadius: 20, padding: '20px 24px', marginBottom: 20, textDecoration: 'none',
-            }}>
-              <span style={{ fontSize: 14, color: 'var(--body)' }}>
-                Challenge complete · <strong style={{ color: 'var(--heading)' }}>₹{payoutRupees}</strong> earned
-              </span>
-              <span style={{
-                flexShrink: 0, background: 'var(--accent)', color: 'var(--accent-ink)',
-                borderRadius: 999, padding: '10px 18px', fontSize: 14, fontWeight: 700,
-              }}>
-                Claim Cashback
-              </span>
-            </Link>
-          ) : (
-            <div style={{
-              borderRadius: 20, padding: '18px 24px', marginBottom: 20,
-              fontSize: 15, fontWeight: 600, textAlign: 'center',
-              ...(completedChallenge.payout_status === 'paid'
-                ? { background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)', color: '#34D399' }
-                : completedChallenge.payout_status === 'failed'
-                  ? { background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.3)', color: '#F87171' }
-                  : { background: 'var(--surface)', border: '1px solid var(--hairline)', color: 'var(--heading)' }),
-            }}>
-              {completedChallenge.payout_status === 'paid' && `₹${payoutRupees} sent to your UPI ✓`}
-              {completedChallenge.payout_status === 'processing' && 'Cashback on the way! (24 hours)'}
-              {completedChallenge.payout_status === 'failed' && (
-                <>
-                  Payout failed — contact support at{' '}
-                  <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: 'inherit' }}>{SUPPORT_EMAIL}</a>
-                </>
-              )}
-            </div>
-          )
-        )}
 
         {/* Challenge progress / pick-a-plan */}
         {challenge ? (
@@ -301,9 +244,9 @@ export default async function DashboardPage({
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 paddingTop: 16, borderTop: '1px dashed var(--hairline)',
               }}>
-                <span style={{ fontSize: 13, color: 'var(--body)' }}>Cashback earned</span>
+                <span style={{ fontSize: 13, color: 'var(--body)' }}>Days recorded</span>
                 <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--accent)', fontFamily: 'var(--font-display)' }}>
-                  ₹{earnedRupees} <span style={{ color: 'var(--muted)', fontWeight: 500 }}>of ₹450</span>
+                  {calendar.filter((cell) => cell.isCompleted).length} <span style={{ color: 'var(--muted)', fontWeight: 500 }}>of {totalDays}</span>
                 </span>
               </div>
             ) : (
@@ -330,7 +273,7 @@ export default async function DashboardPage({
               Pick a Plan
             </span>
             <span style={{ fontSize: 14, color: 'rgba(245,158,11,0.8)' }}>
-              14-day challenge · up to 50% back, or go monthly →
+              Monthly plan · a take a day with AI feedback →
             </span>
           </Link>
         )}
