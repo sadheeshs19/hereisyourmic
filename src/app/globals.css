@@ -433,6 +433,20 @@ section[id] { scroll-margin-top: 88px; }
 
 /* ═══ MOUNTAIN HERO ═══ */
 
+/* The SVG scene is the fallback; the three.js canvas fades in over it. */
+.mountain-scene { position: relative; }
+.mountain-fallback { transition: opacity 0.8s ease; }
+.mountain-scene .mountain-3d {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.mountain-scene.is-3d .mountain-3d { opacity: 1; }
+.mountain-scene.is-3d .mountain-fallback { opacity: 0; }
+.mountain-canvas { touch-action: pan-y; }
+
 /* Slow game-style hover: float up, settle, with a gentle tilt. */
 .mh-bob {
   transform-box: view-box;

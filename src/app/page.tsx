@@ -7,6 +7,7 @@ import FounderSection from '@/components/landing/FounderSection'
 import TopicTicker from '@/components/landing/TopicTicker'
 import Snowfall from '@/components/landing/Snowfall'
 import MountainHero from '@/components/landing/MountainHero'
+import MountainScene from '@/components/landing/MountainScene'
 import HeroPhoto from '@/components/landing/HeroPhoto'
 
 const STEPS = [
@@ -184,8 +185,10 @@ export default function HomePage() {
         <FounderSection />
 
         <section className="closing-scene">
-          <Snowfall />
-          <MountainHero />
+          <MountainScene>
+            <Snowfall />
+            <MountainHero />
+          </MountainScene>
           <div className="wrap closing">
             <h2 className="h2">One take. One minute.<br />No retakes.</h2>
             <Link href="/record" className="btn btn-lg btn-ink">Take your first one</Link>
