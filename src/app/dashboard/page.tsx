@@ -134,12 +134,12 @@ export default async function DashboardPage({
         {/* Success toast */}
         {success === 'true' && (
           <div style={{
-            background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.3)',
+            background: 'rgba(5, 150, 105, 0.1)', border: '1px solid rgba(5, 150, 105, 0.3)',
             borderRadius: 14, padding: '16px 20px', marginTop: 20,
             display: 'flex', alignItems: 'center', gap: 10,
           }}>
             <span style={{ fontSize: 20 }}>🎉</span>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 600, color: '#34D399' }}>
+            <p style={{ margin: 0, fontSize: 14, fontWeight: 600, color: '#059669' }}>
               Plan started! Day 1 begins tomorrow.
             </p>
           </div>
@@ -205,26 +205,26 @@ export default async function DashboardPage({
             }}>
               {calendar.map((cell) => {
                 const bg = cell.isCompleted
-                  ? 'rgba(52,211,153,0.18)'
+                  ? 'rgba(5, 150, 105, 0.18)'
                   : cell.isFuture
                     ? 'transparent'
                     : cell.isToday
-                      ? 'rgba(245,158,11,0.12)'
-                      : 'rgba(248,113,113,0.12)'
+                      ? 'rgba(var(--accent-rgb), 0.12)'
+                      : 'rgba(220, 38, 38, 0.12)'
                 const border = cell.isToday
                   ? '2px solid var(--accent)'
                   : cell.isCompleted
-                    ? '1px solid rgba(52,211,153,0.4)'
+                    ? '1px solid rgba(5, 150, 105, 0.4)'
                     : cell.isFuture
                       ? '1px dashed var(--hairline)'
-                      : '1px solid rgba(248,113,113,0.35)'
+                      : '1px solid rgba(220, 38, 38, 0.35)'
                 const color = cell.isCompleted
-                  ? '#34D399'
+                  ? '#059669'
                   : cell.isFuture
                     ? 'var(--muted)'
                     : cell.isToday
                       ? 'var(--accent)'
-                      : '#F87171'
+                      : '#DC2626'
                 return (
                   <div key={cell.dateStr} style={{
                     aspectRatio: '1', borderRadius: 10, background: bg, border,
@@ -263,14 +263,14 @@ export default async function DashboardPage({
           <Link href="/challenge/pick" style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             gap: 6, textAlign: 'center',
-            background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)',
+            background: 'rgba(var(--accent-rgb), 0.08)', border: '1px solid rgba(var(--accent-rgb), 0.25)',
             color: 'var(--accent)', borderRadius: 20, padding: '28px 20px',
             textDecoration: 'none', marginBottom: 20,
           }}>
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700 }}>
               Pick a Plan
             </span>
-            <span style={{ fontSize: 14, color: 'rgba(245,158,11,0.8)' }}>
+            <span style={{ fontSize: 14, color: 'rgba(var(--accent-rgb), 0.8)' }}>
               Monthly plan · a take a day with AI feedback →
             </span>
           </Link>
@@ -280,8 +280,8 @@ export default async function DashboardPage({
         {hasRecordedToday ? (
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-            background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)',
-            color: '#34D399', borderRadius: 16, padding: '20px',
+            background: 'rgba(5, 150, 105, 0.08)', border: '1px solid rgba(5, 150, 105, 0.25)',
+            color: '#059669', borderRadius: 16, padding: '20px',
             fontSize: 16, fontWeight: 700, marginBottom: 28,
           }}>
             Today&apos;s take complete ✓
@@ -310,7 +310,7 @@ export default async function DashboardPage({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {records.map((r) => {
                 const score = r.clarity_score ?? 0
-                const scoreColor = score >= 70 ? '#34D399' : score >= 50 ? '#FBBF24' : '#F87171'
+                const scoreColor = score >= 70 ? '#059669' : score >= 50 ? '#D97706' : '#DC2626'
                 return (
                   <div key={r.id} style={{
                     background: 'var(--surface)', border: '1px solid var(--hairline)',

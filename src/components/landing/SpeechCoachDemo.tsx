@@ -21,15 +21,15 @@ const TOKENS: Tok[] = [
 ]
 
 const STYLE_COLOR: Record<string, string> = {
-  filler: '#F87171',
-  hedge: '#FBBF24',
-  emphasis: '#F59E0B',
+  filler: '#DC2626',
+  hedge: '#D97706',
+  emphasis: '#D97706',
 }
 
 const SCORES = [
-  { label: 'Clarity', score: 66, color: '#F59E0B', note: 'Strong opening premise, but the middle loses shape.' },
-  { label: 'Filler Rate · 4 Flagged', score: 59, color: '#FBBF24', note: '"um," "like," "you know" cluster around your transitions. Replace with a half-second pause.' },
-  { label: 'Confidence', score: 54, color: '#60A5FA', note: 'Hedges ("kind of," "I guess") soften the closer.' },
+  { label: 'Clarity', score: 66, color: '#D97706', note: 'Strong opening premise, but the middle loses shape.' },
+  { label: 'Filler words, 4 flagged', score: 59, color: '#D97706', note: '"um," "like," "you know" cluster around your transitions. Replace with a half-second pause.' },
+  { label: 'Confidence', score: 54, color: '#0284C7', note: 'Hedges ("kind of," "I guess") soften the closer.' },
 ]
 
 const TOTAL_SECONDS = 47
@@ -84,7 +84,7 @@ export default function SpeechCoachDemo() {
     <div ref={ref} className="landing-two-col" style={{ alignItems: 'start' }}>
       <div style={{
         background: 'var(--surface)', border: '1px solid var(--hairline)',
-        borderRadius: 16, padding: '28px 32px',
+        borderRadius: 24, padding: '28px 32px', boxShadow: 'var(--shadow-soft)',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
           <span style={{
@@ -92,19 +92,17 @@ export default function SpeechCoachDemo() {
             color: 'var(--accent)', fontSize: 14,
           }}>Day 3 · Airplane mode</span>
           <span style={{
-            fontSize: 10, color: done ? '#34D399' : 'var(--muted)', textTransform: 'uppercase',
-            letterSpacing: '0.2em', background: 'var(--bg)', padding: '4px 12px',
-            borderRadius: 20, border: '1px solid var(--hairline)',
+            fontSize: 13, color: done ? '#059669' : 'var(--muted)',
             transition: 'color 0.4s',
-          }}>{done ? 'Analyzed' : 'Transcribing'}</span>
+          }}>{done ? 'Analyzed' : 'Transcribing…'}</span>
         </div>
         <div style={{ borderTop: '1px dashed var(--hairline)', marginBottom: 20 }} />
         <p style={{
           fontFamily: 'var(--font-display)',
-          fontSize: 32, fontWeight: 700, color: 'var(--muted)',
-          letterSpacing: 2, marginBottom: 20,
+          fontSize: 40, fontWeight: 600, color: 'var(--heading)',
+          letterSpacing: '-0.02em', marginBottom: 20, fontVariantNumeric: 'tabular-nums',
         }}>
-          00:{String(elapsed).padStart(2, '0')} <span style={{ color: 'rgba(120,113,108,0.5)' }}>/</span> 01:00
+          00:{String(elapsed).padStart(2, '0')} <span style={{ color: 'var(--muted)' }}>/</span> 01:00
         </p>
         <div style={{ fontSize: 17, lineHeight: 1.85, color: 'var(--body)', minHeight: '5.6em' }}>
           {TOKENS.slice(0, revealed).map((t, i) => (
@@ -114,7 +112,7 @@ export default function SpeechCoachDemo() {
                 color: t.style ? STYLE_COLOR[t.style] : undefined,
                 fontStyle: t.style === 'filler' || t.style === 'hedge' ? 'italic' : undefined,
                 fontWeight: t.style === 'emphasis' ? 700 : undefined,
-                textDecoration: t.style === 'filler' ? 'underline wavy #F87171' : undefined,
+                textDecoration: t.style === 'filler' ? 'underline wavy #DC2626' : undefined,
                 textUnderlineOffset: t.style === 'filler' ? 3 : undefined,
               }}
             >
@@ -135,24 +133,21 @@ export default function SpeechCoachDemo() {
           return (
             <div key={i} style={{
               background: 'var(--surface)', border: '1px solid var(--hairline)',
-              borderRadius: 16, padding: '20px 24px',
+              borderRadius: 20, padding: '20px 24px',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{
-                  fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase',
-                  letterSpacing: '0.22em', fontWeight: 600,
-                }}>{s.label}</span>
+                <span style={{ fontSize: 15, color: 'var(--heading)', fontWeight: 600 }}>{s.label}</span>
                 <span style={{ fontSize: 24, fontWeight: 700, color: s.color, fontFamily: 'var(--font-display)' }}>{value}</span>
               </div>
               <div style={{
-                height: 8, background: 'var(--bg)', borderRadius: 8,
+                height: 4, background: 'var(--surface-raised)', borderRadius: 4,
                 overflow: 'hidden', marginBottom: 14,
               }}>
                 <div style={{
                   height: '100%', width: `${value}%`, background: s.color, borderRadius: 8,
                 }} />
               </div>
-              <p style={{ fontSize: 13, color: 'var(--body)', lineHeight: 1.5 }}>
+              <p style={{ fontSize: 14, color: 'var(--body)', lineHeight: 1.55 }}>
                 {s.note}
               </p>
             </div>
@@ -160,16 +155,13 @@ export default function SpeechCoachDemo() {
         })}
         <div style={{
           background: 'var(--surface)', border: '1px solid var(--hairline)',
-          borderRadius: 16, padding: '20px 24px', opacity: done ? 1 : 0.4,
+          borderRadius: 20, padding: '20px 24px', opacity: done ? 1 : 0.4,
           transition: 'opacity 0.6s ease 0.4s',
         }}>
-          <span style={{
-            fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase',
-            letterSpacing: '0.22em', fontWeight: 600,
-          }}>Biggest room for improvement</span>
+          <span style={{ fontSize: 15, color: 'var(--heading)', fontWeight: 600 }}>Try this tomorrow</span>
           <blockquote style={{
             borderLeft: '2px solid var(--accent)', paddingLeft: 16, marginTop: 10,
-            fontStyle: 'italic', color: 'var(--heading)', fontSize: 14, lineHeight: 1.6,
+            color: 'var(--heading)', fontSize: 15, lineHeight: 1.6,
           }}>
             &ldquo;Great image — &lsquo;a quiet pocket.&rsquo; Try opening with it instead of burying it in the middle.&rdquo;
           </blockquote>

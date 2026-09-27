@@ -1,31 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-
-type Topic = { category: string; text: string }
-
-const CATEGORIES = ['All Topics', 'Technology', 'Business', 'Culture', 'Philosophy', 'Hot Takes']
-
-const CATEGORY_COLOR: Record<string, string> = {
-  Technology: '#60A5FA',
-  Business: '#34D399',
-  Culture: '#F472B6',
-  Philosophy: '#A78BFA',
-  'Hot Takes': '#F59E0B',
-}
-
-const TOPICS: Topic[] = [
-  { category: 'Technology', text: 'Is AI making us worse thinkers?' },
-  { category: 'Technology', text: "The app you'd delete from everyone's phone." },
-  { category: 'Business', text: 'The meeting that should have been an email.' },
-  { category: 'Business', text: 'Defend or destroy hustle culture in 60 seconds.' },
-  { category: 'Culture', text: 'Roast the middle seat on an airplane.' },
-  { category: 'Culture', text: "A trend you're embarrassed you followed." },
-  { category: 'Philosophy', text: 'Is free will an illusion?' },
-  { category: 'Philosophy', text: 'What do we actually owe strangers?' },
-  { category: 'Hot Takes', text: 'Cereal is a soup. Defend it.' },
-  { category: 'Hot Takes', text: 'Remote work made us worse colleagues.' },
-]
+import { TOPICS, CATEGORIES, CATEGORY_COLOR, type Topic } from './topics'
 
 // Deterministic pseudo-random size tier per pill so the cloud has visual
 // rhythm without reshuffling layout on every render.
@@ -77,16 +53,17 @@ export default function TopicSpinner() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
+      <div role="group" aria-label="Filter topics by category" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             onClick={() => handleFilter(cat)}
+            aria-pressed={active === cat}
             style={{
-              background: active === cat ? 'rgba(245,158,11,0.15)' : 'transparent',
-              border: `1px solid ${active === cat ? 'rgba(245,158,11,0.4)' : 'var(--hairline)'}`,
-              color: active === cat ? 'var(--accent)' : 'var(--body)',
-              borderRadius: 999, padding: '8px 16px', fontSize: 13, fontWeight: 600,
+              background: active === cat ? 'var(--heading)' : 'transparent',
+              border: `1px solid ${active === cat ? 'var(--heading)' : 'var(--hairline)'}`,
+              color: active === cat ? '#ffffff' : 'var(--body)',
+              borderRadius: 999, padding: '8px 16px', fontSize: 14, fontWeight: 500,
               cursor: 'pointer', transition: 'all 0.2s',
             }}
           >{cat}</button>
@@ -95,8 +72,9 @@ export default function TopicSpinner() {
 
       <div style={{
         display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center',
-        maxWidth: 760, margin: '0 auto 28px', padding: '32px',
-        background: 'var(--surface)', border: '1px solid var(--hairline)', borderRadius: 24,
+        margin: '0 0 24px', padding: 'clamp(24px, 5vw, 56px)',
+        background: 'var(--surface)', border: '1px solid var(--hairline)', borderRadius: 28,
+        boxShadow: 'var(--shadow-soft)',
       }}>
         {pool.map((t, i) => {
           const isCurrent = t.text === current.text
@@ -109,10 +87,11 @@ export default function TopicSpinner() {
                 ...tier,
                 borderRadius: 999,
                 fontFamily: 'var(--font-display)',
-                fontWeight: isCurrent ? 700 : 500,
-                color: isCurrent ? 'var(--accent-ink)' : 'var(--heading)',
-                background: isCurrent ? 'var(--accent)' : 'rgba(250,250,249,0.04)',
-                border: `1px solid ${isCurrent ? 'var(--accent)' : 'var(--hairline)'}`,
+                fontWeight: isCurrent ? 650 : 500,
+                color: isCurrent ? '#ffffff' : 'var(--heading)',
+                background: isCurrent ? 'var(--heading)' : 'var(--bg)',
+                border: `1px solid ${isCurrent ? 'var(--heading)' : 'var(--hairline)'}`,
+                boxShadow: isCurrent ? '0 0 0 6px rgba(125, 211, 252, 0.35)' : undefined,
                 display: 'inline-flex', alignItems: 'center', gap: 8,
                 animation: isCurrent ? 'cloud-pulse 0.6s ease' : undefined,
               }}
@@ -130,12 +109,9 @@ export default function TopicSpinner() {
         <button
           onClick={handleSpin}
           disabled={spinning}
-          style={{
-            background: 'var(--accent)', color: 'var(--accent-ink)', fontWeight: 700, fontSize: 15,
-            padding: '14px 36px', borderRadius: 999, border: 'none',
-            cursor: spinning ? 'wait' : 'pointer', opacity: spinning ? 0.7 : 1,
-          }}
-        >{spinning ? 'Shuffling…' : 'Shuffle →'}</button>
+          className="btn btn-lg btn-ink"
+          style={{ border: 'none', cursor: spinning ? 'wait' : 'pointer', opacity: spinning ? 0.7 : 1 }}
+        >{spinning ? 'Drawing…' : 'Draw a topic'}</button>
       </div>
     </div>
   )

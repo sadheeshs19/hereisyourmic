@@ -63,7 +63,7 @@ export default function PickChallengePage() {
         order_id: order.orderId,
         name: 'Here Is Your Mic',
         description: 'Monthly Plan',
-        theme: { color: '#F59E0B' },
+        theme: { color: '#D97706' },
         handler: async (response: RazorpayPaymentResponse) => {
           // Verify payment
           const verifyRes = await fetch('/api/challenge/verify', {
