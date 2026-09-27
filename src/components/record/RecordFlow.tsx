@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 
 const RECORD_SECONDS = 60
 
@@ -171,9 +172,7 @@ export default function RecordFlow({
         padding: '18px 24px', maxWidth: 640, margin: '0 auto',
       }}>
         <Link href="/dashboard" style={{ color: 'var(--muted)', fontSize: 14, textDecoration: 'none' }}>← Back</Link>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--heading)' }}>
-          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
-        </div>
+        <Logo height={44} />
         <div style={{ width: 40 }} />
       </div>
 

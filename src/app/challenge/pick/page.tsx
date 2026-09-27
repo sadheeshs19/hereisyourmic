@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 
 type RazorpayPaymentResponse = {
   razorpay_order_id: string
@@ -109,11 +110,7 @@ export default function PickChallengePage() {
         <Link href="/dashboard" style={{
           color: 'var(--muted)', fontSize: 14, textDecoration: 'none',
         }}>← Back</Link>
-        <div style={{
-          fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18,
-        }}>
-          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
-        </div>
+        <Logo height={44} />
         <div style={{ width: 40 }} />
       </div>
 

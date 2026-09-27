@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 import SpeechCoachDemo from '@/components/landing/SpeechCoachDemo'
 import TopicSpinner from '@/components/landing/TopicSpinner'
 import FaqAccordion from '@/components/landing/FaqAccordion'
@@ -23,12 +24,9 @@ export default function HomePage() {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         padding: '20px 32px', maxWidth: 1100, margin: '0 auto',
       }}>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 19, fontWeight: 700, color: 'var(--heading)',
-        }}>
-          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
-        </div>
+        <Link href="/">
+          <Logo height={56} />
+        </Link>
         <div style={{ display: 'flex', gap: 22, alignItems: 'center' }}>
           <a href="#how-it-works" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>How It Works</a>
           <a href="#topics" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>Topics</a>
@@ -47,6 +45,9 @@ export default function HomePage() {
         textAlign: 'center', padding: '68px 32px 52px',
         maxWidth: 780, margin: '0 auto',
       }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}>
+          <Logo height={200} preload />
+        </div>
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
           {['1) Draw a surprise prompt', '2) Talk for 60 seconds', '3) Get scored by AI'].map((s, i) => (
             <span key={i} style={{

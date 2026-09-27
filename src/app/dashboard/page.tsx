@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import SignOutButton from './sign-out-button'
+import Logo from '@/components/Logo'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -122,12 +123,9 @@ export default async function DashboardPage({
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         padding: '18px 24px', maxWidth: 700, margin: '0 auto',
       }}>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 18, fontWeight: 700, color: 'var(--heading)',
-        }}>
-          Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
-        </div>
+        <Link href="/">
+          <Logo height={44} />
+        </Link>
         <SignOutButton />
       </header>
 

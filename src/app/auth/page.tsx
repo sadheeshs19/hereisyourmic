@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 
 export default function AuthPage() {
   const [isSignUp, setIsSignUp] = useState(false)
@@ -42,12 +43,9 @@ export default function AuthPage() {
       fontFamily: 'var(--font-body)',
     }}>
       <div style={{ width: '100%', maxWidth: 400 }}>
-        <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <Link href="/" style={{
-            fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700,
-            color: 'var(--heading)', textDecoration: 'none',
-          }}>
-            Here Is Your <span style={{ color: 'var(--accent)' }}>Mic</span>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 32 }}>
+          <Link href="/">
+            <Logo height={88} preload />
           </Link>
         </div>
 
