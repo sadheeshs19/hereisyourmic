@@ -8,6 +8,7 @@ import Reveal from '@/components/landing/Reveal'
 import TopicTicker from '@/components/landing/TopicTicker'
 import TopicMarquee from '@/components/landing/TopicMarquee'
 import Snowfall from '@/components/landing/Snowfall'
+import MountainHero from '@/components/landing/MountainHero'
 
 const STATS = [
   { value: '60s', label: 'per take — that\'s it' },
@@ -37,7 +38,7 @@ export default function HomePage() {
         padding: '12px 32px', maxWidth: 1100, margin: '0 auto',
       }}>
         <Link href="/" aria-label="Here Is Your Mic home">
-          <Logo height={44} />
+          <Logo height={44} preload />
         </Link>
         <div style={{ display: 'flex', gap: 22, alignItems: 'center' }}>
           <a href="#how-it-works" className="nav-link" style={{ fontSize: 14, color: 'var(--body)', textDecoration: 'none' }}>How It Works</a>
@@ -57,14 +58,9 @@ export default function HomePage() {
       <div className="hero-shell">
       <Snowfall />
       <section className="landing-section" style={{
-        textAlign: 'center', padding: '68px 32px 52px',
+        textAlign: 'center', padding: '72px 32px 0',
         maxWidth: 780, margin: '0 auto',
       }}>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}>
-          <div className="hero-logo">
-            <Logo height={200} preload />
-          </div>
-        </div>
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
           {['1) Draw a surprise prompt', '2) Talk for 60 seconds', '3) Get scored by AI'].map((s, i) => (
             <span key={i} style={{
@@ -107,11 +103,14 @@ export default function HomePage() {
             See the feedback
           </a>
         </div>
-        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 14, marginBottom: 36 }}>
+        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 14, marginBottom: 0 }}>
           Free · No signup needed for your first take
         </p>
-        <TopicTicker />
       </section>
+      <MountainHero />
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '0 16px', marginTop: -8, position: 'relative' }}>
+        <TopicTicker />
+      </div>
       </div>
 
       {/* TOPIC MARQUEE */}

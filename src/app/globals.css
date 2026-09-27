@@ -241,42 +241,9 @@ html { scroll-behavior: smooth; }
     radial-gradient(ellipse 30% 25% at 82% 55%, rgba(221, 214, 254, 0.55), transparent 70%);
   animation: glow-breathe 8s ease-in-out infinite;
 }
-.hero-shell::after {
-  content: "";
-  position: absolute;
-  inset: -120px 0 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--hairline) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 60% 55% at 50% 35%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 35%, #000 20%, transparent 75%);
-  opacity: 0.6;
-}
-
 @keyframes glow-breathe {
   0%, 100% { opacity: 0.85; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.06); }
-}
-
-/* Logo halo + gentle float */
-.hero-logo {
-  position: relative;
-  animation: logo-float 6s ease-in-out infinite;
-}
-.hero-logo::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 1), rgba(191, 219, 254, 0.6) 45%, transparent 72%);
-  filter: blur(18px);
-  z-index: -1;
-}
-@keyframes logo-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 
 /* Gradient headline word */
@@ -439,4 +406,46 @@ section[id] { scroll-margin-top: 80px; }
 
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
+}
+
+/* ═══ MOUNTAIN HERO ═══ */
+
+.mountain-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(400px, 44vw, 600px);
+  margin-top: clamp(-40px, -3vw, -8px);
+}
+
+.mh-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mh-glow-pulse 4s ease-in-out infinite;
+}
+@keyframes mh-glow-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.mh-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: mh-ring-out 3.6s ease-out infinite;
+}
+.mh-ring-2 { animation-delay: 1.2s; }
+.mh-ring-3 { animation-delay: 2.4s; }
+@keyframes mh-ring-out {
+  0% { opacity: 0.7; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(2.3); }
+}
+
+.mh-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mh-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes mh-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.3); }
 }
