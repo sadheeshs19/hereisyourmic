@@ -44,7 +44,6 @@ body {
   border-radius: 6px;
 }
 
-html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 88px; }
 
 /* ═══ SHARED KEYFRAMES ═══ */
@@ -394,7 +393,6 @@ section[id] { scroll-margin-top: 88px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

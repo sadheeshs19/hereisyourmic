@@ -8,6 +8,7 @@ import TopicTicker from '@/components/landing/TopicTicker'
 import Snowfall from '@/components/landing/Snowfall'
 import MountainHero from '@/components/landing/MountainHero'
 import MountainScene from '@/components/landing/MountainScene'
+import SmoothScroll from '@/components/landing/SmoothScroll'
 import HeroPhoto from '@/components/landing/HeroPhoto'
 
 const STEPS = [
@@ -46,6 +47,7 @@ function Check() {
 export default function HomePage() {
   return (
     <div style={{ minHeight: '100vh' }}>
+      <SmoothScroll />
 
       <header className="site-nav">
         <nav className="wrap site-nav-inner">
