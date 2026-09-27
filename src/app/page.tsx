@@ -10,6 +10,7 @@ import MountainHero from '@/components/landing/MountainHero'
 import MountainScene from '@/components/landing/MountainScene'
 import SmoothScroll from '@/components/landing/SmoothScroll'
 import HeroPhoto from '@/components/landing/HeroPhoto'
+import StepVisual from '@/components/landing/StepVisual'
 
 const STEPS = [
   { title: 'Draw a surprise topic', text: 'A fresh prompt every session. Nothing to prepare, nothing to rehearse.' },
@@ -66,7 +67,6 @@ export default function HomePage() {
 
       <main>
         <div className="hero-shell">
-          <HeroPhoto />
           <section className="hero-copy">
             <h1 className="hero-title rise">Become dangerously articulate.</h1>
             <p className="hero-lede rise rise-1">
@@ -78,10 +78,13 @@ export default function HomePage() {
               <a href="#feedback" className="btn btn-lg btn-line">See how feedback works</a>
             </div>
             <p className="hero-note rise rise-2">Your first take is free, and you don’t need an account.</p>
-            <div className="rise rise-3" style={{ marginTop: 44 }}>
+          </section>
+          <div className="wrap rise rise-3">
+            <HeroPhoto />
+            <div className="hero-ticker">
               <TopicTicker />
             </div>
-          </section>
+          </div>
         </div>
 
         <section id="how-it-works" className="section">
@@ -95,6 +98,7 @@ export default function HomePage() {
             <ol className="steps" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {STEPS.map((s, i) => (
                 <li key={s.title} className="step">
+                  <StepVisual step={i as 0 | 1 | 2 | 3} />
                   <span className="step-num">{i + 1}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
