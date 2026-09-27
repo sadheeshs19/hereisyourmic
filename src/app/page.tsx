@@ -70,18 +70,18 @@ export default function HomePage() {
           <section className="hero-copy">
             <h1 className="hero-title rise">Become dangerously articulate.</h1>
             <p className="hero-kicker rise rise-1">One minute a day.</p>
-            <div className="rise rise-1">
-              <TopicButton />
+            <div className="stage rise rise-2">
+              <HeroPhoto />
+              <div className="stage-overlay">
+                <TopicButton />
+                <Link href="/record" className="btn btn-lg btn-go stage-cta"><span className="btn-go-label">Take your first minute</span></Link>
+              </div>
             </div>
-            <p className="hero-lede rise rise-1">
+            <p className="hero-lede rise rise-3">
               One surprise topic, answered out loud with no script, then feedback on your
-              clarity, filler words and confidence.
+              clarity, filler words and confidence. <a href="#feedback" className="text-link">See how feedback works</a>
             </p>
-            <div className="hero-actions rise rise-2">
-              <Link href="/record" className="btn btn-lg btn-ink btn-go"><span className="btn-go-label">Take your first minute</span></Link>
-              <a href="#feedback" className="btn btn-lg btn-line">See how feedback works</a>
-            </div>
-            <p className="hero-note rise rise-2">Your first take is free, and you don’t need an account.</p>
+            <p className="hero-note rise rise-3">Your first take is free, and you don’t need an account.</p>
           </section>
         </div>
 
@@ -103,12 +103,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className="section" aria-label="The room you’re practising for">
-          <div className="wrap">
-            <HeroPhoto />
           </div>
         </section>
 
