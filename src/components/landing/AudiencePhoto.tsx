@@ -4,8 +4,9 @@ import Image from 'next/image'
 
 const FILE = 'pov-audience.png'
 
-// Speaker's-eye view of a mic and a softly blurred audience: the room the
-// daily practice is preparing you for. Renders nothing until the photo is
+// Speaker's-eye view from behind a classroom lectern (mic, laptop, notes) out
+// to a softly blurred, warmly lit class: the room the daily practice is
+// preparing you for. Renders nothing until the photo is
 // added to public/, so the page never shows a broken image.
 export default function AudiencePhoto() {
   if (!fs.existsSync(path.join(process.cwd(), 'public', FILE))) return null
@@ -16,7 +17,7 @@ export default function AudiencePhoto() {
         <figure className="audience">
           <Image
             src={`/${FILE}`}
-            alt="A speaker’s view from behind a microphone, looking out at a seated audience"
+            alt="A speaker’s view from behind a classroom lectern with a microphone, a laptop and notes, looking out at a warmly lit class"
             width={2688}
             height={1520}
             sizes="(max-width: 1120px) 100vw, 1056px"
