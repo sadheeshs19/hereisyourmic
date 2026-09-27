@@ -399,6 +399,50 @@ section[id] { scroll-margin-top: 88px; }
 }
 .week-day .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
 
+/* Gallery of speaker's-eye photos: a 3x2 grid on desktop, a swipeable row
+   on phones. */
+.gallery {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 32px;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.gallery figure { margin: 0; }
+.gallery-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  background: var(--surface-raised);
+}
+.gallery-img { object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gallery-item:hover .gallery-img { transform: scale(1.03); }
+.gallery figcaption {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--heading);
+}
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 20px 8px;
+    gap: 14px;
+    scrollbar-width: none;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery-item { scroll-snap-align: center; }
+}
+
 /* Pricing */
 .price-panel {
   display: grid;

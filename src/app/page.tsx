@@ -11,6 +11,7 @@ import MountainScene from '@/components/landing/MountainScene'
 import SmoothScroll from '@/components/landing/SmoothScroll'
 import HeroPhoto from '@/components/landing/HeroPhoto'
 import StepVisual from '@/components/landing/StepVisual'
+import MicGallery from '@/components/landing/MicGallery'
 
 const STEPS = [
   { title: 'Draw a surprise topic', text: 'A fresh prompt every session. Nothing to prepare, nothing to rehearse.' },
@@ -108,6 +109,8 @@ export default function HomePage() {
             </ol>
           </div>
         </section>
+
+        <MicGallery />
 
         <section id="feedback" className="section">
           <div className="wrap">
