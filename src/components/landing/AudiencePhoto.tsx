@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import Image from 'next/image'
 
-const FILE = 'pov-audience.png'
+const FILE = 'pov-audience.webp'
 
 // Speaker's-eye view from behind a classroom lectern (mic, laptop, notes) out
 // to a softly blurred, warmly lit class: the room the daily practice is
@@ -18,8 +18,8 @@ export default function AudiencePhoto() {
           <Image
             src={`/${FILE}`}
             alt="A speaker’s view from behind a classroom lectern with a microphone, a laptop and notes, looking out at a warmly lit class"
-            width={2688}
-            height={1520}
+            width={2000}
+            height={1131}
             sizes="(max-width: 1120px) 100vw, 1056px"
             className="audience-img"
           />

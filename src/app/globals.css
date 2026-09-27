@@ -245,8 +245,9 @@ section[id] { scroll-margin-top: 88px; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2688 / 1520;
+  aspect-ratio: 2000 / 1131;
   object-fit: cover;
+  object-position: 50% 70%;
   border-radius: 28px;
   box-shadow: var(--shadow-soft);
 }
