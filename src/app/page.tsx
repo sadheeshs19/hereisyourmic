@@ -69,12 +69,13 @@ export default function HomePage() {
         <div className="hero-shell">
           <section className="hero-copy">
             <h1 className="hero-title rise">Become dangerously articulate.</h1>
+            <p className="hero-kicker rise rise-1">One minute a day.</p>
             <p className="hero-lede rise rise-1">
-              One surprise topic a day. Sixty seconds to answer it out loud, with no script.
-              Then feedback on your clarity, filler words and confidence.
+              One surprise topic, answered out loud with no script, then feedback on your
+              clarity, filler words and confidence.
             </p>
             <div className="hero-actions rise rise-2">
-              <Link href="/record" className="btn btn-lg btn-ink btn-go"><span className="btn-go-label">Take your first one</span></Link>
+              <Link href="/record" className="btn btn-lg btn-ink btn-go"><span className="btn-go-label">Take your first minute</span></Link>
               <a href="#feedback" className="btn btn-lg btn-line">See how feedback works</a>
             </div>
             <p className="hero-note rise rise-2">Your first take is free, and you don’t need an account.</p>
@@ -197,7 +198,7 @@ export default function HomePage() {
           </MountainScene>
           <div className="wrap closing">
             <h2 className="h2">One take. One minute.<br />No retakes.</h2>
-            <Link href="/record" className="btn btn-lg btn-ink btn-go"><span className="btn-go-label">Take your first one</span></Link>
+            <Link href="/record" className="btn btn-lg btn-ink btn-go"><span className="btn-go-label">Take your first minute</span></Link>
           </div>
         </section>
       </main>
