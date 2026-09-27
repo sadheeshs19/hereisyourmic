@@ -149,6 +149,60 @@ section[id] { scroll-margin-top: 88px; }
 .btn-ink { background: var(--heading); color: #ffffff; }
 .btn-ink:hover { background: var(--accent); }
 .btn-line { border: 1px solid var(--hairline); color: var(--heading); background: transparent; }
+
+/* Start button: every few seconds the label dashes forward, streaking off to
+   the right and sliding back in from the left. Hover plays the dash at once. */
+.btn-go {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-go-label {
+  display: inline-block;
+  animation: go-dash 3.6s cubic-bezier(0.6, 0, 0.2, 1) 1.2s infinite;
+}
+.btn-go::before,
+.btn-go::after {
+  content: "";
+  position: absolute;
+  left: -45%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75));
+  opacity: 0;
+  pointer-events: none;
+  animation: go-streak 3.6s cubic-bezier(0.6, 0, 0.2, 1) 1.2s infinite;
+}
+.btn-go::before { top: 36%; width: 42%; }
+.btn-go::after { top: 62%; width: 28%; animation-delay: 1.26s; }
+.btn-go:hover .btn-go-label { animation: go-dash-once 0.75s cubic-bezier(0.6, 0, 0.2, 1) 1; }
+.btn-go:hover::before,
+.btn-go:hover::after { animation: go-streak-once 0.75s cubic-bezier(0.6, 0, 0.2, 1) 1; }
+
+@keyframes go-dash {
+  0%, 62% { transform: translateX(0) skewX(0deg); opacity: 1; }
+  72% { transform: translateX(150%) skewX(-18deg); opacity: 0; }
+  73% { transform: translateX(-150%) skewX(-18deg); opacity: 0; }
+  86% { transform: translateX(5%) skewX(-6deg); opacity: 1; }
+  92%, 100% { transform: translateX(0) skewX(0deg); opacity: 1; }
+}
+@keyframes go-streak {
+  0%, 62% { transform: translateX(0); opacity: 0; }
+  66% { opacity: 1; }
+  76%, 100% { transform: translateX(420%); opacity: 0; }
+}
+@keyframes go-dash-once {
+  0% { transform: translateX(0) skewX(0deg); opacity: 1; }
+  40% { transform: translateX(150%) skewX(-18deg); opacity: 0; }
+  41% { transform: translateX(-150%) skewX(-18deg); opacity: 0; }
+  80% { transform: translateX(5%) skewX(-6deg); opacity: 1; }
+  100% { transform: translateX(0) skewX(0deg); opacity: 1; }
+}
+@keyframes go-streak-once {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  45%, 100% { transform: translateX(420%); opacity: 0; }
+}
 .btn-line:hover { border-color: rgba(var(--ink-rgb), 0.35); }
 .text-link {
   color: var(--accent);
@@ -163,37 +217,138 @@ section[id] { scroll-margin-top: 88px; }
 
 /* Hero */
 .hero-shell { position: relative; isolation: isolate; }
-/* Full-bleed opening photo; fades into the page at its base like the
-   mountain scene does. */
+/* The stage: the classroom photo on the first screen, with the rolling topic
+   pinned to the top and the start button on the lectern. */
+.stage { position: relative; max-width: 760px; margin: 0 auto; }
 .hero-photo {
   position: relative;
   width: 100%;
-  height: clamp(300px, 48vw, 62svh);
-  margin-bottom: 40px;
-  mask-image: linear-gradient(180deg, #000 82%, transparent);
-  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
+  height: clamp(260px, 26vw, 340px);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
 }
-.hero-photo-img {
-  object-fit: cover;
-  object-position: 50% 72%;
+.hero-photo-img { object-fit: cover; object-position: 50% 68%; }
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 24px;
+  background: linear-gradient(180deg, rgba(8, 15, 28, 0.35) 0%, transparent 32%, transparent 55%, rgba(8, 15, 28, 0.55) 100%);
+}
+.stage-overlay .topic-button { width: min(520px, 100%); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45); }
+.stage-cta {
+  background: #ffffff;
+  color: var(--heading);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+.stage-cta:hover { background: #f1f5f9; }
+.stage-cta.btn-go::before,
+.stage-cta.btn-go::after { background: linear-gradient(90deg, transparent, rgba(14, 26, 43, 0.5)); }
+@media (max-width: 640px) {
+  .hero-photo { height: 260px; border-radius: 20px; }
+  .stage-overlay { border-radius: 20px; padding: 12px 12px 16px; }
+}
+
+/* "Topic: …" button under the hero kicker; topics roll up one by one. */
+.topic-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: min(540px, 100%);
+  padding: 8px 8px 8px 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  color: var(--heading);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.topic-button:hover { border-color: rgba(var(--ink-rgb), 0.3); }
+.topic-button-label {
+  flex-shrink: 0;
+  font-family: var(--font-speed), var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--accent);
+}
+.topic-button-window {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 1.5em;
+  overflow: hidden;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5em;
+}
+.topic-button-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: topic-roll 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.topic-button-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; }
+.topic-button-copy { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 480px) {
+  .topic-button { padding-left: 16px; gap: 8px; }
+  .topic-button-label { font-size: 15px; }
+  .topic-button-window { font-size: 14px; }
+}
+.topic-button-go {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--heading);
+  color: #ffffff;
+  transition: background 0.2s;
+}
+.topic-button:hover .topic-button-go { background: var(--accent); }
+@keyframes topic-roll {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .hero-copy {
   text-align: center;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: clamp(48px, 9vh, 104px) 24px 56px;
 }
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 7.6vw, 96px);
-  font-weight: 650;
-  font-variation-settings: "wdth" 94, "opsz" 56;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-family: var(--font-speed), var(--font-display);
+  font-style: italic;
+  font-size: clamp(48px, 8.6vw, 112px);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-variation-settings: "wdth" 78;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
   color: var(--heading);
   margin: 0 0 24px;
   text-wrap: balance;
+}
+.hero-kicker {
+  font-family: var(--font-speed), var(--font-display);
+  font-style: italic;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 650;
+  font-variation-settings: "wdth" 82;
+  letter-spacing: 0;
+  line-height: 1.1;
+  color: var(--accent);
+  margin: -8px 0 20px;
 }
 .hero-lede {
   font-size: clamp(17px, 1.6vw, 19px);
@@ -203,8 +358,8 @@ section[id] { scroll-margin-top: 88px; }
   margin: 0 auto 36px;
   text-wrap: pretty;
 }
-.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.hero-note { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+.hero-note { font-size: 14px; color: var(--muted); margin: 0; }
+.stage + .hero-lede { margin: 24px auto 10px; }
 
 /* Page-load sequence: the one orchestrated motion moment on the page. */
 .rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -218,6 +373,7 @@ section[id] { scroll-margin-top: 88px; }
 
 /* Sections */
 .section { padding: 120px 0 0; }
+.section-after-hero { padding-top: 72px; }
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -252,7 +408,17 @@ section[id] { scroll-margin-top: 88px; }
   gap: 32px;
   counter-reset: step;
 }
-.step { border-top: 1px solid var(--heading); padding-top: 20px; }
+.step-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 128px;
+  margin-bottom: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
 .step-num {
   display: block;
   font-family: var(--font-display);
@@ -260,7 +426,36 @@ section[id] { scroll-margin-top: 88px; }
   font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 40px;
+  border-top: 1px solid var(--heading);
+  padding-top: 14px;
+  margin-bottom: 14px;
+}
+
+/* A topic being drawn: the highlight hops across the chips. */
+.topic-chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--body);
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  animation: topic-draw 4.4s ease-in-out infinite;
+}
+@keyframes topic-draw {
+  0%, 22% { background: var(--heading); color: #ffffff; border-color: var(--heading); transform: scale(1.06); }
+  28%, 100% { background: var(--bg); color: var(--body); border-color: var(--hairline); transform: scale(1); }
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  30%, 70% { width: var(--fill); }
+  100% { width: 0%; }
+}
+
+@keyframes streak-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
 .step h3 {
   font-family: var(--font-display);
@@ -385,8 +580,8 @@ section[id] { scroll-margin-top: 88px; }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   .section { padding-top: 88px; }
+  .section-after-hero { padding-top: 56px; }
   .steps { grid-template-columns: 1fr; }
-  .step-num { margin-bottom: 16px; }
   .price-main, .price-list { padding: 32px 24px; }
   .closing { padding: 8px 0 88px; }
   .closing-scene { margin-top: 88px; }

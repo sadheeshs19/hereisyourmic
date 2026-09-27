@@ -4,12 +4,13 @@ import SpeechCoachDemo from '@/components/landing/SpeechCoachDemo'
 import TopicSpinner from '@/components/landing/TopicSpinner'
 import FaqAccordion from '@/components/landing/FaqAccordion'
 import FounderSection from '@/components/landing/FounderSection'
-import TopicTicker from '@/components/landing/TopicTicker'
+import TopicButton from '@/components/landing/TopicButton'
 import Snowfall from '@/components/landing/Snowfall'
 import MountainHero from '@/components/landing/MountainHero'
 import MountainScene from '@/components/landing/MountainScene'
 import SmoothScroll from '@/components/landing/SmoothScroll'
 import HeroPhoto from '@/components/landing/HeroPhoto'
+import StepVisual from '@/components/landing/StepVisual'
 
 const STEPS = [
   { title: 'Draw a surprise topic', text: 'A fresh prompt every session. Nothing to prepare, nothing to rehearse.' },
@@ -66,25 +67,25 @@ export default function HomePage() {
 
       <main>
         <div className="hero-shell">
-          <HeroPhoto />
           <section className="hero-copy">
             <h1 className="hero-title rise">Become dangerously articulate.</h1>
-            <p className="hero-lede rise rise-1">
-              One surprise topic a day. Sixty seconds to answer it out loud, with no script.
-              Then feedback on your clarity, filler words and confidence.
+            <p className="hero-kicker rise rise-1">One minute a day.</p>
+            <div className="stage rise rise-2">
+              <HeroPhoto />
+              <div className="stage-overlay">
+                <TopicButton />
+                <Link href="/record" className="btn btn-lg btn-go stage-cta"><span className="btn-go-label">Take your first minute</span></Link>
+              </div>
+            </div>
+            <p className="hero-lede rise rise-3">
+              One surprise topic, answered out loud with no script, then feedback on your
+              clarity, filler words and confidence. <a href="#feedback" className="text-link">See how feedback works</a>
             </p>
-            <div className="hero-actions rise rise-2">
-              <Link href="/record" className="btn btn-lg btn-ink">Take your first one</Link>
-              <a href="#feedback" className="btn btn-lg btn-line">See how feedback works</a>
-            </div>
-            <p className="hero-note rise rise-2">Your first take is free, and you don’t need an account.</p>
-            <div className="rise rise-3" style={{ marginTop: 44 }}>
-              <TopicTicker />
-            </div>
+            <p className="hero-note rise rise-3">Your first take is free, and you don’t need an account.</p>
           </section>
         </div>
 
-        <section id="how-it-works" className="section">
+        <section id="how-it-works" className="section section-after-hero">
           <div className="wrap">
             <div className="section-head">
               <h2 className="h2">How it works</h2>
@@ -95,6 +96,7 @@ export default function HomePage() {
             <ol className="steps" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {STEPS.map((s, i) => (
                 <li key={s.title} className="step">
+                  <StepVisual step={i as 0 | 1 | 2 | 3} />
                   <span className="step-num">{i + 1}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
@@ -193,7 +195,7 @@ export default function HomePage() {
           </MountainScene>
           <div className="wrap closing">
             <h2 className="h2">One take. One minute.<br />No retakes.</h2>
-            <Link href="/record" className="btn btn-lg btn-ink">Take your first one</Link>
+            <Link href="/record" className="btn btn-lg btn-ink btn-go"><span className="btn-go-label">Take your first minute</span></Link>
           </div>
         </section>
       </main>
