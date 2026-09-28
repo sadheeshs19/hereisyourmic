@@ -8,6 +8,5 @@ export default async function AuthPage({
 }) {
   const params = await searchParams
   const next = safeNext(typeof params.next === 'string' ? params.next : null)
-  const googleFailed = params.error === 'google'
-  return <AuthForm next={next} googleFailed={googleFailed} />
+  return <AuthForm next={next} />
 }

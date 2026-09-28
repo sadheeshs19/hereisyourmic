@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server'
+import { getCurrentUser } from '@/lib/auth'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import SignOutButton from './sign-out-button'
@@ -76,11 +77,12 @@ export default async function DashboardPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const { success } = await searchParams
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
+  if (!user) redirect('/auth?next=%2Fdashboard')
 
-  if (!user) redirect('/auth')
-
+  // Admin client bypasses row-level security: every query below must stay
+  // scoped to user.id.
+  const supabase = createAdminClient()
   const { data: profile } = await supabase
     .from('profiles')
     .select('*')

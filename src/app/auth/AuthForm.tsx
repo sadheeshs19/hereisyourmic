@@ -1,8 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
+import { FirebaseError } from 'firebase/app'
+import {
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  updateProfile,
+  type UserCredential,
+} from 'firebase/auth'
+import { firebaseAuth } from '@/lib/firebase/client'
 import Link from 'next/link'
 import Logo from '@/components/Logo'
 
@@ -17,45 +26,87 @@ function GoogleLogo() {
   )
 }
 
-export default function AuthForm({ next, googleFailed }: { next: string; googleFailed: boolean }) {
+// Firebase error codes we expect people to hit, in plain language.
+const FRIENDLY_ERRORS: Record<string, string> = {
+  'auth/invalid-credential': 'That email and password don’t match. Check them and try again.',
+  'auth/user-not-found': 'That email and password don’t match. Check them and try again.',
+  'auth/wrong-password': 'That email and password don’t match. Check them and try again.',
+  'auth/invalid-email': 'That doesn’t look like a valid email address.',
+  'auth/email-already-in-use': 'An account with this email already exists. Sign in instead.',
+  'auth/weak-password': 'Use a password with at least 6 characters.',
+  'auth/too-many-requests': 'Too many attempts. Wait a minute, then try again.',
+  'auth/network-request-failed': 'Couldn’t reach the sign-in service. Check your connection and try again.',
+  'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
+  'auth/unauthorized-domain': 'Google sign-in isn’t enabled for this web address yet. Use your email instead.',
+  'auth/account-exists-with-different-credential': 'This email already has an account with a different sign-in method. Use that method instead.',
+}
+
+function messageFor(err: unknown) {
+  if (err instanceof FirebaseError) return FRIENDLY_ERRORS[err.code] ?? 'Sign-in failed. Please try again.'
+  return err instanceof Error ? err.message : 'Sign-in failed. Please try again.'
+}
+
+export default function AuthForm({ next }: { next: string }) {
   const [isSignUp, setIsSignUp] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
-  const [error, setError] = useState(googleFailed ? 'Google sign-in didn’t finish. Try again, or sign in with your email.' : '')
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
+
+  // Firebase has signed them in: trade the ID token for our session cookie,
+  // then continue to where they were headed.
+  const startSession = async (credential: UserCredential) => {
+    const idToken = await credential.user.getIdToken()
+    const res = await fetch('/api/auth/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken }),
+    })
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}))
+      throw new Error(data.error || 'Sign-in failed. Please try again.')
+    }
+    router.replace(next)
+    router.refresh()
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
     setLoading(true)
-
-    if (isSignUp) {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: name } },
-      })
-      if (error) { setError(error.message); setLoading(false); return }
-    } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
-      if (error) { setError(error.message); setLoading(false); return }
+    try {
+      const auth = await firebaseAuth()
+      if (isSignUp) {
+        const credential = await createUserWithEmailAndPassword(auth, email, password)
+        await updateProfile(credential.user, { displayName: name })
+        // Refresh so the token carries their name for the new profile.
+        await credential.user.getIdToken(true)
+        await startSession(credential)
+      } else {
+        await startSession(await signInWithEmailAndPassword(auth, email, password))
+      }
+    } catch (err) {
+      setError(messageFor(err))
+      setLoading(false)
     }
-
-    router.push(next)
   }
 
   const handleGoogle = async () => {
     setError('')
     setGoogleLoading(true)
-    const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`
-    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } })
-    // On success the browser is already navigating to Google.
-    if (error) {
-      setError(error.message)
+    try {
+      const auth = await firebaseAuth()
+      const provider = new GoogleAuthProvider()
+      provider.setCustomParameters({ prompt: 'select_account' })
+      await startSession(await signInWithPopup(auth, provider))
+    } catch (err) {
+      // Closing the Google window isn't an error worth showing.
+      const closed = err instanceof FirebaseError
+        && (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request')
+      if (!closed) setError(messageFor(err))
       setGoogleLoading(false)
     }
   }
