@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server'
+import { getCurrentUser } from '@/lib/auth'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { NextResponse } from 'next/server'
 import { sendEmail } from '@/lib/email/resend'
 import { challengeCompleteEmail, streakMilestoneEmail } from '@/lib/email/templates'
@@ -25,9 +26,11 @@ function computeStreak(completedDates: Set<string>, today: Date): number {
 }
 
 export async function POST(request: Request) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
+  // Admin client bypasses row-level security: every query below must stay
+  // scoped to user.id.
+  const supabase = createAdminClient()
 
   const body = await request.json()
   const {
@@ -110,6 +113,7 @@ export async function POST(request: Request) {
         .from('challenges')
         .update({ status: 'completed' })
         .eq('id', challenge.id)
+        .eq('user_id', user.id)
         .select()
         .single()
       updatedChallenge = data

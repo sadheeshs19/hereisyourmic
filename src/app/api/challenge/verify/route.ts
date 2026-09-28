@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server'
+import { getCurrentUser } from '@/lib/auth'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { sendEmail } from '@/lib/email/resend'
@@ -6,8 +7,7 @@ import { welcomeEmail } from '@/lib/email/templates'
 
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+    const user = await getCurrentUser()
     if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 
     const {
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
 
     const amount = 39900
 
+    const supabase = createAdminClient()
     const { data: challenge, error } = await supabase
       .from('challenges')
       .insert({

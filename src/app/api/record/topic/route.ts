@@ -1,10 +1,10 @@
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function GET(request: NextRequest) {
   const category = request.nextUrl.searchParams.get('category')
 
-  const supabase = await createClient()
+  const supabase = createAdminClient()
   let query = supabase.from('topics').select('id, category, prompt, times_used').eq('active', true)
   if (category) query = query.eq('category', category)
 

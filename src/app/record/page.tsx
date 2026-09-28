@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server'
+import { getCurrentUser } from '@/lib/auth'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
 import RecordFlow from '@/components/record/RecordFlow'
 
@@ -9,11 +10,10 @@ function toDateStr(d: Date) {
 }
 
 export default async function RecordPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
+  if (!user) redirect('/auth?next=%2Frecord')
 
-  if (!user) redirect('/auth')
-
+  const supabase = createAdminClient()
   const { data: challenge } = await supabase
     .from('challenges')
     .select('id, type, start_date, end_date, status')
