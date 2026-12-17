@@ -7,7 +7,7 @@ name: Android test build
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [lexora-app]
 
 concurrency:
   group: android-test-build
