@@ -48,9 +48,9 @@ export default function Paywall() {
   const buy = async () => {
     if (!plan) return;
     setBusy(true);
-    const ok = await purchase(plan);
+    await purchase(plan);
     setBusy(false);
-    if (ok) router.back();
+    // Closing happens in the isPro effect above.
   };
 
   return (

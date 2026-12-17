@@ -197,7 +197,16 @@ export default function Prompter() {
   };
 
   // Stop a recording if the screen goes away.
-  useEffect(() => () => camRef.current?.stopRecording(), []);
+  useEffect(
+    () => () => {
+      if (recordingRef.current) {
+        try {
+          camRef.current?.stopRecording();
+        } catch {}
+      }
+    },
+    [],
+  );
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (!playing) y.current = e.nativeEvent.contentOffset.y;
