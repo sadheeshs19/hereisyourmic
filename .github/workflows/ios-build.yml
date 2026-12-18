@@ -1,6 +1,6 @@
 # Builds the Quillbill iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight).
 # Runs when the quillbill-ios-build or quillbill-ios-test branch is pushed, or from GitHub: Actions -> "Quillbill iOS build" -> Run workflow.
-# Needs two repository secrets: EXPO_TOKEN (an Expo access token) and RC_IOS_KEY
+# Needs two repository secrets: EXPO_TOKEN (an Expo access token) and QUILLBILL_RC_IOS_KEY
 # (the Quillbill App Store public SDK key from RevenueCat, starts with appl_).
 name: Quillbill iOS build
 
