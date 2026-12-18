@@ -1,0 +1,18 @@
+# Renders the Glint App Store screenshots from shots.html.
+name: Glint store screenshots
+on:
+  push:
+    branches: [glint-shots]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i playwright@1.49.1 --no-save && mkdir -p out && node render.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glint-shots
+          path: out/*.png

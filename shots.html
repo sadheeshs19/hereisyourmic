@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces_600SemiBold.ttf);font-weight:600}
+@font-face{font-family:FrauncesI;src:url(fonts/Fraunces_500Medium_Italic.ttf)}
+@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/Inter_500Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/Inter_600SemiBold.ttf);font-weight:600}
+:root{--bg:#0D0E11;--s:#16181D;--s2:#1F2228;--line:#2A2D35;--t:#F5F0E8;--dim:#A7A29A;--faint:#6E6A63;--g:#FFB547;--ink:#1A1206;--rec:#FF4D4F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Inter}
+.slide{width:1320px;height:2868px;position:relative;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#3A2810 0%,#17120C 45%,#0B0B0D 100%)}
+.head{position:absolute;top:190px;left:100px;right:100px;text-align:center}
+.head h1{font-family:Fraunces;font-weight:600;color:var(--t);font-size:118px;line-height:1.06;letter-spacing:-2.5px}
+.head h1 em{font-family:FrauncesI;font-style:normal;color:var(--g)}
+.head p{color:#CFC8BC;font-size:46px;line-height:1.35;margin-top:36px}
+.phone{position:absolute;left:50%;top:760px;width:1012px;height:2190px;margin-left:-506px;border-radius:150px;background:#050506;padding:26px;box-shadow:0 0 0 6px #2B2A2A,0 60px 160px rgba(0,0,0,.7),0 0 160px rgba(255,181,71,.12)}
+.screen{width:960px;height:2086px;border-radius:126px;overflow:hidden;position:relative;background:var(--bg)}
+.ui{width:440px;height:956px;transform:scale(2.1818);transform-origin:0 0;position:absolute;top:0;left:0;color:var(--t)}
+.island{position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:20}
+.status{position:absolute;top:16px;left:34px;right:30px;display:flex;justify-content:space-between;font-weight:600;font-size:16px;z-index:19}
+.serif{font-family:Fraunces;font-weight:600}
+/* camera */
+.cam{position:absolute;inset:0;background:
+ radial-gradient(40px 40px at 70px 640px,rgba(255,200,120,.55),transparent 70%),
+ radial-gradient(60px 60px at 380px 560px,rgba(255,170,90,.35),transparent 70%),
+ radial-gradient(30px 30px at 330px 700px,rgba(255,230,180,.45),transparent 70%),
+ radial-gradient(90px 90px at 110px 470px,rgba(120,150,200,.18),transparent 70%),
+ radial-gradient(70% 45% at 50% 78%,#6B4A33 0%,#3B2A20 45%,transparent 75%),
+ linear-gradient(180deg,#2B2420 0%,#4A3A2E 55%,#2A211B 100%)}
+.cam::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 60%,transparent 40%,rgba(0,0,0,.55))}
+.person{position:absolute;left:50%;bottom:0;width:330px;height:500px;margin-left:-165px}
+.panel{position:absolute;left:0;right:0;top:0;height:420px;background:rgba(8,7,5,.86);border-radius:0 0 28px 28px;overflow:hidden;z-index:5}
+.script{position:absolute;left:26px;right:22px;top:118px;font-weight:600;font-size:30px;line-height:40px;letter-spacing:-.2px}
+.script .read{color:rgba(245,240,232,.35)}
+.panel .fadeT{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(8,7,5,1),rgba(8,7,5,0))}
+.panel .fadeB{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(8,7,5,0),rgba(8,7,5,1))}
+.mark{position:absolute;left:8px;top:132px;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid var(--g)}
+.timer{position:absolute;top:436px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);padding:7px 14px;border-radius:16px;font-weight:600;font-size:15px;z-index:6}
+.dot{width:9px;height:9px;border-radius:5px;background:var(--rec)}
+.controls{position:absolute;left:0;right:0;bottom:34px;padding:0 18px;z-index:6}
+.tune{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.pill{display:flex;align-items:center;background:rgba(15,14,12,.78);border-radius:18px;padding:0 6px;height:50px;border:1px solid rgba(255,255,255,.08)}
+.pill b{width:34px;text-align:center;font-weight:600;font-size:20px}
+.pill .v{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.pill .v span{font-weight:600;font-size:16px}.pill .v small{color:var(--dim);font-weight:500;font-size:10px}
+.pill.on{background:var(--g);border-color:var(--g);color:var(--ink)}
+.pill.hl{box-shadow:0 0 0 2px var(--g)}
+.main{display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.side{width:54px;height:54px;border-radius:27px;background:rgba(15,14,12,.78);display:flex;align-items:center;justify-content:center}
+.recO{width:84px;height:84px;border-radius:42px;border:5px solid var(--t);display:flex;align-items:center;justify-content:center}
+.recI{width:62px;height:62px;border-radius:31px;background:var(--rec)}
+.recS{width:30px;height:30px;border-radius:7px;background:var(--rec)}
+.hint{color:var(--dim);font-weight:500;font-size:12px;text-align:center;margin-top:14px}
+/* library */
+.pad{padding:62px 20px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#FFC870,#E8892B);position:relative}
+.logo::after{content:"";position:absolute;left:8px;top:6px;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--ink)}
+.gear{width:44px;height:44px;border-radius:22px;background:var(--s);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:20px}
+.h1{font-size:38px;line-height:44px;letter-spacing:-.8px}
+.lede{color:var(--dim);font-size:15px;line-height:22px;margin:8px 0 20px}
+.card{display:flex;align-items:center;background:var(--s);border-radius:20px;padding:18px;border:1px solid var(--line);margin-bottom:12px}
+.card .tt{font-weight:600;font-size:17px}.card .bd{color:var(--dim);font-size:14px;line-height:20px;margin-top:4px}
+.card .mt{color:var(--faint);font-weight:500;font-size:12px;margin-top:10px}
+.go{width:46px;height:46px;border-radius:23px;background:var(--g);flex:none;display:flex;align-items:center;justify-content:center;margin-left:12px}
+.go::after{content:"";margin-left:3px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--ink)}
+.fab{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--g);color:var(--ink);padding:0 26px;height:56px;border-radius:28px;font-weight:600;font-size:16px;white-space:nowrap}
+/* editor */
+.ebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.etitle{font-size:30px;letter-spacing:-.5px;margin-bottom:14px}
+.ebody{font-size:19px;line-height:29px;color:#E7E1D6}
+.ebody p{margin-bottom:18px}
+.caret{display:inline-block;width:2px;height:24px;background:var(--g);vertical-align:-4px}
+.start{position:absolute;left:20px;right:20px;bottom:40px;height:58px;border-radius:29px;background:var(--g);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:17px}
+/* review */
+.vid{position:absolute;left:20px;right:20px;top:70px;height:560px;border-radius:28px;overflow:hidden}
+.playb{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:35px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:3}
+.playb::after{content:"";margin-left:5px;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:20px solid var(--t)}
+.scrub{position:absolute;left:18px;right:18px;bottom:18px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);z-index:3}
+.scrub i{display:block;width:38%;height:100%;border-radius:2px;background:var(--g)}
+.rv{position:absolute;left:20px;right:20px;top:656px}
+.btn{height:58px;border-radius:29px;background:var(--g);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;margin-top:18px}
+.two{display:flex;gap:12px;margin-top:12px}.two div{flex:1;height:52px;border-radius:26px;background:var(--s);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+/* paywall */
+.pw{position:absolute;inset:0;background:linear-gradient(#2B1E0C 0,var(--bg) 420px)}
+.perk{display:flex;gap:14px;margin-bottom:16px}
+.tick{width:26px;height:26px;border-radius:13px;background:rgba(255,181,71,.16);flex:none;display:flex;align-items:center;justify-content:center}
+.tick::after{content:"";width:11px;height:6px;border-left:2.2px solid var(--g);border-bottom:2.2px solid var(--g);transform:rotate(-45deg) translateY(-1px)}
+.plan{position:relative;display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:var(--s);border:1.5px solid var(--line);margin-bottom:12px}
+.plan.on{border-color:var(--g);background:#1D1810}
+.radio{width:22px;height:22px;border-radius:11px;border:2px solid var(--faint);display:flex;align-items:center;justify-content:center}
+.on .radio{border-color:var(--g)}.on .radio::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--g)}
+.badge{position:absolute;right:14px;top:-10px;background:var(--g);color:var(--ink);border-radius:8px;padding:3px 8px;font-weight:600;font-size:10px;letter-spacing:.8px}
+</style></head><body>
+<template id="person"><svg class="person" viewBox="0 0 330 500"><defs><filter id="b"><feGaussianBlur stdDeviation="6"/></filter><radialGradient id="sk" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#C08E6A"/><stop offset="1" stop-color="#6E4A35"/></radialGradient><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4F5E"/><stop offset="1" stop-color="#22303B"/></linearGradient></defs><g filter="url(#b)"><path d="M10 500 C20 390 80 345 165 340 C250 345 310 390 320 500 Z" fill="url(#sw)"/><rect x="138" y="270" width="54" height="80" rx="20" fill="#8A6048"/><ellipse cx="165" cy="190" rx="78" ry="98" fill="url(#sk)"/><path d="M85 175 C80 95 130 70 170 72 C220 74 255 105 248 180 C240 140 215 118 165 120 C120 120 95 140 85 175Z" fill="#2A1D16"/></g></svg></template>
+
+<!-- 1 hero -->
+<div class="slide"><div class="head"><h1>Read your script.<br><em>Look at the lens.</em></h1><p>Your words scroll right by the camera while you film.</p></div>
+<div class="phone"><div class="screen"><div class="ui"><div class="island"></div><div class="cam"></div><div class="slot"></div>
+<div class="panel"><div class="script"><span class="read">Hi, I'm Sarah, and in the next minute</span> I'm going to show you the one change that made our mornings calmer. It's not a new app or a new habit.</div><div class="fadeT"></div><div class="fadeB"></div><div class="mark"></div></div>
+<div class="timer"><div class="dot"></div>00:24</div>
+<div class="controls"><div class="tune"><div class="pill"><b>–</b><div class="v"><span>140</span><small>words/min</small></div><b>+</b></div><div class="pill"><b style="font-size:14px">A</b><b style="font-size:22px">A</b></div><div class="pill" style="padding:0 14px;font-weight:600;font-size:13px">Mirror</div></div>
+<div class="main"><div class="side"></div><div class="recO"><div class="recS"></div></div><div class="side"></div></div></div>
+</div></div></div></div>
+
+<!-- 2 pace -->
+<div class="slide"><div class="head"><h1>It keeps pace<br><em>with you.</em></h1><p>Set the speed, the size and the countdown. Pause any time.</p></div>
+<div class="phone"><div class="screen"><div class="ui"><div class="island"></div><div class="cam"></div><div class="slot"></div>
+<div class="panel"><div class="script" style="font-size:36px;line-height:47px;top:110px"><span class="read">Welcome back to the channel.</span> Today we're making lemon pasta in fifteen minutes, start to finish.</div><div class="fadeT"></div><div class="fadeB"></div><div class="mark" style="top:126px"></div></div>
+<div class="controls"><div class="tune"><div class="pill hl"><b>–</b><div class="v"><span>165</span><small>words/min</small></div><b>+</b></div><div class="pill hl"><b style="font-size:14px">A</b><b style="font-size:22px">A</b></div><div class="pill on" style="padding:0 14px;font-weight:600;font-size:13px">Mirror</div></div>
+<div class="main"><div class="side"></div><div class="recO"><div class="recI"></div></div><div class="side"></div></div><div class="hint">Tap the script to pause. Drag to scroll back.</div></div>
+</div></div></div></div>
+
+<!-- 3 library -->
+<div class="slide"><div class="head"><h1>Every script,<br><em>ready to go.</em></h1><p>Intros, pitches, talks and toasts, one tap from the camera.</p></div>
+<div class="phone"><div class="screen"><div class="ui"><div class="island"></div><div class="pad">
+<div class="top"><div class="brand serif"><div class="logo"></div>Glint</div><div class="gear">⚙</div></div>
+<div class="h1 serif">Your scripts</div><div class="lede">Pick one, look at the lens, and talk. Your words keep pace with you.</div>
+<div class="card"><div style="flex:1"><div class="tt">Product launch intro</div><div class="bd">Today we're opening the doors on something we've worked on all year…</div><div class="mt">182 words · about 1 min · 2h ago</div></div><div class="go"></div></div>
+<div class="card"><div style="flex:1"><div class="tt">Weekly team update</div><div class="bd">Three wins, one problem, and what we need from design this week…</div><div class="mt">240 words · about 2 min · yesterday</div></div><div class="go"></div></div>
+<div class="card"><div style="flex:1"><div class="tt">Lemon pasta video</div><div class="bd">Welcome back to the channel. Today we're making lemon pasta in fifteen…</div><div class="mt">410 words · about 3 min · 3d ago</div></div><div class="go"></div></div>
+<div class="card"><div style="flex:1"><div class="tt">Toast for Mia and Tom</div><div class="bd">For those who don't know me, I've been Mia's friend since we were…</div><div class="mt">325 words · about 2 min · 1w ago</div></div><div class="go"></div></div>
+</div><div class="fab"><span style="font-size:24px;line-height:0">+</span>New script</div></div></div></div></div>
+
+<!-- 4 editor -->
+<div class="slide"><div class="head"><h1>Write or paste.<br><em>Then press start.</em></h1><p>Short lines read best. A blank line gives you a pause.</p></div>
+<div class="phone"><div class="screen"><div class="ui"><div class="island"></div><div class="pad">
+<div class="ebar"><div class="gear" style="font-size:22px">‹</div><div style="color:var(--faint);font-weight:500;font-size:13px">182 words · about 1 min</div><div style="width:44px"></div></div>
+<div class="etitle serif">Product launch intro</div>
+<div class="ebody"><p>Today we're opening the doors on something we've worked on all year.</p><p>If you've ever lost an hour to a messy inbox, this is for you.</p><p>Here's how it works, in under a minute.<span class="caret"></span></p></div>
+</div><div class="start"><span style="border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--ink)"></span>Start prompter</div></div></div></div></div>
+
+<!-- 5 review -->
+<div class="slide"><div class="head"><h1>Nailed it in<br><em>one take.</em></h1><p>Watch it back, then save to Photos or share it anywhere.</p></div>
+<div class="phone"><div class="screen"><div class="ui"><div class="island"></div>
+<div class="vid"><div class="cam"></div><div class="slot"></div><div class="playb"></div><div class="scrub"><i></i></div></div>
+<div class="rv"><div class="serif" style="font-size:34px;letter-spacing:-.6px">Nice take</div><div style="color:var(--dim);font-size:15px;margin-top:6px">1:04 · 1080p · no watermark</div>
+<div class="btn">Save to Photos</div><div class="two"><div>Share</div><div>Record again</div></div><div style="text-align:center;color:var(--dim);font-weight:500;font-size:15px;margin-top:22px">Done</div></div>
+</div></div></div></div>
+
+<!-- 6 paywall (subscription review shot, full screen) -->
+<div class="slide" id="pw" style="background:var(--bg)"><div class="ui" style="transform:scale(3)"><div class="pw"></div><div class="pad" style="position:relative;padding-top:64px">
+<div style="display:flex;align-items:center;gap:8px"><div class="logo" style="width:22px;height:22px"></div><span style="color:var(--g);font-weight:600;font-size:15px;letter-spacing:.4px">Glint Pro</span></div>
+<div class="serif" style="font-size:34px;line-height:40px;letter-spacing:-.8px;margin:14px 0 24px">Talk to the camera like you know it by heart.</div>
+<div class="perk"><div class="tick"></div><div><div style="font-weight:600;font-size:16px">Record while you read</div><div style="color:var(--dim);font-size:14px;line-height:20px;margin-top:2px">Your script sits by the lens as the front camera films you.</div></div></div>
+<div class="perk"><div class="tick"></div><div><div style="font-weight:600;font-size:16px">Unlimited scripts</div><div style="color:var(--dim);font-size:14px;line-height:20px;margin-top:2px">Keep every intro, pitch and talk in one place.</div></div></div>
+<div class="perk"><div class="tick"></div><div><div style="font-weight:600;font-size:16px">No watermark, full quality</div><div style="color:var(--dim);font-size:14px;line-height:20px;margin-top:2px">Save in up to 1080p, ready to post anywhere.</div></div></div>
+<div class="perk" style="margin-bottom:26px"><div class="tick"></div><div><div style="font-weight:600;font-size:16px">Mirror mode</div><div style="color:var(--dim);font-size:14px;line-height:20px;margin-top:2px">Works with a glass prompter rig as well as on its own.</div></div></div>
+<div class="plan on"><div class="radio"></div><div style="flex:1"><div style="font-weight:600;font-size:16px">Yearly</div><div style="color:var(--dim);font-size:13px;margin-top:2px">$29.99 / year</div></div><div style="color:var(--dim);font-weight:500;font-size:12px">$0.58 / week</div><div class="badge">3 DAYS FREE</div></div>
+<div class="plan"><div class="radio"></div><div style="flex:1"><div style="font-weight:600;font-size:16px">Weekly</div><div style="color:var(--dim);font-size:13px;margin-top:2px">$3.99 / week</div></div></div>
+<div class="btn" style="flex-direction:column;height:62px;border-radius:31px"><span>Start 3 days free</span><span style="font-weight:500;font-size:12px;opacity:.8">then $29.99 a year, cancel any time</span></div>
+<div style="display:flex;justify-content:center;gap:8px;margin-top:12px;color:var(--dim);font-weight:500;font-size:13px">Restore <span style="color:var(--faint)">·</span> Terms <span style="color:var(--faint)">·</span> Privacy</div>
+<div style="color:var(--faint);font-size:10.5px;line-height:15px;text-align:center;margin-top:8px">Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends.</div>
+</div></div></div>
+<script>document.querySelectorAll('.slot').forEach(s=>s.replaceWith(document.getElementById('person').content.cloneNode(true)))</script>
+</body></html>
