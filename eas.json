@@ -1,0 +1,8 @@
+{
+  "cli": { "appVersionSource": "remote" },
+  "build": {
+    "preview": { "distribution": "internal", "autoIncrement": true, "env": { "EXPO_PUBLIC_TEST_PURCHASES": "1" } },
+    "production": { "autoIncrement": true, "env": {} }
+  },
+  "submit": { "production": { "ios": {} } }
+}
