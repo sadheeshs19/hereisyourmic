@@ -10,7 +10,9 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.snowpark.lexora",
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.snowpark.lexora",
@@ -21,12 +23,33 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.POST_NOTIFICATIONS", "com.android.vending.BILLING"]
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "com.android.vending.BILLING"
+      ]
     },
     "plugins": [
-      ["expo-splash-screen", { "backgroundColor": "#F3ECDF", "image": "./assets/splash-icon.png", "imageWidth": 160 }],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F3ECDF",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
       "expo-font",
-      ["expo-notifications", { "color": "#D4472A" }]
-    ]
+      [
+        "expo-notifications",
+        {
+          "color": "#D4472A"
+        }
+      ]
+    ],
+    "owner": "vishhhhhh8",
+    "extra": {
+      "eas": {
+        "projectId": "83ea7ad4-c851-4c9c-85a7-0b1b8be44845"
+      }
+    }
   }
 }
