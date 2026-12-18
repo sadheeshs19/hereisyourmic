@@ -1,0 +1,41 @@
+# Builds the iPhone app on a Mac runner and uploads it to TestFlight.
+# Runs when this code is pushed to the glint-ios branch, so it never builds by accident.
+# Needs two repository secrets: EXPO_TOKEN (Expo account) and RC_IOS_KEY (RevenueCat public iOS key).
+# Signing and the App Store Connect upload use the credentials saved on Expo for com.snowpark.glint.
+# Uploading to TestFlight does not send the app for App Store review.
+name: Glint iOS TestFlight
+
+on:
+  push:
+    branches: [glint-ios]
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install packages
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build the iPhone app
+        run: eas build --platform ios --profile production --local --non-interactive --output glint.ipa
+      - name: Upload to TestFlight
+        run: eas submit --platform ios --profile production --path glint.ipa --non-interactive
+      - name: Keep the app file
+        uses: actions/upload-artifact@v4
+        with:
+          name: glint-ios-${{ github.run_number }}
+          path: glint.ipa
+          retention-days: 14
