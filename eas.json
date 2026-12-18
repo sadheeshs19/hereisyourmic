@@ -1,0 +1,17 @@
+{
+  "cli": { "appVersionSource": "remote" },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "autoIncrement": true,
+      "env": { "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_mYWBXWfNROWWDqFxDERwMibtmMb" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": { "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_mYWBXWfNROWWDqFxDERwMibtmMb" }
+    }
+  },
+  "submit": {
+    "production": { "ios": { "ascAppId": "6849000019" } }
+  }
+}
