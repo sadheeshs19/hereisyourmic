@@ -1,13 +1,14 @@
 # Builds the Quillbill iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight).
-# Runs when a tag named quillbill-ios-... is pushed, or from GitHub: Actions -> "Quillbill iOS build" -> Run workflow.
+# Runs when the quillbill-ios-build or quillbill-ios-test branch is pushed, or from GitHub: Actions -> "Quillbill iOS build" -> Run workflow.
 # Needs two repository secrets: EXPO_TOKEN (an Expo access token) and RC_IOS_KEY
 # (the Quillbill App Store public SDK key from RevenueCat, starts with appl_).
 name: Quillbill iOS build
 
 on:
   push:
-    tags:
-      - 'quillbill-ios-*'   # a tag with "test" in its name builds without uploading
+    branches:
+      - quillbill-ios-build   # builds and uploads to App Store Connect
+      - quillbill-ios-test    # builds only, no upload
   workflow_dispatch:
     inputs:
       submit:
@@ -41,7 +42,7 @@ jobs:
       - name: Install packages
         run: npm ci
       - name: Check the RevenueCat key is set
-        if: ${{ inputs.submit || (github.event_name == 'push' && !contains(github.ref_name, 'test')) }}
+        if: ${{ inputs.submit || (github.event_name == 'push' && github.ref_name == 'quillbill-ios-build') }}
         env:
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: |
@@ -59,5 +60,5 @@ jobs:
           path: quillbill.ipa
           retention-days: 7
       - name: Upload to App Store Connect
-        if: ${{ inputs.submit || (github.event_name == 'push' && !contains(github.ref_name, 'test')) }}
+        if: ${{ inputs.submit || (github.event_name == 'push' && github.ref_name == 'quillbill-ios-build') }}
         run: eas submit --platform ios --profile production --path quillbill.ipa --non-interactive
