@@ -1,8 +1,25 @@
 {
-  "cli": { "appVersionSource": "remote" },
-  "build": {
-    "preview": { "distribution": "internal", "autoIncrement": true, "env": { "EXPO_PUBLIC_TEST_PURCHASES": "1" } },
-    "production": { "autoIncrement": true, "env": {} }
+  "cli": {
+    "appVersionSource": "remote"
   },
-  "submit": { "production": { "ios": {} } }
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_TEST_PURCHASES": "1"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {}
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6849000424"
+      }
+    }
+  }
 }

@@ -1,6 +1,7 @@
 # Builds the Quillbill iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight).
 # Run it from GitHub: Actions -> "Quillbill iOS build" -> Run workflow.
-# Needs the repository secret EXPO_TOKEN (an Expo access token), and the app made in App Store Connect.
+# Needs two repository secrets: EXPO_TOKEN (an Expo access token) and RC_IOS_KEY
+# (the Quillbill App Store public SDK key from RevenueCat, starts with appl_).
 name: Quillbill iOS build
 
 on:
@@ -36,7 +37,17 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Install packages
         run: npm ci
+      - name: Check the RevenueCat key is set
+        if: ${{ inputs.submit }}
+        env:
+          RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+        run: |
+          if [ -z "$RC_IOS_KEY" ]; then echo "Add the RC_IOS_KEY secret before uploading a build"; exit 1; fi
+      - name: Link the Expo project
+        run: eas init --non-interactive --force
       - name: Build the app (signing keys stored on Expo)
+        env:
+          EXPO_PUBLIC_RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: eas build --platform ios --profile production --local --non-interactive --output ${{ github.workspace }}/quillbill.ipa
       - name: Keep a copy of the build
         uses: actions/upload-artifact@v4
