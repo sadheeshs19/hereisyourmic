@@ -1,0 +1,142 @@
+{
+ "pixie": {
+  "group": "cuts",
+  "prompt": "a soft feminine pixie cut, short around the ears and nape with longer textured pieces on top"
+ },
+ "bixie": {
+  "group": "cuts",
+  "prompt": "a bixie haircut, a shaggy cross between a pixie and a short bob, ear length with soft texture"
+ },
+ "french-bob": {
+  "group": "cuts",
+  "prompt": "a chic French bob cut at the jawline with a slightly undone texture"
+ },
+ "bob": {
+  "group": "cuts",
+  "prompt": "a sleek classic chin-length bob with a clean blunt line"
+ },
+ "lob": {
+  "group": "cuts",
+  "prompt": "a long bob (lob) that falls just above the shoulders with soft movement"
+ },
+ "butterfly": {
+  "group": "cuts",
+  "prompt": "a voluminous butterfly haircut with short face-framing layers and long bouncy layers, blow-dried"
+ },
+ "wolf": {
+  "group": "cuts",
+  "prompt": "a feminine wolf cut with choppy shaggy layers, volume at the crown and wispy ends"
+ },
+ "shag": {
+  "group": "cuts",
+  "prompt": "a modern shag haircut with lots of feathered layers and texture"
+ },
+ "long-layers": {
+  "group": "cuts",
+  "prompt": "long hair with long soft layers, past the shoulders, with movement"
+ },
+ "face-frame": {
+  "group": "cuts",
+  "prompt": "long hair with face-framing layers starting at the cheekbones"
+ },
+ "blunt-long": {
+  "group": "cuts",
+  "prompt": "long one-length hair with a sharp blunt line, sleek and glossy"
+ },
+ "hime": {
+  "group": "cuts",
+  "prompt": "a hime cut, long straight hair with blunt cheek-length side sections and blunt bangs"
+ },
+ "curtain": {
+  "group": "bangs",
+  "prompt": "add soft curtain bangs parted in the middle, longest at the cheekbones, blending into the rest of the hair"
+ },
+ "wispy": {
+  "group": "bangs",
+  "prompt": "add light wispy see-through bangs at eyebrow length"
+ },
+ "blunt-bangs": {
+  "group": "bangs",
+  "prompt": "add full blunt bangs cut straight across at the eyebrows"
+ },
+ "side-bangs": {
+  "group": "bangs",
+  "prompt": "add long side-swept bangs that sweep to one side"
+ },
+ "bottleneck": {
+  "group": "bangs",
+  "prompt": "add bottleneck bangs, short and narrow in the centre then curving longer around the eyes"
+ },
+ "honey-blonde": {
+  "group": "colour",
+  "prompt": "warm honey blonde hair colour"
+ },
+ "platinum": {
+  "group": "colour",
+  "prompt": "icy platinum blonde hair colour"
+ },
+ "copper": {
+  "group": "colour",
+  "prompt": "rich copper hair colour"
+ },
+ "auburn": {
+  "group": "colour",
+  "prompt": "deep auburn hair colour"
+ },
+ "chocolate": {
+  "group": "colour",
+  "prompt": "glossy chocolate brown hair colour"
+ },
+ "espresso": {
+  "group": "colour",
+  "prompt": "rich espresso dark brown hair colour"
+ },
+ "jet-black": {
+  "group": "colour",
+  "prompt": "glossy jet black hair colour"
+ },
+ "balayage": {
+  "group": "colour",
+  "prompt": "a natural caramel balayage, darker at the roots melting to lighter caramel ends"
+ },
+ "babylights": {
+  "group": "colour",
+  "prompt": "fine subtle babylights, soft natural highlights through the hair"
+ },
+ "money-piece": {
+  "group": "colour",
+  "prompt": "a bright blonde money piece, lighter face-framing strands at the front"
+ },
+ "mushroom": {
+  "group": "colour",
+  "prompt": "cool ashy mushroom brown hair colour"
+ },
+ "rose-gold": {
+  "group": "colour",
+  "prompt": "soft rose gold pink blonde hair colour"
+ },
+ "beach-waves": {
+  "group": "texture",
+  "prompt": "styled in loose undone beach waves"
+ },
+ "curls": {
+  "group": "texture",
+  "prompt": "styled in soft defined bouncy curls"
+ },
+ "blowout": {
+  "group": "texture",
+  "prompt": "styled in a voluminous bouncy salon blowout with curled-under ends"
+ },
+ "sleek": {
+  "group": "texture",
+  "prompt": "styled sleek, straight and glossy"
+ },
+ "bun": {
+  "group": "texture",
+  "prompt": "styled in a polished sleek low bun"
+ },
+ "ponytail": {
+  "group": "texture",
+  "prompt": "styled in a sleek high ponytail"
+ }
+}

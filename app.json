@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "Maneva",
+    "slug": "maneva",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "maneva",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FBF5EF",
+    "ios": {
+      "bundleIdentifier": "com.snowpark.maneva",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.snowpark.maneva",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#B4536A"
+      },
+      "permissions": ["android.permission.CAMERA"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "backgroundColor": "#FBF5EF"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Maneva uses your photos so you can try new hairstyles on a picture of yourself.",
+          "cameraPermission": "Maneva uses the camera so you can take a selfie to try new hairstyles on.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Maneva saves your looks to your Photos.",
+          "savePhotosPermission": "Maneva saves your looks to your Photos.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "expo-sharing",
+      "expo-font",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
