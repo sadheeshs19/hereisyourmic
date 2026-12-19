@@ -1,0 +1,159 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Alert, Platform } from 'react-native';
+import Purchases, { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
+
+// RevenueCat public SDK keys come from the build's environment (eas.json / workflow).
+// With no key, the app runs in "preview mode": the paywall shows the planned prices,
+// and only a test build (EXPO_PUBLIC_TEST_UNLOCK=1) can unlock Plus, for trying the app.
+const RC_KEY = Platform.select({
+  ios: process.env.EXPO_PUBLIC_RC_IOS_KEY,
+  android: process.env.EXPO_PUBLIC_RC_ANDROID_KEY,
+  default: undefined,
+});
+const TEST_UNLOCK = process.env.EXPO_PUBLIC_TEST_UNLOCK === '1';
+export const ENTITLEMENT = 'pro';
+const K_TEST = 'wagling.testPro';
+
+export type Plan = {
+  id: 'annual' | 'weekly';
+  title: string;
+  price: string;
+  perWeek?: string;
+  trial?: string;
+  pkg?: PurchasesPackage;
+};
+
+// Shown until the stores return real prices.
+const FALLBACK_PLANS: Plan[] = [
+  { id: 'annual', title: 'Yearly', price: '$39.99 / year', perWeek: '$0.77 / week', trial: '7 days free' },
+  { id: 'weekly', title: 'Weekly', price: '$4.99 / week' },
+];
+
+type Ctx = {
+  isPro: boolean;
+  storeLive: boolean;
+  testMode: boolean;
+  plans: Plan[];
+  purchase: (p: Plan) => Promise<boolean>;
+  restore: () => Promise<boolean>;
+};
+
+const ProCtx = createContext<Ctx | null>(null);
+
+function hasPro(ci: CustomerInfo | null) {
+  return !!ci?.entitlements.active[ENTITLEMENT];
+}
+
+function weekly(pkg: PurchasesPackage): string | undefined {
+  const p = pkg.product;
+  if (pkg.packageType !== 'ANNUAL' || !p.price) return undefined;
+  const per = p.price / 52;
+  try {
+    return new Intl.NumberFormat(undefined, { style: 'currency', currency: p.currencyCode }).format(per) + ' / week';
+  } catch {
+    return undefined;
+  }
+}
+
+export function ProProvider({ children }: { children: React.ReactNode }) {
+  const [isPro, setIsPro] = useState(false);
+  const [plans, setPlans] = useState<Plan[]>(FALLBACK_PLANS);
+  const storeLive = !!RC_KEY;
+
+  useEffect(() => {
+    if (!RC_KEY) {
+      AsyncStorage.getItem(K_TEST).then(v => setIsPro(TEST_UNLOCK && v === '1'));
+      return;
+    }
+    try {
+      Purchases.configure({ apiKey: RC_KEY });
+    } catch {
+      return;
+    }
+    const listener = (ci: CustomerInfo) => setIsPro(hasPro(ci));
+    Purchases.addCustomerInfoUpdateListener(listener);
+    Purchases.getCustomerInfo().then(ci => setIsPro(hasPro(ci))).catch(() => {});
+    Purchases.getOfferings()
+      .then(o => {
+        const cur = o.current;
+        if (!cur) return;
+        const out: Plan[] = [];
+        if (cur.annual) {
+          const intro = cur.annual.product.introPrice;
+          out.push({
+            id: 'annual',
+            title: 'Yearly',
+            price: `${cur.annual.product.priceString} / year`,
+            perWeek: weekly(cur.annual),
+            trial: intro && intro.price === 0 ? `${intro.periodNumberOfUnits} ${intro.periodUnit.toLowerCase()}${intro.periodNumberOfUnits > 1 ? 's' : ''} free` : undefined,
+            pkg: cur.annual,
+          });
+        }
+        if (cur.weekly) {
+          out.push({ id: 'weekly', title: 'Weekly', price: `${cur.weekly.product.priceString} / week`, pkg: cur.weekly });
+        }
+        if (out.length) setPlans(out);
+      })
+      .catch(() => {});
+    return () => {
+      Purchases.removeCustomerInfoUpdateListener(listener);
+    };
+  }, []);
+
+  const purchase = useCallback(async (p: Plan) => {
+    if (!storeLive || !p.pkg) {
+      if (TEST_UNLOCK) {
+        await AsyncStorage.setItem(K_TEST, '1');
+        setIsPro(true);
+        return true;
+      }
+      Alert.alert('Not available yet', 'Purchases turn on once the app is in the store.');
+      return false;
+    }
+    try {
+      const { customerInfo } = await Purchases.purchasePackage(p.pkg);
+      const ok = hasPro(customerInfo);
+      setIsPro(ok);
+      return ok;
+    } catch (e: any) {
+      if (!e?.userCancelled) Alert.alert('Purchase did not go through', e?.message ?? 'Please try again.');
+      return false;
+    }
+  }, [storeLive]);
+
+  const restore = useCallback(async () => {
+    if (!storeLive) {
+      if (TEST_UNLOCK) {
+        await AsyncStorage.removeItem(K_TEST);
+        setIsPro(false);
+        Alert.alert('Test mode', 'Plus has been switched off on this phone.');
+      } else {
+        Alert.alert('Nothing to restore', 'Purchases turn on once the app is in the store.');
+      }
+      return false;
+    }
+    try {
+      const ci = await Purchases.restorePurchases();
+      const ok = hasPro(ci);
+      setIsPro(ok);
+      Alert.alert(ok ? 'Welcome back' : 'No purchase found', ok ? 'Wagling Plus is active again.' : 'We could not find an active Wagling Plus subscription on this account.');
+      return ok;
+    } catch (e: any) {
+      Alert.alert('Restore failed', e?.message ?? 'Please try again.');
+      return false;
+    }
+  }, [storeLive]);
+
+  const value = useMemo(
+    () => ({ isPro, storeLive, testMode: !storeLive && TEST_UNLOCK, plans, purchase, restore }),
+    [isPro, storeLive, plans, purchase, restore],
+  );
+  return <ProCtx.Provider value={value}>{children}</ProCtx.Provider>;
+}
+
+export function usePro() {
+  const c = useContext(ProCtx);
+  if (!c) throw new Error('ProProvider missing');
+  return c;
+}
