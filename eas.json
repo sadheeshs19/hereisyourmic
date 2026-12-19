@@ -6,16 +6,26 @@
   "build": {
     "test": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_TEST_UNLOCK": "1" }
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_TEST_UNLOCK": "1"
+      }
     },
     "production": {
       "autoIncrement": true,
       "environment": "production",
-      "ios": { "resourceClass": "default" }
+      "ios": {
+        "resourceClass": "default"
+      }
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6849487884"
+      }
+    }
   }
 }
