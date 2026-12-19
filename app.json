@@ -29,6 +29,7 @@
       ]
     },
     "plugins": [
+      "./plugins/withoutPushEntitlement",
       [
         "expo-splash-screen",
         {
