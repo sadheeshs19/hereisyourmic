@@ -1,0 +1,56 @@
+# Builds an installable Android test app (.apk) on a free GitHub Linux machine.
+# Run it from GitHub: Actions -> "Android test build" -> Run workflow.
+# Needs no secrets. The .apk is signed with a throwaway test key, so it is only
+# for trying the app on a phone, not for Google Play.
+name: Android test build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ovella-app]
+
+concurrency:
+  group: android-test-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Make the Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_NO_TELEMETRY: 1
+
+      - name: Build the .apk
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/release/app-release.apk ovella-test-${{ github.run_number }}.apk
+
+      - name: Keep a copy of the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ovella-android-test-${{ github.run_number }}
+          path: ovella-test-${{ github.run_number }}.apk
+          retention-days: 30
