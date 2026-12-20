@@ -10,8 +10,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_TEST_UNLOCK": "1",
-        "EXPO_PUBLIC_API_URL": "https://maneva-hairstyle.netlify.app"
+        "EXPO_PUBLIC_TEST_UNLOCK": "1"
       }
     },
     "production": {
