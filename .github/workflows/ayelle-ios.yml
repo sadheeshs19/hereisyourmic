@@ -1,0 +1,47 @@
+# Builds the Ayelle iPhone app on a Mac runner and uploads it to TestFlight.
+# Runs when this code is pushed to the ayelle-ios branch, so it never builds by accident.
+# Needs repository secrets EXPO_TOKEN (Expo account) and AYELLE_RC_IOS_KEY
+# (RevenueCat public iOS key for the Ayelle app, starts with appl_).
+# Signing and the App Store Connect upload use the credentials saved on Expo for com.snowpark.ayelle.
+# Uploading to TestFlight does not send the app for App Store review.
+name: Ayelle iOS TestFlight
+
+on:
+  push:
+    branches: [ayelle-ios]
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the RevenueCat key is set
+        env:
+          RC: ${{ secrets.AYELLE_RC_IOS_KEY }}
+        run: |
+          if [ -z "$RC" ]; then echo "Add the AYELLE_RC_IOS_KEY repository secret first."; exit 1; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install packages
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build the iPhone app
+        env:
+          EXPO_PUBLIC_REVENUECAT_IOS_KEY: ${{ secrets.AYELLE_RC_IOS_KEY }}
+        run: eas build --platform ios --profile production --local --non-interactive --output ayelle.ipa
+      - name: Upload to TestFlight
+        run: eas submit --platform ios --profile production --path ayelle.ipa --non-interactive
+      - name: Keep the app file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ayelle-ios-${{ github.run_number }}
+          path: ayelle.ipa
+          retention-days: 14

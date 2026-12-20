@@ -11,7 +11,7 @@ import { Body, Display, Label, tap, useTheme } from '../ui';
 const GOALS = [5, 10, 20, 40];
 const HOURS = [6, 9, 13, 18, 20, 22];
 
-export const PRIVACY_URL = ''; // set before release (hosted privacy page)
+export const PRIVACY_URL = 'https://ayelle-quran.netlify.app/#privacy';
 export const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => void; openCredits: () => void }) {

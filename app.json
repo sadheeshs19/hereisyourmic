@@ -45,6 +45,12 @@
           "color": "#8C3F66"
         }
       ]
-    ]
+    ],
+    "owner": "vishhhhhh8",
+    "extra": {
+      "eas": {
+        "projectId": "66f57531-2863-493d-a621-b2d8118b8b7a"
+      }
+    }
   }
 }
