@@ -46,6 +46,11 @@
         }
       ]
     ],
-    "owner": "vishhhhhh8"
+    "owner": "vishhhhhh8",
+    "extra": {
+      "eas": {
+        "projectId": "21b33f4d-d9a2-4785-95b9-7ae683351d3c"
+      }
+    }
   }
 }

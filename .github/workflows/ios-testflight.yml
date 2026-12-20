@@ -1,0 +1,39 @@
+# Builds the Ovella iPhone app on a Mac runner and uploads it to TestFlight.
+# Runs when this code is pushed to the ovella-ios branch, so it never builds by accident.
+# Needs the repository secret EXPO_TOKEN (Expo account). The RevenueCat public iOS key is in eas.json (production env).
+# Signing and the App Store Connect upload use the credentials saved on Expo for com.snowpark.ovella.
+# Uploading to TestFlight does not send the app for App Store review.
+name: Ovella iOS TestFlight
+
+on:
+  push:
+    branches: [ovella-ios]
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install packages
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build the iPhone app
+        run: eas build --platform ios --profile production --local --non-interactive --output ovella.ipa
+      - name: Upload to TestFlight
+        run: eas submit --platform ios --profile production --path ovella.ipa --non-interactive
+      - name: Keep the app file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ovella-ios-${{ github.run_number }}
+          path: ovella.ipa
+          retention-days: 14

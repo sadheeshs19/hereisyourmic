@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePurchases } from '../purchases';
 import { addDays, bleeding, cycleInfo, dayKey, fromKey, useStore, type Flow, type State } from '../store';
@@ -66,6 +66,7 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
   const { isPremium } = usePurchases();
   const today = dayKey();
   const [day, setDay] = useState(today);
+  const stripRef = useRef<ScrollViewInstance>(null);
   const log = s.logs[day] ?? { symptoms: [] };
   const cycle = cycleInfo(s, today);
   const strip = useMemo(() => Array.from({ length: 14 }, (_, i) => addDays(today, -13 + i)), [today]);
@@ -83,7 +84,11 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
       <Label>Check-in</Label>
       <Text style={{ fontFamily: FONTS.display, fontSize: 32, color: t.ink, marginTop: 6, letterSpacing: -0.6 }}>{label}</Text>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+      <ScrollView
+        ref={stripRef}
+        onContentSizeChange={() => stripRef.current?.scrollToEnd({ animated: false })}
+        horizontal
+        showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
         {strip.map((d) => {
           const on = d === day;
           const old = -Math.round((fromKey(d).getTime() - fromKey(today).getTime()) / 86_400_000) >= FREE_DAYS;

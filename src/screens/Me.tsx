@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Diet } from '../data/meals';
+import { PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '../legal';
 import { usePurchases } from '../purchases';
 import { cancelReminders, scheduleDailyReminder, timeLabel } from '../reminders';
 import { useStore } from '../store';
@@ -159,6 +160,9 @@ export function Me({ openPaywall }: { openPaywall: (reason?: string) => void }) 
       ) : (
         <Row title="Test build: turn Plus off" onPress={() => update({ testPremium: false })} />
       )}
+      <Row title="Help and contact" onPress={() => Linking.openURL(SUPPORT_URL).catch(() => {})} />
+      <Row title="Privacy Policy" onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} />
+      <Row title="Terms of Use" onPress={() => Linking.openURL(TERMS_URL).catch(() => {})} />
       <Row
         title="Start over"
         onPress={() =>

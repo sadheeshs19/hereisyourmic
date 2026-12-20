@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PRIVACY_URL, TERMS_URL } from '../legal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePurchases, type Plan } from '../purchases';
 import { scheduleTrialReminder } from '../reminders';
@@ -23,7 +24,7 @@ export function Paywall({ onClose, reason }: { onClose: () => void; reason?: str
   const closeOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.timing(closeOpacity, { toValue: 1, duration: 400, delay: 2500, useNativeDriver: true }).start();
+    Animated.timing(closeOpacity, { toValue: 1, duration: 300, delay: 0, useNativeDriver: true }).start();
   }, [closeOpacity]);
 
   const plan = plans.find((p) => p.id === pick) ?? plans[0];
@@ -140,6 +141,14 @@ export function Paywall({ onClose, reason }: { onClose: () => void; reason?: str
           <Text style={{ fontFamily: FONTS.medium, color: t.soft, fontSize: 13 }}>Restore purchase</Text>
         </Pressable>
         <Text style={{ fontFamily: FONTS.body, color: t.faint, fontSize: 13 }}>{trial ? 'No payment now' : 'Cancel any time'}</Text>
+      </View>
+      <View style={[styles.foot, { justifyContent: 'center', gap: 18, marginTop: 8 }]}>
+        <Pressable onPress={() => Linking.openURL(TERMS_URL).catch(() => {})}>
+          <Text style={{ fontFamily: FONTS.body, color: t.faint, fontSize: 12, textDecorationLine: 'underline' }}>Terms of Use</Text>
+        </Pressable>
+        <Pressable onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})}>
+          <Text style={{ fontFamily: FONTS.body, color: t.faint, fontSize: 12, textDecorationLine: 'underline' }}>Privacy Policy</Text>
+        </Pressable>
       </View>
     </View>
   );
