@@ -53,6 +53,12 @@
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "owner": "vishhhhhh8",
+    "extra": {
+      "eas": {
+        "projectId": "265b57cd-1c32-4426-a1b8-c036f35a5e79"
+      }
     }
   }
 }
