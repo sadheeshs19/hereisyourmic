@@ -1,0 +1,20 @@
+# Renders the Lexora App Store screenshots from shots.html.
+name: Lexora store screenshots
+on:
+  push:
+    branches: [lexora-shots]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i playwright@1.49.1 --no-save && mkdir -p out && node render.js
+      - name: Save the pictures to the branch
+        run: |
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -f out/*.png && git commit -m "Rendered screenshots [skip ci]" && git push

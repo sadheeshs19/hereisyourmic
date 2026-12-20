@@ -1,0 +1,164 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces_600SemiBold.ttf)}
+@font-face{font-family:FrauncesI;src:url(fonts/Fraunces_400Regular_Italic.ttf)}
+@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/Inter_500Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/Inter_600SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(fonts/Inter_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:Inter}
+.slide{width:1320px;height:2868px;position:relative;overflow:hidden;background:linear-gradient(180deg,#F6EFE2 0%,#EFE4D0 100%)}
+.slide.dark{background:linear-gradient(180deg,#1D1B2C 0%,#100F18 100%)}
+.head{position:absolute;top:200px;left:110px;right:110px;text-align:center}
+.head h1{font-family:Fraunces;color:#1E1B2E;font-size:120px;line-height:1.05;letter-spacing:-3px}
+.head h1 em{font-family:FrauncesI;font-style:normal;color:#D4472A}
+.head p{color:#5B5568;font-size:48px;line-height:1.35;margin-top:38px}
+.dark .head h1{color:#F2ECDD}.dark .head h1 em{color:#F0A35E}.dark .head p{color:#B9B2C6}
+.phone{position:absolute;left:50%;top:780px;width:1012px;height:2190px;margin-left:-506px;border-radius:150px;background:#111;padding:26px;box-shadow:0 0 0 6px #2B2A2A,0 60px 140px rgba(60,40,20,.35)}
+.screen{width:960px;height:2086px;border-radius:126px;overflow:hidden;position:relative}
+.ui{width:440px;height:956px;transform:scale(2.1818);transform-origin:0 0;position:absolute;top:0;left:0;background:var(--paper);color:var(--ink)}
+.paper{--paper:#F3ECDF;--card:#FBF7EF;--ink:#1E1B2E;--soft:#5B5568;--faint:#9C95A6;--acc:#D4472A;--accInk:#FFF6EE;--line:#E2D7C4}
+.mid{--paper:#14131F;--card:#1D1B2C;--ink:#F2ECDD;--soft:#B9B2C6;--faint:#7A7489;--acc:#F0A35E;--accInk:#1A1420;--line:#2E2B40}
+.island{position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:20}
+.status{position:absolute;top:16px;left:34px;right:30px;display:flex;justify-content:space-between;font-weight:600;font-size:16px;z-index:19}
+.body{position:absolute;top:60px;left:0;right:0;bottom:84px;padding:0 16px}
+.lab{font-weight:500;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+.disp{font-family:Fraunces;letter-spacing:-.8px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.streak{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
+.streak span{color:var(--acc)}.streak small{font-weight:400;color:var(--soft);font-size:13px}
+.bar{height:4px;border-radius:2px;background:var(--line);margin:14px 0 12px}.bar i{display:block;height:100%;border-radius:2px;background:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.tag{padding:6px 12px;border-radius:999px;font-weight:500;font-size:12px;color:#2A2433}
+.pos{font-family:FrauncesI;font-size:15px;color:var(--faint)}
+.word{text-align:center}.word h2{font-family:Fraunces;font-size:58px;letter-spacing:-1.2px;font-weight:400}
+.say{font-weight:500;font-size:15px;color:var(--acc);margin-top:6px;letter-spacing:.6px}
+.rule{width:36px;height:2px;background:var(--line);margin:22px auto}
+.mean{font-size:19px;line-height:28px}
+.ex{font-size:16px;line-height:24px;color:var(--soft);margin-top:8px}.ex em{font-family:FrauncesI;font-style:normal;color:var(--ink)}
+.acts{display:flex;justify-content:space-between}
+.ib{width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--soft)}
+.ib b{width:52px;height:52px;border-radius:26px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--ink);font-weight:400}
+.ib.on b{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:10px;background:var(--paper)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--faint)}.tab b{font-size:22px;font-weight:400}
+.tab.on{color:var(--acc)}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:18px;margin-top:10px;display:flex;justify-content:space-between}
+.opt.ok{border-color:#2F6B4F;background:#E3EEDF}.opt.ok i{color:#2F6B4F;font-style:normal;font-weight:700}
+.topic{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
+.gl{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:Fraunces;font-size:20px;color:#2A2433}
+.topic h4{font-weight:600;font-size:16px}.topic p{font-size:13px;color:var(--soft);margin-top:2px}
+.chk{margin-left:auto;width:24px;height:24px;border-radius:12px;background:var(--acc);color:var(--accInk);display:flex;align-items:center;justify-content:center;font-size:13px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:10px}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--acc);position:relative}.sw::after{content:"";position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff}
+.sw.off{background:var(--line)}.sw.off::after{left:3px;right:auto}
+.chips{display:flex;gap:8px;margin-top:12px}.chip{flex:1;text-align:center;padding:10px 0;border-radius:12px;border:1px solid var(--line);font-weight:600}.chip.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.th{flex:1;border-radius:16px;padding:10px;border:2px solid transparent;font-size:12px;font-weight:600}.th.on{border-color:var(--acc)}
+.th i{display:block;height:44px;border-radius:10px;margin-bottom:8px}
+.btn{background:var(--acc);color:var(--accInk);border-radius:18px;text-align:center;padding:18px;font-weight:700;font-size:17px}
+.plan{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:10px;display:flex;gap:12px;align-items:center;background:var(--card)}
+.plan.on{border-color:var(--acc)}.rad{width:22px;height:22px;border-radius:11px;border:2px solid var(--faint);display:flex;align-items:center;justify-content:center}.plan.on .rad{border-color:var(--acc)}.plan.on .rad::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--acc)}
+.badge{margin-left:auto;background:var(--acc);color:var(--accInk);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
+</style></head><body>
+
+<!-- 1 Learn -->
+<div class="slide"><div class="head"><h1>A new word,<br><em>every day</em></h1><p>Short word cards you can learn in a minute</p></div>
+<div class="phone"><div class="screen"><div class="ui paper"><div class="island"></div><div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+<div class="body">
+ <div class="row" style="margin-top:6px"><div><div class="lab">Today</div><div class="disp" style="font-size:22px;margin-top:2px">2 of 5 words</div></div><div class="streak"><span>&#10041;</span>6<small>days</small></div></div>
+ <div class="bar"><i style="width:40%"></i></div>
+ <div class="card" style="height:720px">
+  <div class="row"><span class="tag" style="background:#F0C9B8">Speak with confidence</span><span class="pos">adjective</span></div>
+  <div class="word"><h2>eloquent</h2><div class="say">EL-uh-kwunt</div><div class="rule"></div><div class="mean">Speaking or writing in a fluent, moving way.</div><div style="height:18px"></div><div class="lab">For example</div><div class="ex">Her toast was short but <em>eloquent.</em></div></div>
+  <div class="acts"><div class="ib"><b>&#128266;</b>Hear it</div><div class="ib on"><b>&#9829;</b>Saved</div><div class="ib"><b>&#10003;</b>I know it</div><div class="ib"><b>&#8599;</b>Share</div></div>
+ </div>
+</div>
+<div class="tabs"><div class="tab on"><b>&#10086;</b>Learn</div><div class="tab"><b>&#9678;</b>Practice</div><div class="tab"><b>&#8801;</b>Library</div><div class="tab"><b>&#9881;</b>Settings</div></div>
+</div></div></div></div>
+
+<!-- 2 Practice -->
+<div class="slide"><div class="head"><h1>Quizzes that<br><em>make it stick</em></h1><p>Quick rounds bring back the words you miss</p></div>
+<div class="phone"><div class="screen"><div class="ui paper"><div class="island"></div><div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+<div class="body">
+ <div class="row" style="margin-top:10px"><div class="lab">Question 3 of 8</div><div class="lab" style="color:var(--acc)">2 right</div></div>
+ <div class="bar"><i style="width:37%"></i></div>
+ <div class="lab" style="margin-top:22px">Which word fits?</div>
+ <div class="card" style="margin-top:12px;padding:26px"><div class="disp" style="font-size:28px;line-height:38px;letter-spacing:-.4px">He keeps ________ notes on every recipe.</div></div>
+ <div class="opt">candid</div>
+ <div class="opt ok"><span>meticulous</span><i>&#10003; Right</i></div>
+ <div class="opt">ephemeral</div>
+ <div class="opt">ambiguous</div>
+ <div class="set" style="margin-top:18px"><div class="lab">meticulous &middot; adjective</div><div style="font-size:15px;margin-top:6px;color:var(--soft)">Paying close attention to every small detail.</div></div>
+</div>
+<div class="tabs"><div class="tab"><b>&#10086;</b>Learn</div><div class="tab on"><b>&#9678;</b>Practice</div><div class="tab"><b>&#8801;</b>Library</div><div class="tab"><b>&#9881;</b>Settings</div></div>
+</div></div></div></div>
+
+<!-- 3 Topics -->
+<div class="slide"><div class="head"><h1>Seven topics<br>to <em>explore</em></h1><p>From work email to beautiful rare words</p></div>
+<div class="phone"><div class="screen"><div class="ui paper"><div class="island"></div><div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+<div class="body">
+ <div class="lab" style="margin-top:10px">Library</div><div class="disp" style="font-size:36px;margin-top:6px">Your words</div>
+ <div class="topic"><div class="gl" style="background:#E9DCC4">Aa</div><div><h4>Everyday words</h4><p>Useful words for daily life</p></div><div class="chk">&#10003;</div></div>
+ <div class="topic"><div class="gl" style="background:#F0C9B8">&ldquo;</div><div><h4>Speak with confidence</h4><p>Sound clear and sure of yourself</p></div><div class="chk">&#10003;</div></div>
+ <div class="topic"><div class="gl" style="background:#C9D6C2">&#8470;</div><div><h4>At work</h4><p>Words for meetings and email</p></div><div class="chk">&#10003;</div></div>
+ <div class="topic"><div class="gl" style="background:#E8C7CF">&#9825;</div><div><h4>Name your feelings</h4><p>Say exactly how you feel</p></div><div class="chk">&#10003;</div></div>
+ <div class="topic"><div class="gl" style="background:#CFCBE6">&#10023;</div><div><h4>Beautiful words</h4><p>Rare words that sound lovely</p></div><div class="chk">&#10003;</div></div>
+ <div class="topic"><div class="gl" style="background:#F1DDA9">&#9786;</div><div><h4>Describe people</h4><p>Capture anyone in one word</p></div><div class="chk">&#10003;</div></div>
+ <div class="topic"><div class="gl" style="background:#BFD3DC">&#8756;</div><div><h4>Sound smarter</h4><p>Words that impress, used right</p></div><div class="chk">&#10003;</div></div>
+</div>
+<div class="tabs"><div class="tab"><b>&#10086;</b>Learn</div><div class="tab"><b>&#9678;</b>Practice</div><div class="tab on"><b>&#8801;</b>Library</div><div class="tab"><b>&#9881;</b>Settings</div></div>
+</div></div></div></div>
+
+<!-- 4 Midnight -->
+<div class="slide dark"><div class="head"><h1>Words worth<br><em>keeping</em></h1><p>Save favourites and read them in four themes</p></div>
+<div class="phone"><div class="screen"><div class="ui mid"><div class="island"></div><div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+<div class="body">
+ <div class="row" style="margin-top:6px"><div><div class="lab">Today</div><div class="disp" style="font-size:22px;margin-top:2px">7 of 10 words</div></div><div class="streak"><span>&#10041;</span>21<small>days</small></div></div>
+ <div class="bar"><i style="width:70%"></i></div>
+ <div class="card" style="height:720px">
+  <div class="row"><span class="tag" style="background:var(--line);color:var(--ink)">Beautiful words</span><span class="pos">noun</span></div>
+  <div class="word"><h2 style="font-size:50px">serendipity</h2><div class="say">ser-un-DIP-ih-tee</div><div class="rule"></div><div class="mean">Finding something good by happy chance.</div><div style="height:18px"></div><div class="lab">For example</div><div class="ex">Meeting her at that cafe was pure <em>serendipity.</em></div></div>
+  <div class="acts"><div class="ib"><b>&#128266;</b>Hear it</div><div class="ib on"><b>&#9829;</b>Saved</div><div class="ib"><b>&#10003;</b>I know it</div><div class="ib"><b>&#8599;</b>Share</div></div>
+ </div>
+</div>
+<div class="tabs"><div class="tab on"><b>&#10086;</b>Learn</div><div class="tab"><b>&#9678;</b>Practice</div><div class="tab"><b>&#8801;</b>Library</div><div class="tab"><b>&#9881;</b>Settings</div></div>
+</div></div></div></div>
+
+<!-- 5 Settings -->
+<div class="slide"><div class="head"><h1>A gentle<br><em>daily</em> reminder</h1><p>Pick your time and how many words a day</p></div>
+<div class="phone"><div class="screen"><div class="ui paper"><div class="island"></div><div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+<div class="body">
+ <div class="lab" style="margin-top:10px">Settings</div><div class="disp" style="font-size:36px;margin-top:6px">Make it yours</div>
+ <div class="lab" style="margin-top:26px">Theme</div>
+ <div style="display:flex;gap:8px;margin-top:10px">
+  <div class="th on"><i style="background:#F3ECDF;border:1px solid #E2D7C4"></i>Paper</div><div class="th"><i style="background:#14131F"></i>Midnight ink</div><div class="th"><i style="background:#E4E9DC"></i>Sage</div><div class="th"><i style="background:#F4E4E1"></i>Rosewater</div></div>
+ <div class="lab" style="margin-top:26px">Daily words</div>
+ <div class="chips"><div class="chip">5</div><div class="chip on">10</div><div class="chip">15</div><div class="chip">20</div></div>
+ <div class="lab" style="margin-top:26px">Reminder</div>
+ <div class="set"><div class="row"><div><div style="font-weight:600;font-size:16px">Daily reminder</div><div style="font-size:13px;color:var(--soft);margin-top:3px">Your new words are ready</div></div><div class="sw"></div></div>
+ <div class="row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><div style="font-size:15px">Time</div><div class="disp" style="font-size:24px;color:var(--acc)">8:00 AM</div></div></div>
+ <div class="set" style="margin-top:12px;background:#F7E3D9;border-color:#EBC7B5"><div style="font-family:FrauncesI;font-size:15px;color:#7A3A2A">Your words for today</div><div style="font-weight:600;font-size:16px;margin-top:4px">5 new words are waiting, starting with &ldquo;candid&rdquo;.</div></div>
+</div>
+<div class="tabs"><div class="tab"><b>&#10086;</b>Learn</div><div class="tab"><b>&#9678;</b>Practice</div><div class="tab"><b>&#8801;</b>Library</div><div class="tab on"><b>&#9881;</b>Settings</div></div>
+</div></div></div></div>
+
+<!-- 6 Paywall (subscription review picture) -->
+<div class="slide" id="paywall" style="background:#F3ECDF"><div class="ui paper" style="transform:scale(3);width:440px;height:956px">
+<div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+<div style="position:absolute;top:64px;left:22px;right:22px">
+ <div class="lab" style="color:var(--acc)">Lexora Premium</div>
+ <div class="disp" style="font-size:36px;line-height:40px;margin-top:8px">Unlock every word</div>
+ <div style="margin-top:18px">
+  <div style="margin-top:10px"><b>Every topic</b><div style="font-size:14px;color:var(--soft)">Confidence, work, feelings, beautiful words and more</div></div>
+  <div style="margin-top:10px"><b>No daily limit</b><div style="font-size:14px;color:var(--soft)">Learn as many words as you want</div></div>
+  <div style="margin-top:10px"><b>Unlimited practice</b><div style="font-size:14px;color:var(--soft)">Quizzes that lock words into memory</div></div>
+  <div style="margin-top:10px"><b>All colour themes</b><div style="font-size:14px;color:var(--soft)">Midnight ink, Sage and Rosewater</div></div>
+ </div>
+ <div class="plan on" style="margin-top:22px"><div class="rad"></div><div><div style="font-weight:700">Yearly</div><div style="font-size:14px;color:var(--soft)">3 days free, then $29.99/year</div></div><div class="badge">Best value</div></div>
+ <div class="plan"><div class="rad"></div><div><div style="font-weight:700">Weekly</div><div style="font-size:14px;color:var(--soft)">$3.99/week</div></div></div>
+ <div class="set" style="margin-top:16px"><div class="row" style="font-size:14px"><b>Today</b><span style="color:var(--soft)">Full access to every word, free</span></div><div class="row" style="font-size:14px;margin-top:8px"><b>Day 2</b><span style="color:var(--soft)">We remind you before the trial ends</span></div><div class="row" style="font-size:14px;margin-top:8px"><b>Day 3</b><span style="color:var(--soft)">Your plan starts. Cancel any time before.</span></div></div>
+ <div class="btn" style="margin-top:20px">Start my free trial</div>
+ <div style="text-align:center;font-size:13px;color:var(--soft);margin-top:12px">Restore purchase</div>
+ <div style="text-align:center;font-size:13px;color:var(--faint);margin-top:6px">No payment now</div>
+</div></div></div>
+</body></html>
