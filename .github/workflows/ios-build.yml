@@ -1,0 +1,58 @@
+# Builds the Maneva iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight).
+# Runs when the maneva-ios-build branch is pushed (build + upload) or maneva-ios-test (build only).
+# Needs two repository secrets: EXPO_TOKEN (already there) and MANEVA_RC_IOS_KEY
+# (the Maneva App Store public SDK key from RevenueCat, starts with appl_).
+name: Maneva iOS build
+
+on:
+  push:
+    branches:
+      - maneva-ios-build
+      - maneva-ios-test
+
+concurrency:
+  group: maneva-ios-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Set up EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install packages
+        run: npm ci
+      - name: Check the RevenueCat key is set
+        if: ${{ github.ref_name == 'maneva-ios-build' }}
+        env:
+          RC_IOS_KEY: ${{ secrets.MANEVA_RC_IOS_KEY }}
+        run: |
+          if [ -z "$RC_IOS_KEY" ]; then echo "Add the MANEVA_RC_IOS_KEY secret before uploading a build"; exit 1; fi
+      - name: Link the Expo project
+        run: eas init --non-interactive --force
+      - name: Build the app (signing keys stored on Expo)
+        env:
+          EXPO_PUBLIC_RC_IOS_KEY: ${{ secrets.MANEVA_RC_IOS_KEY }}
+        run: eas build --platform ios --profile production --local --non-interactive --output ${{ github.workspace }}/maneva.ipa
+      - name: Keep a copy of the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: maneva-ios-${{ github.run_number }}
+          path: maneva.ipa
+          retention-days: 7
+      - name: Upload to App Store Connect
+        if: ${{ github.ref_name == 'maneva-ios-build' }}
+        run: eas submit --platform ios --profile production --path maneva.ipa --non-interactive

@@ -6,13 +6,23 @@
   "build": {
     "preview": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_TEST_UNLOCK": "1" }
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_TEST_UNLOCK": "1",
+        "EXPO_PUBLIC_API_URL": "https://maneva-hairstyle.netlify.app"
+      }
     },
     "production": {
       "autoIncrement": true,
-      "environment": "production",
-      "ios": { "resourceClass": "default" }
+      "ios": {
+        "resourceClass": "default"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://maneva-hairstyle.netlify.app",
+        "EXPO_PUBLIC_PRIVACY_URL": "https://maneva-hairstyle.netlify.app/privacy.html"
+      }
     }
   },
   "submit": {
