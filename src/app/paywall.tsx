@@ -16,9 +16,9 @@ const PERKS = [
   'Track who has paid and what is overdue',
 ];
 
-// Placeholder links until the real pages exist.
+// Terms: Apple's standard licence. Privacy: Quillbill's own page.
 const TERMS = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-const PRIVACY = '';
+const PRIVACY = 'https://quillbill-invoice.netlify.app/';
 
 export default function Paywall() {
   const insets = useSafeAreaInsets();
