@@ -23,10 +23,10 @@ const server = http.createServer((req, res) => {
 const BASE = 'http://127.0.0.1:8123';
 
 // A sample user a few days into the plan. Dates are worked out in the page so they match its clock.
-const seed = (pro, withLog) => `
+const seed = (pro, withLog, t) => `
   (function(){
     function k(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-    var log={}; var now=new Date();
+    var log={}; var now=new Date(${t});
     ${withLog ? "[1,2,3,4,6,7,8,10,11].forEach(function(n){var d=new Date(now);d.setDate(d.getDate()-n);log[k(d)]={minutes:10+(n%3)*5,sessions:1}});" : ''}
     localStorage.setItem('matlet.state.v1', JSON.stringify({onboarded:true,
       profile:{goal:'core',minutes:10,slot:'morning',level:1,avoid:['knees']},
@@ -35,7 +35,7 @@ const seed = (pro, withLog) => `
   })();`;
 
 // Thursday morning, so the week strip has a few days ticked and the greeting reads well.
-const CLOCK = new Date('2027-01-14T07:30:00');
+const CLOCK = new Date('2027-01-14T07:30:00-05:00');
 
 const SHOTS = [
   { name: '1-today', url: '/', pro: true, log: true, bar: 'light',
@@ -57,7 +57,7 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 
 for (const s of SHOTS) {
   const ctx = await browser.newContext({ viewport: { width: 440, height: 902 }, deviceScaleFactor: 3, timezoneId: 'America/New_York', locale: 'en-US' });
-  await ctx.addInitScript(seed(s.pro, s.log));
+  await ctx.addInitScript(seed(s.pro, s.log, CLOCK.getTime()));
   const page = await ctx.newPage();
   if (s.clock !== false) await page.clock.setFixedTime(CLOCK);
   page.on('pageerror', e => console.log(s.name, 'page error:', e.message));
@@ -65,6 +65,18 @@ for (const s of SHOTS) {
   await page.waitForTimeout(2500);
   await page.evaluate(() => document.fonts.ready);
   if (s.wait) await page.waitForTimeout(s.wait);
+  if (s.review) {
+    // Show the paywall as it reads on an iPhone: the web build prints the Android fine print and a test-build line.
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll('div')) {
+        if (el.childElementCount) continue;
+        const t = el.textContent || '';
+        if (t.startsWith('Test build:')) el.remove();
+        else if (t.includes('Google Play subscriptions')) el.textContent = 'Payment is charged to your Apple ID. The subscription renews automatically unless you cancel at least 24 hours before the end of the period, in your App Store account settings.';
+      }
+    });
+    await page.waitForTimeout(300);
+  }
   await page.screenshot({ path: path.join(RAW, s.name + '.png') });
   await ctx.close();
   console.log('captured', s.name);
