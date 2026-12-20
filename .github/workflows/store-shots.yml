@@ -1,0 +1,26 @@
+# Renders Matlet's App Store screenshots from the app's own web build.
+name: Matlet store screenshots
+on:
+  push:
+    branches: [matlet-shots]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Web build with test unlock
+        run: npx expo export -p web --output-dir dist
+        env:
+          EXPO_PUBLIC_TEST_UNLOCK: '1'
+      - run: npm i playwright@1.49.1 --no-save && node store/render.mjs dist
+      - name: Save the pictures to the branch
+        run: |
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -f store/out/*.png && git commit -m "Rendered screenshots [skip ci]" && git push

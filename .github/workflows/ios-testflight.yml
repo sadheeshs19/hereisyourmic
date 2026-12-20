@@ -1,0 +1,40 @@
+# Builds the Matlet iPhone app on a GitHub Mac and sends it to App Store Connect (TestFlight).
+# Runs on a push to the matlet-ios branch. Needs two repository secrets:
+#   EXPO_TOKEN         (already there, shared with the other apps)
+#   MATLET_RC_IOS_KEY  (RevenueCat > Matlet > API keys > the public App Store key, starts with appl_)
+name: Matlet iOS TestFlight
+on:
+  push:
+    branches: [matlet-ios]
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the RevenueCat key is set
+        run: |
+          if [ -z "$RC" ]; then echo "Add the MATLET_RC_IOS_KEY repository secret first."; exit 1; fi
+        env:
+          RC: ${{ secrets.MATLET_RC_IOS_KEY }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Build
+        run: eas build --platform ios --profile production --local --non-interactive --output matlet.ipa
+        env:
+          EXPO_PUBLIC_RC_IOS_KEY: ${{ secrets.MATLET_RC_IOS_KEY }}
+      - name: Send to App Store Connect
+        run: eas submit --platform ios --profile production --path matlet.ipa --non-interactive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matlet-ipa
+          path: matlet.ipa
+          retention-days: 7
