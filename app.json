@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "Bocado",
+    "slug": "bocado",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "bocado",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF8F0",
+    "ios": {
+      "bundleIdentifier": "com.snowpark.bocado",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleLocalizations": [
+          "es"
+        ],
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "package": "com.snowpark.bocado",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFF8F0"
+      },
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 110,
+          "backgroundColor": "#FFF8F0"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Bocado usa tus fotos para calcular las calorías de tu comida.",
+          "cameraPermission": "Bocado usa la cámara para fotografiar tu comida y calcular sus calorías.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      "expo-localization"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "owner": "vishhhhhh8"
+  }
+}
