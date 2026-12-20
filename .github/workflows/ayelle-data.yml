@@ -1,0 +1,28 @@
+# Downloads the Pickthall English translation (public domain) from Tanzil
+# and commits it as src/data/en.json. Runs when code is pushed to ayelle-data.
+name: Ayelle data
+
+on:
+  push:
+    branches: [ayelle-data]
+
+permissions:
+  contents: write
+
+jobs:
+  translation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the English translation
+        run: node scripts/fetch-translation.mjs
+      - name: Save it to the branch
+        run: |
+          git config user.name "Snow Park Interactive"
+          git config user.email "builds@users.noreply.github.com"
+          git add src/data/en.json
+          git commit -m "Add Pickthall English translation" || echo "no change"
+          git push origin HEAD:ayelle-data

@@ -1,14 +1,13 @@
 // Downloads the Pickthall English translation (1930, public domain) and writes
-// src/data/en.generated.json as an array of 114 arrays of verse strings.
-// Runs after `npm install` (on a PC, EAS or CI). It never fails the install:
-// if every source is unreachable it writes an empty file and the app shows
-// the Arabic only, with a short note.
+// src/data/en.json as an array of 114 arrays of verse strings.
+// Run by the "Ayelle data" GitHub workflow; the result is committed as src/data/en.json.
+// If every source is unreachable it leaves the existing file alone.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'src/data/en.generated.json');
+const out = join(root, 'src/data/en.json');
 const surahs = JSON.parse(readFileSync(join(root, 'src/data/surahs.json'), 'utf8'));
 const TOTAL = 6236;
 
@@ -82,10 +81,8 @@ async function main() {
       console.log(`[ayelle] ${e.message}; trying the next source.`);
     }
   }
-  writeFileSync(out, JSON.stringify({ name: '', verses: [] }));
-  console.log('[ayelle] Could not download the English translation. The app will show Arabic only. Run `node scripts/fetch-translation.mjs` again when online.');
+  console.log('[ayelle] Could not download the English translation.');
+  process.exitCode = 1;
 }
 
-main().catch(() => {
-  if (!existsSync(out)) writeFileSync(out, JSON.stringify({ name: '', verses: [] }));
-});
+main();

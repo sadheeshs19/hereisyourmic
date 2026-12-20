@@ -1,5 +1,5 @@
 import arData from './ar.json';
-import enData from './en.generated.json';
+import enData from './en.json';
 import surahList from './surahs.json';
 
 export type Surah = { n: number; ar: string; tr: string; en: string; type: string; ayas: number };
