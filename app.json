@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "Sundew",
+    "slug": "sundew",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "sundew",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FBF6EF",
+    "ios": {
+      "bundleIdentifier": "com.snowpark.sundew",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.snowpark.sundew",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FBF6EF"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/withoutPushEntitlement",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "backgroundColor": "#FBF6EF"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#5B3A68"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "owner": "vishhhhhh8",
+    "extra": {
+      "eas": {
+        "projectId": "6ee14481-9593-413e-b07d-ccc0b3fb8694"
+      }
+    }
+  }
+}
