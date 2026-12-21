@@ -40,7 +40,7 @@ jobs:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Install packages
-        run: npm ci
+        run: npm ci --legacy-peer-deps
       - name: Check the RevenueCat key is set
         if: ${{ inputs.submit || (github.event_name == 'push' && github.ref_name == 'wagling-ios-build') }}
         env:
