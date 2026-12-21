@@ -1,6 +1,8 @@
 name: Fix Wagling Lockfile (temporary)
 on:
-  workflow_dispatch:
+  push:
+    branches: [wagling-app]
+    paths: ['.github/workflows/fix-lockfile.yml']
 permissions:
   contents: write
 jobs:
