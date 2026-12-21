@@ -15,6 +15,6 @@ With no `EXPO_PUBLIC_API_URL` the app runs in demo mode with sample results.
 ## Going live
 1. Claude API account with credit (console.anthropic.com), API key.
 2. Deploy `server/` to Netlify as site `bocado-calorias` (base directory `server`). Set `ANTHROPIC_API_KEY` and `RC_SECRET_KEY`. Optional: `BOCADO_MODEL`, `INTERNAL_SECRET`, `FREE_SCANS`.
-3. Replace SUPPORT_EMAIL in `server/public/index.html`.
+3. Support email is snowparkinteractive@gmail.com (already in `server/public/index.html` and the app).
 4. App env: `EXPO_PUBLIC_RC_IOS_KEY` (GitHub secret `BOCADO_RC_IOS_KEY`), `EXPO_PUBLIC_SUPPORT_EMAIL`.
 5. Push to `bocado-ios-test` to check the iPhone build, `bocado-ios-build` to upload to TestFlight.
