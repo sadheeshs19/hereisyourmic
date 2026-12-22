@@ -74,17 +74,12 @@ export default function Onboarding() {
     router.push({ pathname: '/paywall', params: { from: 'onboarding' } });
   };
 
-  const choose = <T,>(fn: () => void) => () => {
-    fn();
-    setTimeout(next, 180);
-  };
-
   const list = <T,>(opts: Opt<T>[], cur: T, pick: (v: T) => void) => (
     <View style={{ gap: 10 }}>
       {opts.map(o => {
         const on = o.v === cur;
         return (
-          <Pressable key={String(o.v)} onPress={() => { tap(); choose(() => pick(o.v))(); }} style={[st.opt, on && st.optOn]}>
+          <Pressable key={String(o.v)} onPress={() => { tap(); pick(o.v); }} style={[st.opt, on && st.optOn]}>
             <View style={{ flex: 1 }}>
               <Text style={[st.optTitle, on && { color: C.ink }]}>{o.title}</Text>
               {o.sub ? <Text style={[st.optSub, on && { color: '#F7E6DD' }]}>{o.sub}</Text> : null}
@@ -105,6 +100,10 @@ export default function Onboarding() {
   const goalLine = GOALS.find(g => g.v === p.goal)?.title.toLowerCase();
 
   let body: React.ReactNode = null;
+  // Every question screen has a Continue button pinned at the bottom, so the answer that is
+  // already picked can be kept without tapping it again.
+  let footer: React.ReactNode = null;
+  if (step >= 1 && step <= 4) footer = <Button title="Continue" onPress={next} />;
   if (step === 0) {
     body = (
       <View style={{ flex: 1, justifyContent: 'space-between' }}>
@@ -176,9 +175,9 @@ export default function Onboarding() {
           })}
         </View>
         <Text style={st.note}>If you're pregnant, recently had a baby, or have an injury, check with your doctor before you start.</Text>
-        <Button title={p.avoid.length ? 'Continue' : 'Nothing, all good'} onPress={next} style={{ marginTop: 20 }} />
       </>
     );
+    footer = <Button title={p.avoid.length ? 'Continue' : 'Nothing, all good'} onPress={next} />;
   } else if (step === 6) {
     body = building ? (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -206,9 +205,9 @@ export default function Onboarding() {
             </View>
           </View>
         ))}
-        <Button title="Continue" onPress={next} style={{ marginTop: 22 }} />
       </>
     );
+    if (!building) footer = <Button title="Continue" onPress={next} />;
   } else if (step === 7) {
     const [h, m] = SLOT_TIME[p.slot];
     body = (
@@ -250,6 +249,7 @@ export default function Onboarding() {
           {body}
         </ScrollView>
       )}
+      {footer ? <View style={st.footer}>{footer}</View> : null}
     </View>
   );
 }
@@ -277,6 +277,7 @@ const st = StyleSheet.create({
   radio: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   box: { width: 24, height: 24, borderRadius: 7, borderWidth: 1.5, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   radioOn: { backgroundColor: C.ink, borderColor: C.ink },
+  footer: { paddingHorizontal: 24, paddingTop: 12 },
   note: { fontFamily: F.body, fontSize: 13, lineHeight: 19, color: C.faint, marginTop: 18 },
   planCard: { backgroundColor: C.card, borderRadius: 24, borderWidth: 1, borderColor: C.line, padding: 16, marginTop: 18 },
   dayRow: { flexDirection: 'row', gap: 14, alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
