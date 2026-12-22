@@ -26,7 +26,7 @@ type TProps = { children: ReactNode; style?: StyleProp<TextStyle>; numberOfLines
 export function Display({ children, style, numberOfLines }: TProps) {
   const t = useTheme();
   return (
-    <Text numberOfLines={numberOfLines} style={[{ fontFamily: FONTS.display, color: t.ink, fontSize: 30, letterSpacing: -0.5 }, style]}>
+    <Text numberOfLines={numberOfLines} style={[{ fontFamily: FONTS.display, color: t.ink, fontSize: 34, letterSpacing: -0.3 }, style]}>
       {children}
     </Text>
   );
@@ -43,7 +43,7 @@ export function Body({ children, style, numberOfLines }: TProps) {
 
 export function Label({ children, style }: TProps) {
   const t = useTheme();
-  return <Text style={[{ fontFamily: FONTS.bold, color: t.faint, fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase' }, style]}>{children}</Text>;
+  return <Text style={[{ fontFamily: FONTS.medium, color: t.soft, fontSize: 14, letterSpacing: 0.1 }, style]}>{children}</Text>;
 }
 
 export function Button({
@@ -120,14 +120,14 @@ export function IconButton({ glyph, label, onPress, active }: { glyph: string; l
 }
 
 const styles = StyleSheet.create({
-  btn: { height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, borderWidth: 1 },
+  btn: { height: 56, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, borderWidth: 1 },
   choice: { flexDirection: 'row', alignItems: 'center', paddingVertical: 16, paddingHorizontal: 18, borderRadius: 16, borderWidth: 1, marginBottom: 10 },
   icon: { width: 70, height: 62, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
-  return <View style={[{ backgroundColor: t.card, borderColor: t.line, borderWidth: 1, borderRadius: 22, padding: 18 }, style]}>{children}</View>;
+  return <View style={[{ backgroundColor: t.card, borderColor: t.line, borderWidth: 1, borderRadius: 20, padding: 18 }, style]}>{children}</View>;
 }
 
 export function Chip({ title, on, onPress, color }: { title: string; on: boolean; onPress: () => void; color?: string }) {

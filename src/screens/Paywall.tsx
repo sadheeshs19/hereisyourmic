@@ -18,7 +18,7 @@ const PERKS = [
 export function Paywall({ onClose, reason }: { onClose: () => void; reason?: string }) {
   const t = useTheme();
   const inset = useSafeAreaInsets();
-  const { plans, buy, restore, configured } = usePurchases();
+  const { plans, buy, restore, configured, isPremium } = usePurchases();
   const [pick, setPick] = useState<Plan['id']>('yearly');
   const [busy, setBusy] = useState(false);
   const closeOpacity = useRef(new Animated.Value(0)).current;
@@ -58,7 +58,7 @@ export function Paywall({ onClose, reason }: { onClose: () => void; reason?: str
         <View style={{ marginTop: 20 }}>
           {PERKS.map(([a, b]) => (
             <View key={a} style={styles.perk}>
-              <Text style={{ fontSize: 16, color: t.accent, width: 26 }}>{'\u2726'}</Text>
+              <View style={[styles.mark, { backgroundColor: t.accent }]} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: FONTS.bold, color: t.ink, fontSize: 15 }}>{a}</Text>
                 <Text style={{ fontFamily: FONTS.body, color: t.soft, fontSize: 13, marginTop: 1 }}>{b}</Text>
@@ -116,6 +116,10 @@ export function Paywall({ onClose, reason }: { onClose: () => void; reason?: str
           Ovella is a wellness app and does not give medical advice. Subscriptions renew automatically until cancelled in your store account settings.
         </Text>
 
+        {isPremium ? (
+          <Text style={{ fontFamily: FONTS.medium, fontSize: 13, color: t.leaf, marginTop: 14, textAlign: 'center' }}>Ovella Plus is already on for you.</Text>
+        ) : null}
+
         {!configured ? (
           <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: t.faint, marginTop: 14, textAlign: 'center' }}>
             Test build: no store is connected, so the button unlocks Ovella Plus on this phone only and nothing is charged.
@@ -158,6 +162,7 @@ const styles = StyleSheet.create({
   wrap: { flex: 1, paddingHorizontal: 22 },
   close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   perk: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 12 },
+  mark: { width: 7, height: 7, borderRadius: 4, marginTop: 7, marginRight: 14 },
   plan: { flexDirection: 'row', alignItems: 'center', padding: 16, borderRadius: 18, marginBottom: 10 },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, marginRight: 14, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5 },

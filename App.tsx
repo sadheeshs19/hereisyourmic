@@ -1,5 +1,5 @@
-import { Fraunces_400Regular_Italic, Fraunces_600SemiBold, Fraunces_800ExtraBold } from '@expo-google-fonts/fraunces';
-import { Inter_400Regular, Inter_500Medium, Inter_700Bold } from '@expo-google-fonts/inter';
+import { InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans';
+import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from '@expo-google-fonts/instrument-serif';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
@@ -59,7 +59,8 @@ function Shell() {
         <Onboarding
           onDone={() => {
             update({ onboarded: true });
-            if (!isPremium) setPaywall({ open: true });
+            // Plans are shown once after setup, also to someone who already has Plus (they can just close it).
+            setPaywall({ open: true });
           }}
         />
       </>
@@ -73,7 +74,7 @@ function Shell() {
         {tab === 'today' ? <Today openPaywall={openPaywall} goLog={() => setTab('log')} /> : null}
         {tab === 'log' ? <Log openPaywall={openPaywall} /> : null}
         {tab === 'learn' ? <Learn openPaywall={openPaywall} /> : null}
-        {tab === 'me' ? <Me openPaywall={openPaywall} /> : null}
+        {tab === 'me' ? <Me openPaywall={openPaywall} openPlans={() => setPaywall({ open: true })} /> : null}
       </View>
       <View style={[styles.tabs, { paddingBottom: inset.bottom + 6, borderColor: t.line, backgroundColor: t.paper }]}>
         {TABS.map(([id, name, glyph]) => {
@@ -104,12 +105,11 @@ function Shell() {
 
 export default function App() {
   const [loaded] = useFonts({
-    Fraunces_400Regular_Italic,
-    Fraunces_600SemiBold,
-    Fraunces_800ExtraBold,
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_700Bold,
+    InstrumentSerif_400Regular,
+    InstrumentSerif_400Regular_Italic,
+    InstrumentSans_400Regular,
+    InstrumentSans_500Medium,
+    InstrumentSans_600SemiBold,
   });
   if (!loaded) return null;
   return (

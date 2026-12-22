@@ -182,7 +182,7 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
           {notes.length ? (
             notes.map((n) => (
               <Body key={n} style={{ fontSize: 14, marginBottom: 8 }}>
-                {'\u2726'}  {n}
+                {'\u2022'}  {n}
               </Body>
             ))
           ) : (

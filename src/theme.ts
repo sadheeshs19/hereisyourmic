@@ -16,17 +16,17 @@ export type Theme = {
 };
 
 export const THEMES: Theme[] = [
-  { id: 'blush', name: 'Blush', premium: false, paper: '#F7EEE9', card: '#FFF9F6', ink: '#2B1D25', soft: '#6B5560', faint: '#A8939D', accent: '#A8476E', accentInk: '#FFF5F8', leaf: '#5E8A6B', blood: '#C2415B', line: '#EADBD4', dark: false },
-  { id: 'sage', name: 'Sage', premium: true, paper: '#E8EDE3', card: '#F4F7F0', ink: '#1F2B23', soft: '#4F5F53', faint: '#8E9C90', accent: '#3E6E55', accentInk: '#F4F7F0', leaf: '#3E6E55', blood: '#B9475C', line: '#D0D9C8', dark: false },
-  { id: 'plum', name: 'Plum', premium: true, paper: '#EFE8F1', card: '#FAF6FB', ink: '#271D2C', soft: '#5E5066', faint: '#9C8FA4', accent: '#6E3F86', accentInk: '#FAF6FB', leaf: '#5C8A72', blood: '#B8435E', line: '#DED3E3', dark: false },
-  { id: 'night', name: 'Night', premium: true, paper: '#17131A', card: '#211B25', ink: '#F4EBEF', soft: '#C2B4BC', faint: '#7F7179', accent: '#E58FAF', accentInk: '#22141B', leaf: '#86B996', blood: '#E8718A', line: '#33293A', dark: true },
+  { id: 'blush', name: 'Pomegranate', premium: false, paper: '#F5EFE7', card: '#FFFCF7', ink: '#231A17', soft: '#5E524C', faint: '#9C9088', accent: '#A8323F', accentInk: '#FFF7F3', leaf: '#4E7A5A', blood: '#C0392F', line: '#E7DDD2', dark: false },
+  { id: 'sage', name: 'Sage', premium: true, paper: '#ECEDE4', card: '#F8F8F2', ink: '#1C2219', soft: '#4D5646', faint: '#8B9383', accent: '#45633A', accentInk: '#F8F8F2', leaf: '#45633A', blood: '#A8453E', line: '#D7DACB', dark: false },
+  { id: 'plum', name: 'Fig', premium: true, paper: '#F0E9E7', card: '#FBF7F5', ink: '#28191F', soft: '#5C4951', faint: '#9C8990', accent: '#6E2C4B', accentInk: '#FBF5F7', leaf: '#5B7A57', blood: '#A93A46', line: '#E0D3D0', dark: false },
+  { id: 'night', name: 'Night', premium: true, paper: '#151211', card: '#1F1B19', ink: '#F2EAE2', soft: '#C1B5AB', faint: '#7E736A', accent: '#E07A6A', accentInk: '#1F120F', leaf: '#93B58A', blood: '#E8685C', line: '#302A26', dark: true },
 ];
 
 export const FONTS = {
-  display: 'Fraunces_600SemiBold',
-  displayItalic: 'Fraunces_400Regular_Italic',
-  displayBold: 'Fraunces_800ExtraBold',
-  body: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  bold: 'Inter_700Bold',
+  display: 'InstrumentSerif_400Regular',
+  displayItalic: 'InstrumentSerif_400Regular_Italic',
+  displayBold: 'InstrumentSerif_400Regular',
+  body: 'InstrumentSans_400Regular',
+  medium: 'InstrumentSans_500Medium',
+  bold: 'InstrumentSans_600SemiBold',
 };

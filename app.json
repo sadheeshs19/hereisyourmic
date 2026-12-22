@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#F7EEE9",
+    "backgroundColor": "#F5EFE7",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.snowpark.ovella",
@@ -18,7 +18,7 @@
       "package": "com.snowpark.ovella",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#F7EEE9",
+        "backgroundColor": "#F5EFE7",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -33,7 +33,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7EEE9",
+          "backgroundColor": "#F5EFE7",
           "image": "./assets/splash-icon.png",
           "imageWidth": 160
         }
@@ -42,7 +42,7 @@
       [
         "expo-notifications",
         {
-          "color": "#A8476E"
+          "color": "#A8323F"
         }
       ]
     ],

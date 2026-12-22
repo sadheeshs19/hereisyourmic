@@ -28,7 +28,7 @@ const TIMES: [number, number][] = [
   [20, 30],
 ];
 
-export function Me({ openPaywall }: { openPaywall: (reason?: string) => void }) {
+export function Me({ openPaywall, openPlans }: { openPaywall: (reason?: string) => void; openPlans: () => void }) {
   const t = useTheme();
   const inset = useSafeAreaInsets();
   const { s, update, reset } = useStore();
@@ -53,7 +53,7 @@ export function Me({ openPaywall }: { openPaywall: (reason?: string) => void }) 
       <Label>You</Label>
       <Display style={{ fontSize: 34, marginTop: 6 }}>Make it yours</Display>
 
-      <Pressable onPress={() => !isPremium && openPaywall()} style={[styles.premium, { backgroundColor: t.ink }]}>
+      <Pressable onPress={openPlans} style={[styles.premium, { backgroundColor: t.ink }]}>
         <Text style={{ fontFamily: FONTS.display, fontSize: 22, color: t.paper }}>{isPremium ? 'Ovella Plus is on' : 'Try Ovella Plus free'}</Text>
         <Body style={{ color: t.paper, opacity: 0.75, marginTop: 4, fontSize: 14 }}>
           {isPremium ? 'Your full plan, every lesson and your patterns. Thank you.' : 'Your full daily plan, meal swaps, every lesson and your patterns.'}
@@ -143,6 +143,7 @@ export function Me({ openPaywall }: { openPaywall: (reason?: string) => void }) 
       ) : null}
 
       <Label style={{ marginTop: 26, marginBottom: 4 }}>Account</Label>
+      <Row title="Ovella Plus plans" value={isPremium ? 'On' : undefined} onPress={openPlans} />
       <Row
         title="Restore purchase"
         onPress={async () => {
