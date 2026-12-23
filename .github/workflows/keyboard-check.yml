@@ -10,16 +10,16 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    runs-on: macos-latest
-    timeout-minutes: 20
+    runs-on: macos-15-intel   # Apple-chip runners were not starting on Dec 24
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Compile the keyboard
         run: |
           SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
-          swiftc -typecheck -application-extension -swift-version 5 -sdk "$SDK" -target arm64-apple-ios16.4-simulator targets/keyboard/*.swift
+          swiftc -typecheck -application-extension -swift-version 5 -sdk "$SDK" -target $(uname -m)-apple-ios16.4-simulator targets/keyboard/*.swift
           mkdir -p out/Harness.app shots
-          swiftc -parse-as-library -swift-version 5 -sdk "$SDK" -target arm64-apple-ios16.4-simulator \
+          swiftc -parse-as-library -swift-version 5 -sdk "$SDK" -target $(uname -m)-apple-ios16.4-simulator \
             targets/keyboard/*.swift ci/Harness.swift -o out/Harness.app/Harness
           cat > out/Harness.app/Info.plist <<'P'
           <?xml version="1.0" encoding="UTF-8"?>
