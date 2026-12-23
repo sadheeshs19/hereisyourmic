@@ -49,7 +49,7 @@ export default function Onboarding() {
           <>
             <Text style={s.h1}>What gets shared</Text>
             <Text style={s.p}>When you tap a help button, that screenshot, copied message or draft goes to our server and to Anthropic, whose Claude AI writes the suggestions.</Text>
-            <Text style={s.p}>Our server doesn’t save your chats. Softsend never sends what you type on the keyboard, and it never messages anyone for you.</Text>
+            <Text style={s.p}>Our server doesn’t save your chats. Nothing else you type is sent to us, and Softsend never messages anyone for you.</Text>
             <Text style={s.p}>Softsend is for adults. By continuing, you confirm you’re 18 or older and agree to this.</Text>
           </>
         )}
