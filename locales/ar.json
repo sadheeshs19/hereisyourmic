@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "يستخدم Sprechprobe الميكروفون لكي تجيب الممتحن بصوتك.",
+    "NSSpeechRecognitionUsageDescription": "يحوّل Sprechprobe إجابتك المنطوقة بالألمانية إلى نص لكي يتم فحصها."
+  }
+}

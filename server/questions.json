@@ -1,0 +1,324 @@
+{
+ "tasche": {
+  "q": "Dürfen Sie die Tasche eines Besuchers gegen seinen Willen durchsuchen?",
+  "m": "Nein, grundsätzlich nicht. Ich darf nur mit Einwilligung in die Tasche schauen. Lehnt der Besucher ab, kann ich ihm im Rahmen des Hausrechts den Eintritt verweigern. Bei Verdacht auf eine Straftat rufe ich die Polizei.",
+  "p": [
+   "Nein, grundsätzlich nicht.",
+   "Nur mit Einwilligung.",
+   "Ich kann den Eintritt verweigern.",
+   "Bei Verdacht rufe ich die Polizei."
+  ]
+ },
+ "rechte": {
+  "q": "Haben Sie als Sicherheitsmitarbeiter mehr Rechte als andere Bürger?",
+  "m": "Nein. Ich habe keine polizeilichen Befugnisse. Das Gewaltmonopol liegt beim Staat. Ich habe die Jedermannsrechte, zum Beispiel Notwehr und vorläufige Festnahme, und Rechte, die mir der Auftraggeber überträgt, zum Beispiel das Hausrecht.",
+  "p": [
+   "Ich habe keine polizeilichen Befugnisse.",
+   "Ich habe die Jedermannsrechte.",
+   "Der Auftraggeber kann mir Rechte übertragen."
+  ]
+ },
+ "verh": {
+  "q": "Was bedeutet: Ihr Handeln muss verhältnismäßig sein?",
+  "m": "Mein Handeln muss geeignet, erforderlich und angemessen sein. Ich wähle immer das mildeste Mittel, das wirkt.",
+  "p": [
+   "Es muss geeignet sein.",
+   "Ich nehme das mildeste Mittel.",
+   "Es muss angemessen sein."
+  ]
+ },
+ "sicherheit": {
+  "q": "Was ist der Unterschied zwischen öffentlicher Sicherheit und öffentlicher Ordnung?",
+  "m": "Öffentliche Sicherheit schützt die Gesetze, die Rechte jedes Einzelnen wie Leben, Gesundheit und Eigentum, und den Staat. Öffentliche Ordnung sind die ungeschriebenen Regeln für ein gutes Zusammenleben.",
+  "p": [
+   "Sicherheit schützt die Gesetze und den Staat.",
+   "Sicherheit schützt Leben, Gesundheit und Eigentum.",
+   "Ordnung sind ungeschriebene Regeln."
+  ]
+ },
+ "ausweis": {
+  "q": "Welche Ausweise müssen Sie im Dienst dabeihaben?",
+  "m": "Ich trage meinen Dienstausweis vom Arbeitgeber und meinen Personalausweis oder Pass bei mir. Auf Verlangen zeige ich beide den zuständigen Behörden, zum Beispiel der Polizei oder dem Ordnungsamt.",
+  "p": [
+   "Den Dienstausweis vom Arbeitgeber.",
+   "Den Personalausweis oder Pass.",
+   "Ich zeige sie den Behörden auf Verlangen."
+  ]
+ },
+ "dienst": {
+  "q": "Was steht in einer Dienstanweisung?",
+  "m": "Die Dienstanweisung regelt schriftlich, wie ich meinen Wachdienst mache. Darin steht, dass ich keine Polizeibefugnisse habe. Und darin steht, dass ich Waffen nur mit Zustimmung des Arbeitgebers tragen darf und jeden Gebrauch sofort melden muss.",
+  "p": [
+   "Sie regelt meine Aufgaben schriftlich.",
+   "Ich habe keine Polizeibefugnisse.",
+   "Waffen nur mit Zustimmung des Arbeitgebers."
+  ]
+ },
+ "dienst2": {
+  "q": "Wann bekommen Sie die Dienstanweisung?",
+  "m": "Vor dem ersten Dienst. Der Arbeitgeber gibt mir eine Kopie, und ich bestätige den Empfang mit meiner Unterschrift.",
+  "p": [
+   "Vor dem ersten Dienst.",
+   "Ich unterschreibe dafür."
+  ]
+ },
+ "pflicht": {
+  "q": "Für welche Tätigkeiten brauchen Sie die Sachkundeprüfung? Nennen Sie Beispiele.",
+  "m": "Zum Beispiel für Kontrollgänge im öffentlichen Raum, als Citystreife. Auch als Ladendetektiv zum Schutz vor Ladendieben und als Türsteher am Einlass einer Diskothek.",
+  "p": [
+   "Kontrollgänge im öffentlichen Raum.",
+   "Schutz vor Ladendieben.",
+   "Einlass in Diskotheken."
+  ]
+ },
+ "daten": {
+  "q": "Was sind personenbezogene Daten? Nennen Sie Beispiele.",
+  "m": "Das sind alle Informationen, mit denen man eine Person erkennen kann. Beispiele sind Name, Adresse, Geburtsdatum, Foto oder Autokennzeichen.",
+  "p": [
+   "Informationen über eine bestimmte Person.",
+   "Zum Beispiel Name und Adresse.",
+   "Auch Foto oder Kennzeichen."
+  ]
+ },
+ "video": {
+  "q": "Worauf müssen Sie bei einer Videoüberwachung achten?",
+  "m": "Es muss ein Schild geben, das auf die Kamera hinweist. Die Überwachung braucht einen klaren Zweck, zum Beispiel Schutz vor Diebstahl. Die Aufnahmen müssen gelöscht werden, wenn man sie nicht mehr braucht. Toiletten und Umkleiden sind tabu.",
+  "p": [
+   "Ein Schild muss darauf hinweisen.",
+   "Es braucht einen klaren Zweck.",
+   "Aufnahmen werden wieder gelöscht."
+  ]
+ },
+ "video2": {
+  "q": "Dürfen Sie eine lustige Aufnahme an einen Freund schicken?",
+  "m": "Nein, das ist verboten. Es verletzt den Datenschutz und meine Pflicht zur Verschwiegenheit.",
+  "p": [
+   "Nein.",
+   "Das verletzt Datenschutz und Schweigepflicht."
+  ]
+ },
+ "telefon": {
+  "q": "Ein Unbekannter fragt am Telefon, wann der Chef nach Hause geht. Was sagen Sie?",
+  "m": "Ich gebe keine Auskunft, denn ich bin zur Verschwiegenheit verpflichtet. Ich bleibe höflich, notiere Name und Telefonnummer und melde den Anruf meinem Vorgesetzten.",
+  "p": [
+   "Ich gebe keine Auskunft.",
+   "Ich bin zur Verschwiegenheit verpflichtet.",
+   "Ich melde den Anruf."
+  ]
+ },
+ "haus": {
+  "q": "Ein betrunkener Gast soll den Club verlassen, aber er weigert sich. Was tun Sie?",
+  "m": "Ich bleibe ruhig und spreche ihn höflich an. Der Betreiber hat das Hausrecht und hat es mir übertragen. Ich fordere den Gast klar auf zu gehen. Bleibt er trotzdem, kann das Hausfriedensbruch nach Paragraf 123 Strafgesetzbuch sein. Ich hole einen Kollegen und rufe wenn nötig die Polizei.",
+  "p": [
+   "Ich bleibe ruhig und höflich.",
+   "Ich nutze das Hausrecht.",
+   "Bleibt er, kann es Hausfriedensbruch sein.",
+   "Ich hole Kollegen oder die Polizei."
+  ]
+ },
+ "haus2": {
+  "q": "Dürfen Sie den Gast schlagen, damit er geht?",
+  "m": "Nein. Schlagen ist Körperverletzung. Nur wenn er mich oder einen anderen angreift, darf ich mich in Notwehr verteidigen.",
+  "p": [
+   "Nein, das wäre Körperverletzung.",
+   "Nur bei einem Angriff: Notwehr."
+  ]
+ },
+ "besitz": {
+  "q": "Was ist der Unterschied zwischen Besitz und Eigentum?",
+  "m": "Dem Eigentümer gehört die Sache rechtlich. Der Besitzer hat die Sache tatsächlich bei sich. Beispiel: Der Vermieter ist Eigentümer der Wohnung, der Mieter ist Besitzer.",
+  "p": [
+   "Dem Eigentümer gehört die Sache.",
+   "Der Besitzer hat die Sache tatsächlich.",
+   "Beispiel: Vermieter und Mieter."
+  ]
+ },
+ "schaden": {
+  "q": "Sie beschädigen im Dienst aus Unachtsamkeit das Handy eines Gastes. Was sind die Folgen?",
+  "m": "Ich habe fahrlässig fremdes Eigentum verletzt. Der Gast kann Schadensersatz nach Paragraf 823 BGB verlangen. Ich melde den Schaden sofort meinem Arbeitgeber, denn die Firma hat eine Haftpflichtversicherung.",
+  "p": [
+   "Ich habe fahrlässig gehandelt.",
+   "Der Gast kann Schadensersatz verlangen.",
+   "Ich melde es dem Arbeitgeber."
+  ]
+ },
+ "notwehr": {
+  "q": "Was ist Notwehr? Erklären Sie es mit eigenen Worten.",
+  "m": "Notwehr ist die Verteidigung, die erforderlich ist, um einen gegenwärtigen rechtswidrigen Angriff von sich oder einem anderen abzuwenden. Das steht in Paragraf 32 Strafgesetzbuch.",
+  "p": [
+   "Der Angriff ist gegenwärtig.",
+   "Der Angriff ist rechtswidrig.",
+   "Die Verteidigung ist erforderlich.",
+   "Ich schütze mich oder einen anderen."
+  ]
+ },
+ "notwehr2": {
+  "q": "Ein Mann hat Sie gestern geschlagen. Dürfen Sie heute zurückschlagen?",
+  "m": "Nein. Der Angriff ist vorbei und nicht mehr gegenwärtig. Das wäre Rache und keine Notwehr. Ich kann Anzeige bei der Polizei erstatten.",
+  "p": [
+   "Nein, der Angriff ist nicht mehr gegenwärtig.",
+   "Ich kann Anzeige erstatten."
+  ]
+ },
+ "festnahme": {
+  "q": "Ein Mann stiehlt im Kaufhaus eine Jacke und rennt zum Ausgang. Dürfen Sie ihn festhalten?",
+  "m": "Ja. Ich habe ihn auf frischer Tat betroffen und er will flüchten. Dann darf jeder ihn vorläufig festnehmen. Das steht in Paragraf 127 Absatz 1 Strafprozessordnung. Ich bleibe verhältnismäßig und rufe sofort die Polizei.",
+  "p": [
+   "Ja, jeder darf vorläufig festnehmen.",
+   "Er ist auf frischer Tat betroffen.",
+   "Er will flüchten, oder ich kenne seine Identität nicht.",
+   "Ich rufe sofort die Polizei."
+  ]
+ },
+ "raub": {
+  "q": "Was ist der Unterschied zwischen Diebstahl und Raub?",
+  "m": "Beim Diebstahl nimmt der Täter eine fremde Sache weg, um sie zu behalten. Beim Raub nimmt er sie mit Gewalt gegen eine Person oder mit einer Drohung für Leib oder Leben weg.",
+  "p": [
+   "Diebstahl: eine fremde Sache wegnehmen.",
+   "Raub: mit Gewalt gegen eine Person.",
+   "Oder mit einer Drohung."
+  ]
+ },
+ "hilfe": {
+  "q": "Eine Person liegt bewusstlos am Eingang. Müssen Sie helfen?",
+  "m": "Ja. Wer bei einem Unglücksfall nicht hilft, obwohl es zumutbar ist, macht sich strafbar. Das ist unterlassene Hilfeleistung nach Paragraf 323c Strafgesetzbuch. Ich rufe die 112 an, leiste Erste Hilfe und bleibe bei der Person.",
+  "p": [
+   "Ja, sonst ist es unterlassene Hilfeleistung.",
+   "Ich rufe den Notruf 112.",
+   "Ich leiste Erste Hilfe."
+  ]
+ },
+ "waffe": {
+  "q": "Dürfen Sie im Dienst einfach eine Schusswaffe tragen?",
+  "m": "Nein. Dafür braucht man eine behördliche Erlaubnis nach dem Waffengesetz, zum Beispiel den Waffenschein. Außerdem brauche ich die Zustimmung meines Arbeitgebers. Der Auftrag muss die Waffe wirklich nötig machen.",
+  "p": [
+   "Nein, ich brauche eine behördliche Erlaubnis.",
+   "Der Arbeitgeber muss zustimmen.",
+   "Der Auftrag muss es nötig machen."
+  ]
+ },
+ "pistole": {
+  "q": "Sie finden bei einem Rundgang eine Pistole. Was tun Sie?",
+  "m": "Ich fasse die Waffe nicht an. Ich sichere den Bereich und halte andere Menschen fern. Dann rufe ich die Polizei, informiere meinen Vorgesetzten und schreibe einen Bericht.",
+  "p": [
+   "Ich fasse sie nicht an.",
+   "Ich sichere den Bereich.",
+   "Ich rufe die Polizei."
+  ]
+ },
+ "spray": {
+  "q": "Sie haben im Dienst Pfefferspray eingesetzt. Was müssen Sie danach tun?",
+  "m": "Ich leiste Erste Hilfe und rufe wenn nötig den Rettungsdienst. Ich melde den Einsatz unverzüglich der Polizei und meinem Arbeitgeber. Danach schreibe ich einen genauen Bericht.",
+  "p": [
+   "Ich helfe dem Verletzten.",
+   "Ich melde es sofort der Polizei.",
+   "Ich melde es dem Arbeitgeber."
+  ]
+ },
+ "alkohol": {
+  "q": "Dürfen Sie vor dem Dienst oder im Dienst Alkohol trinken?",
+  "m": "Nein. Im Dienst ist Alkohol verboten. Auch in einer angemessenen Zeit vor dem Dienst darf ich nicht trinken, denn ich muss nüchtern anfangen. Sonst gefährde ich mich und andere.",
+  "p": [
+   "Nein, im Dienst ist Alkohol verboten.",
+   "Auch vorher nicht: Ich muss nüchtern sein.",
+   "Sonst gefährde ich mich und andere."
+  ]
+ },
+ "alkohol2": {
+  "q": "Ihr Kollege kommt zum Dienst und riecht nach Alkohol. Was tun Sie?",
+  "m": "Ich spreche ihn ruhig an und informiere sofort den Vorgesetzten. Er darf den Dienst so nicht antreten.",
+  "p": [
+   "Ich informiere den Vorgesetzten.",
+   "Er darf so nicht arbeiten."
+  ]
+ },
+ "schuhe": {
+  "q": "Welche Ausrüstung brauchen Sie für einen Rundgang in der Nacht?",
+  "m": "Ich trage feste Schuhe und passende Kleidung für das Wetter. Ich nehme eine starke Taschenlampe mit. Und ich habe ein Funkgerät oder Telefon, damit ich Hilfe rufen kann.",
+  "p": [
+   "Feste Schuhe und passende Kleidung.",
+   "Eine Taschenlampe.",
+   "Funkgerät oder Telefon."
+  ]
+ },
+ "mangel": {
+  "q": "Im Treppenhaus ist das Licht kaputt und eine Stufe ist lose. Was tun Sie?",
+  "m": "Ich sichere die Stelle, zum Beispiel mit Absperrband, und warne andere. Ich melde den Mangel sofort dem Vorgesetzten. Dann schreibe ich es in das Wachbuch.",
+  "p": [
+   "Ich sichere die Stelle und warne andere.",
+   "Ich melde den Mangel sofort.",
+   "Ich schreibe es auf."
+  ]
+ },
+ "deesk": {
+  "q": "Ein Mann schreit Sie an und kommt näher. Wie beruhigen Sie die Situation?",
+  "m": "Ich bleibe ruhig und spreche langsam und deutlich. Ich halte Abstand und zeige offene Hände. Ich höre zu, zeige Verständnis und biete eine Lösung an. Wenn es gefährlich wird, hole ich Kollegen oder die Polizei.",
+  "p": [
+   "Ich spreche ruhig.",
+   "Ich halte Abstand.",
+   "Ich höre zu und zeige Verständnis.",
+   "Ich hole Hilfe, wenn es gefährlich wird."
+  ]
+ },
+ "deesk2": {
+  "q": "Jetzt beleidigt er Sie persönlich. Wie reagieren Sie?",
+  "m": "Ich nehme es nicht persönlich und beleidige ihn nicht zurück. Ich bleibe sachlich und setze eine klare Grenze: Bitte hören Sie auf, mich zu beleidigen.",
+  "p": [
+   "Ich nehme es nicht persönlich.",
+   "Ich setze eine klare Grenze."
+  ]
+ },
+ "sprache": {
+  "q": "Ein Besucher versteht kein Deutsch und wird nervös. Wie helfen Sie ihm?",
+  "m": "Ich bleibe freundlich und geduldig. Ich spreche langsam, mit einfachen Wörtern, und benutze Gesten oder Bilder. Wenn das nicht reicht, hole ich einen Kollegen, der seine Sprache spricht, oder nutze eine Übersetzungs-App.",
+  "p": [
+   "Ich bleibe freundlich und geduldig.",
+   "Ich spreche langsam und einfach, mit Gesten.",
+   "Ich hole jemanden, der übersetzt."
+  ]
+ },
+ "gruppe": {
+  "q": "Vor dem Einlass drängen viele Menschen nach vorne. Was tun Sie?",
+  "m": "Ich informiere sofort die Einsatzleitung und hole Verstärkung. Ich spreche laut, ruhig und klar zu den Menschen und erkläre, was passiert. Ich halte die Fluchtwege frei und stoppe wenn nötig den Einlass.",
+  "p": [
+   "Ich hole Verstärkung.",
+   "Ich gebe klare, ruhige Ansagen.",
+   "Ich halte die Fluchtwege frei."
+  ]
+ },
+ "mech": {
+  "q": "Was ist der Unterschied zwischen mechanischer und elektronischer Sicherung?",
+  "m": "Mechanische Sicherungen wie Schlösser, Zäune und Gitter halten den Täter auf und kosten ihn Zeit. Elektronische Sicherungen wie Alarmanlagen melden den Einbruch. Am besten kombiniert man beide.",
+  "p": [
+   "Mechanisch hält den Täter auf.",
+   "Elektronisch meldet den Einbruch.",
+   "Am besten kombiniert man beide."
+  ]
+ },
+ "alarm": {
+  "q": "In der Nacht löst die Einbruchmeldeanlage aus. Was tun Sie?",
+  "m": "Ich denke zuerst an meine Eigensicherung. Ich informiere die Leitstelle und bei einem Verdacht auf Einbruch die Polizei. Ich beobachte aus sicherer Entfernung und schreibe danach einen Bericht.",
+  "p": [
+   "Eigensicherung geht vor.",
+   "Ich informiere Leitstelle und Polizei.",
+   "Ich dokumentiere alles."
+  ]
+ },
+ "alarm2": {
+  "q": "Eine Tür ist aufgebrochen. Gehen Sie allein hinein?",
+  "m": "Nein. Der Täter kann noch im Gebäude sein. Ich warte in sicherer Entfernung auf die Polizei und zerstöre keine Spuren.",
+  "p": [
+   "Nein, ich warte auf die Polizei.",
+   "Der Täter kann noch da sein."
+  ]
+ },
+ "feuer": {
+  "q": "Der Rauchmelder schlägt an und Sie sehen Rauch. Was tun Sie zuerst?",
+  "m": "Ich rufe sofort die Feuerwehr unter 112. Ich warne die Menschen und bringe sie über die Fluchtwege nach draußen, ohne Aufzug. Nur wenn es sicher ist, lösche ich mit einem Feuerlöscher.",
+  "p": [
+   "Ich rufe die Feuerwehr: 112.",
+   "Ich bringe die Menschen in Sicherheit.",
+   "Ich lösche nur, wenn es sicher ist."
+  ]
+ }
+}

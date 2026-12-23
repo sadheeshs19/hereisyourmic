@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Sprechprobe 34a",
+    "slug": "sprechprobe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "sprechprobe",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#761631",
+    "ios": {
+      "bundleIdentifier": "com.snowpark.sprechprobe",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "de",
+        "CFBundleLocalizations": ["de", "en", "ar", "tr"],
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "locales": { "de": "./locales/de.json", "ar": "./locales/ar.json", "tr": "./locales/tr.json", "en": "./locales/en.json" },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 130, "backgroundColor": "#761631" }],
+      ["expo-speech-recognition", { "microphonePermission": "Sprechprobe uses the microphone so you can answer the examiner out loud.", "speechRecognitionPermission": "Sprechprobe turns your spoken German answer into text so it can be checked." }],
+      "expo-font",
+      "expo-web-browser",
+      "expo-localization"
+    ],
+    "experiments": { "typedRoutes": false },
+    "owner": "vishhhhhh8"
+  }
+}

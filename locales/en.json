@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Sprechprobe uses the microphone so you can answer the examiner out loud.",
+    "NSSpeechRecognitionUsageDescription": "Sprechprobe turns your spoken German answer into text so it can be checked."
+  }
+}

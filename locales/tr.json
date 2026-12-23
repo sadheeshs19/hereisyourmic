@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Sprechprobe, sınav görevlisine sesli cevap verebilmen için mikrofonu kullanır.",
+    "NSSpeechRecognitionUsageDescription": "Sprechprobe, Almanca sözlü cevabını kontrol etmek için metne çevirir."
+  }
+}

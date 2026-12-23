@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Sprechprobe nutzt das Mikrofon, damit du dem Prüfer laut antworten kannst.",
+    "NSSpeechRecognitionUsageDescription": "Sprechprobe wandelt deine gesprochene Antwort in Text um, damit sie geprüft werden kann."
+  }
+}

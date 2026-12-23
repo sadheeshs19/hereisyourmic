@@ -1,0 +1,18 @@
+# Sprechprobe 34a (working name)
+
+Speaking practice for the oral part of Germany's §34a security guard exam. Questions and answers in German, help in Arabic, Turkish, English or German.
+
+- Expo SDK 58, expo-router, expo-speech (examiner), expo-speech-recognition (learner), RevenueCat.
+- Free: a 5-question practice exam. Unlock once (planned 29,99 €): all topics and unlimited 15-minute mock orals.
+- RevenueCat: entitlement `pro`, current offering with a `lifetime` package (non-consumable).
+- Scoring: key words on the phone. Optional AI scoring through `server/` (Netlify), off until the learner turns it on.
+- Question bank: `src/lib/questions.ts`. After any edit run `node scripts/check-questions.mjs`; it also rebuilds `server/questions.json`.
+
+## Before the store
+1. A §34a trainer reviews every question; native speakers review Arabic and Turkish.
+2. App Store Connect app `com.snowpark.sprechprobe`, one-time purchase, then its Apple ID as `ascAppId` in `eas.json`.
+3. RevenueCat project, with its public iOS key as the GitHub secret `SPRECHPROBE_RC_IOS_KEY`.
+4. Provider details and a reviewed German privacy policy in `server/public/privacy.html`, deployed at the address in `src/lib/legal.ts`.
+5. For AI scoring: `ANTHROPIC_API_KEY` and `RC_SECRET_KEY` in Netlify, and `EXPO_PUBLIC_API_URL` in the app build.
+
+Push to `sprechprobe-ios-test` to compile for the simulator. Push to `sprechprobe-ios-build` to upload to TestFlight.
