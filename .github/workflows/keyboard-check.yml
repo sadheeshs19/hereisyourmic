@@ -1,0 +1,52 @@
+# Compiles the Softsend keyboard on a GitHub Mac and photographs it in a simulator (a few minutes, no signing, no upload).
+# Runs only when the keyboard changes on softsend-app.
+name: Softsend keyboard check
+on:
+  push:
+    branches: [softsend-app]
+    paths: ['targets/keyboard/**', 'ci/**', '.github/workflows/keyboard-check.yml']
+concurrency:
+  group: softsend-keyboard-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the keyboard
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          swiftc -typecheck -application-extension -swift-version 5 -sdk "$SDK" -target arm64-apple-ios16.4-simulator targets/keyboard/*.swift
+          mkdir -p out/Harness.app shots
+          swiftc -parse-as-library -swift-version 5 -sdk "$SDK" -target arm64-apple-ios16.4-simulator \
+            targets/keyboard/*.swift ci/Harness.swift -o out/Harness.app/Harness
+          cat > out/Harness.app/Info.plist <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleIdentifier</key><string>com.snowpark.softsend.harness</string>
+          <key>CFBundleExecutable</key><string>Harness</string>
+          <key>CFBundleName</key><string>Harness</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleShortVersionString</key><string>1.0</string>
+          <key>UILaunchScreen</key><dict/>
+          <key>NSPhotoLibraryUsageDescription</key><string>Test</string>
+          </dict></plist>
+          P
+          codesign -s - --force out/Harness.app
+      - name: Photograph it
+        run: |
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" out/Harness.app
+          for s in start empty results polish letters noaccess; do
+            SIMCTL_CHILD_STATE=$s xcrun simctl launch --terminate-running-process "$ID" com.snowpark.softsend.harness
+            sleep 5; xcrun simctl io "$ID" screenshot "shots/$s.png"
+          done
+          xcrun simctl ui "$ID" appearance dark
+          SIMCTL_CHILD_STATE=results xcrun simctl launch --terminate-running-process "$ID" com.snowpark.softsend.harness
+          sleep 5; xcrun simctl io "$ID" screenshot shots/results-dark.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: keyboard-shots, path: shots, retention-days: 7 }

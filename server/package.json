@@ -1,0 +1,11 @@
+{
+  "name": "softsend-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@netlify/blobs": "^8.1.0",
+    "zod": "^4.1.0"
+  }
+}

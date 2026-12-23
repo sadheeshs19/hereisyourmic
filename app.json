@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Softsend",
+    "slug": "softsend",
+    "owner": "vishhhhhh8",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "softsend",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#EDF2F4",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.snowpark.softsend",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false },
+      "entitlements": { "com.apple.security.application-groups": ["group.com.snowpark.softsend"] }
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 120, "backgroundColor": "#EDF2F4" }],
+      ["expo-image-picker", {
+        "photosPermission": "Softsend shows your newest screenshot in the keyboard so you can ask for help with that chat.",
+        "cameraPermission": false,
+        "microphonePermission": false
+      }],
+      "expo-font",
+      "@bacons/apple-targets"
+    ]
+  }
+}

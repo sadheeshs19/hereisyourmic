@@ -1,0 +1,25 @@
+# Builds Softsend on Expo's servers and uploads it to TestFlight. Runs on a push to softsend-ios.
+# Needs the EXPO_TOKEN repository secret (already there), plus, once, before the first run:
+#   1. iPhone signing saved on Expo for com.snowpark.softsend AND com.snowpark.softsend.keyboard
+#   2. the App Store Connect app id in eas.json (submit.production.ios.ascAppId)
+# Uploading to TestFlight does not send the app for App Store review.
+name: Softsend iOS TestFlight
+on:
+  push:
+    branches: [softsend-ios]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Build on Expo and upload to TestFlight
+        run: eas build --platform ios --profile production --non-interactive --wait --auto-submit
