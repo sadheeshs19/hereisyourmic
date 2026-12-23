@@ -39,8 +39,11 @@ export default function Paywall() {
     Animated.timing(closeIn, { toValue: 1, duration: 400, delay: from === 'onboarding' ? 1500 : 250, useNativeDriver: true }).start();
   }, [closeIn, from]);
 
+  // Close only after a purchase or restore made on this screen. Someone who already
+  // has Pro can still open and see the plans (after the questions, or from You).
+  const acted = useRef(false);
   useEffect(() => {
-    if (isPro) router.back();
+    if (isPro && acted.current) router.back();
   }, [isPro]);
 
   const plan = plans.find(p => p.id === sel) ?? plans[0];
@@ -49,9 +52,11 @@ export default function Paywall() {
 
   const buy = async () => {
     if (!plan) return;
+    acted.current = true;
     setBusy(true);
-    await purchase(plan);
+    const ok = await purchase(plan);
     setBusy(false);
+    if (ok) router.back();
   };
 
   return (
@@ -107,7 +112,7 @@ export default function Paywall() {
         <Text style={st.sub}>{sub}</Text>
         {testMode ? <Text style={st.test}>Test build: this unlocks Pro on this phone without paying.</Text> : null}
         <View style={st.links}>
-          <Pressable onPress={() => restore()} hitSlop={8}><Text style={st.link}>Restore</Text></Pressable>
+          <Pressable onPress={() => { acted.current = true; restore(); }} hitSlop={8}><Text style={st.link}>Restore</Text></Pressable>
           <Text style={st.sep}>·</Text>
           <Pressable onPress={() => WebBrowser.openBrowserAsync(LEGAL.terms)} hitSlop={8}><Text style={st.link}>Terms</Text></Pressable>
           <Text style={st.sep}>·</Text>

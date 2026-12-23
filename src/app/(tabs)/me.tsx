@@ -93,7 +93,7 @@ export default function Me() {
 
       <Text style={st.section}>Account</Text>
       <Card style={{ paddingVertical: 4 }}>
-        {row('Subscription', isPro ? 'Matlet Pro' : 'Free', () => (isPro ? null : router.push('/paywall')))}
+        {row('Subscription', isPro ? 'Matlet Pro' : 'Free', () => router.push({ pathname: '/paywall', params: { from: 'me' } }))}
         {row('Restore purchases', '', restore)}
         {row('Privacy policy', '', () => WebBrowser.openBrowserAsync(LEGAL.privacy))}
         {row('Terms of use', '', () => WebBrowser.openBrowserAsync(LEGAL.terms))}
