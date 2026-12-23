@@ -5,6 +5,8 @@ on:
   push:
     branches: [softsend-app]
     paths: ['targets/keyboard/**', 'ci/**', '.github/workflows/keyboard-check.yml']
+permissions:
+  contents: write   # saves the pictures on the softsend-shots branch
 concurrency:
   group: softsend-keyboard-check
   cancel-in-progress: true
@@ -47,6 +49,12 @@ jobs:
           xcrun simctl ui "$ID" appearance dark
           SIMCTL_CHILD_STATE=results xcrun simctl launch --terminate-running-process "$ID" com.snowpark.softsend.harness
           sleep 5; xcrun simctl io "$ID" screenshot shots/results-dark.png
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: keyboard-shots, path: shots, retention-days: 7 }
+      - name: Save the pictures on softsend-shots
+        run: |
+          cd shots
+          for f in *.png; do sips -Z 1600 "$f" >/dev/null; done
+          git init -q -b softsend-shots
+          git config user.name "Snow Park Interactive"
+          git config user.email "builds@users.noreply.github.com"
+          git add . && git commit -qm "Keyboard pictures"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" softsend-shots
