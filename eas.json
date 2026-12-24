@@ -26,7 +26,11 @@
   },
   "submit": {
     "production": {
-      "ios": {}
+      "ios": {
+        "appName": "Sprechprobe 34a",
+        "language": "de-DE",
+        "sku": "sprechprobe34a"
+      }
     }
   }
 }
