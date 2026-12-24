@@ -16,6 +16,9 @@
     "production": {
       "autoIncrement": true,
       "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_RC_IOS_KEY": "appl_xNgWBzYQJJDEFYwveDfxQsEkCOj"
+      },
       "ios": {
         "resourceClass": "default"
       }

@@ -50,7 +50,10 @@
       "typedRoutes": false
     },
     "owner": "vishhhhhh8",
-    "extra": {"eas": {"projectId": "53ed4959-8583-49a4-87f0-e4f82022d1e8
-  "}}
-}
+    "extra": {
+      "eas": {
+        "projectId": "53ed4959-8583-49a4-87f0-e4f82022d1e8"
+      }
+    }
+  }
 }
