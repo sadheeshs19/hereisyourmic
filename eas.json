@@ -18,6 +18,9 @@
       "environment": "production",
       "ios": {
         "resourceClass": "default"
+      },
+      "env": {
+        "EXPO_PUBLIC_RC_IOS_KEY": "appl_xhMrqxxxyXXUoavxljfopIFwKVf"
       }
     }
   },

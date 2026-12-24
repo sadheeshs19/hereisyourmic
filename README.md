@@ -11,7 +11,7 @@ Speaking practice for the oral part of Germany's §34a security guard exam. Ques
 ## Before the store
 1. A §34a trainer reviews every question; native speakers review Arabic and Turkish.
 2. App Store Connect app `com.snowpark.sprechprobe`, one-time purchase, then its Apple ID as `ascAppId` in `eas.json`.
-3. RevenueCat project, with its public iOS key as the GitHub secret `SPRECHPROBE_RC_IOS_KEY`.
+3. RevenueCat: project `Sprechprobe 34a` is set up (product `com.snowpark.sprechprobe.full`). It still needs the App Store in-app purchase key.
 4. Provider details and a reviewed German privacy policy in `server/public/privacy.html`, deployed at the address in `src/lib/legal.ts`.
 5. For AI scoring: `ANTHROPIC_API_KEY` and `RC_SECRET_KEY` in Netlify, and `EXPO_PUBLIC_API_URL` in the app build.
 
