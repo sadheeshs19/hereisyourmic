@@ -7,6 +7,6 @@ export function DocPreview({ html, height }: { html: string; height: number }) {
     sandbox: '',
     title: 'Preview',
     scrolling: 'no',
-    style: { width: 612, height: 792, border: 0, background: 'transparent', transform: `scale(${height / 792})`, transformOrigin: '0 0' },
+    style: { width: 612, height: 792, flexShrink: 0, border: 0, background: 'transparent', transform: `scale(${height / 792})`, transformOrigin: '0 0' },
   });
 }
