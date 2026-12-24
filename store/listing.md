@@ -11,7 +11,7 @@
 | Support URL | https://posora-app.netlify.app/ | |
 | Privacy URL | https://posora-app.netlify.app/privacy.html | |
 
-Name approved Dec 24, 2026. Two things to know: an app called "Posora." (App Store ID 6825699330) is already on the US App Store, and so is "Posera: Camera Pose Guide", one letter away in the same category. App Store Connect decides whether the full name is accepted when you create the record. If it is refused, try "Posora: Pose & Selfie Camera". A trademark check has not been done.
+Name confirmed Dec 24, 2026, knowing that an app called "Posora." (App Store ID 6825699330) is already on the US App Store, and so is "Posera: Camera Pose Guide", one letter away in the same category. App Store Connect still decides whether the full name is accepted when you create the record. If it is refused, stop and ask the owner; "Posora: Pose & Selfie Camera" is a spare. A trademark check has not been done.
 
 ## Keywords (100 max, no spaces, nothing repeated from the name or subtitle)
 
@@ -68,7 +68,7 @@ Group: Posora Pro
 | com.snowpark.posora.pro.yearly | Posora Pro Yearly | All 40 poses for one year | $29.99 | 3 days free, new subscribers |
 | com.snowpark.posora.pro.weekly | Posora Pro Weekly | All 40 poses, billed weekly | $3.99 | none |
 
-These prices stand until the final App Store Connect setup. The app has no prices in its code: the paywall shows the App Store's own price text and trial, in the buyer's currency, so it follows whatever you set in App Store Connect. Do not put prices in screenshots, because they differ by country.
+Prices confirmed Dec 24, 2026. The app has no prices in its code: the paywall shows the App Store's own price text and trial, in the buyer's currency, so it follows whatever you set in App Store Connect. Do not put prices in screenshots, because they differ by country.
 
 ## App Privacy answers (draft, check against RevenueCat's current guidance)
 
