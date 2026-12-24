@@ -68,7 +68,7 @@ Every answer does something:
 | Answer | Effect |
 |---|---|
 | Feels good | Chooses which small habits come up |
-| What makes it hard | "No time" and "so tired" keep breakfast, lunch and snacks to 12 minutes, dinner to 25 and movement to 12 |
+| What makes it hard | "No time" and "so tired" favour quick meals and movement of 12 minutes or less, wherever that still leaves enough variety |
 | Food, movement | Filters meals and sets the movement level |
 | Last period | Sets how many petals the flower starts with |
 
@@ -103,8 +103,8 @@ Checked against App Store Connect through RevenueCat on 24 December 2026.
 - Someone who already used a trial is not shown a trial.
 - Close button from the first frame, plus "Stay on the free plan". Restore, Terms and
   Privacy are always on screen.
-- The trial reminder now goes out 2 days before the end. In 1.0 it goes out on the last
-  day, when Apple's 24-hour cancellation limit may already have passed.
+- The trial reminder now goes out 2 days before the end. In 1.0 it goes out 1 day before, right
+  on Apple's 24-hour cancellation limit, so someone could read it too late.
 - What is free and what is Plus has not changed from 1.0.
 
 ## Store screenshots
