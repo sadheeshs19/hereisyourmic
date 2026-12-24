@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from './icons';
 import { FONTS, THEMES, type Theme } from './theme';
 import { useStore } from './store';
@@ -121,6 +122,13 @@ const styles = StyleSheet.create({
   choice: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 18, borderRadius: 20, borderWidth: 1.5, marginBottom: 10, gap: 12 },
   tick: { width: 24, height: 24, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });
+
+// Keeps scrolled content from running under the clock and battery.
+export function StatusShield({ color }: { color?: string }) {
+  const t = useTheme();
+  const inset = useSafeAreaInsets();
+  return <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: inset.top, backgroundColor: color ?? t.paper }} />;
+}
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();

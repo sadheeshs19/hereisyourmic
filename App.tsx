@@ -19,7 +19,7 @@ import { Paywall } from './src/screens/Paywall';
 import { Today } from './src/screens/Today';
 import { StoreProvider, useStore } from './src/store';
 import { FONTS } from './src/theme';
-import { ThemeProvider, tap, useTheme } from './src/ui';
+import { StatusShield, ThemeProvider, tap, useTheme } from './src/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 Notifications.setNotificationHandler({
@@ -81,6 +81,7 @@ function Shell() {
         {tab === 'log' ? <Log openPaywall={openPaywall} /> : null}
         {tab === 'learn' ? <Learn openPaywall={openPaywall} /> : null}
         {tab === 'me' ? <Me openPaywall={openPaywall} openPlans={() => setPaywall({ open: true })} /> : null}
+        {tab !== 'today' ? <StatusShield /> : null}
       </View>
       <View style={[styles.tabs, { paddingBottom: inset.bottom + 6, borderColor: t.line, backgroundColor: t.card }]}>
         {TABS.map(([id, name, icon]) => {

@@ -9,7 +9,7 @@ import { FREE_ITEMS, PLAN_ITEMS, planFor } from '../plan';
 import { usePurchases } from '../purchases';
 import { dayKey, useStore } from '../store';
 import { FONTS } from '../theme';
-import { Body, Button, Card, tap, useReduceMotion, useTheme } from '../ui';
+import { Body, Button, Card, StatusShield, tap, useReduceMotion, useTheme } from '../ui';
 import { MOODS, MOOD_REPLY, greeting, sisterNote } from '../voice';
 
 const SLOT_NAME: Record<Slot, string> = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
@@ -87,6 +87,8 @@ export function Today({ openPaywall, goLog }: { openPaywall: (reason?: string) =
   const { s, update, setLog, toggleDone, setWater, swap } = useStore();
   const { isPremium } = usePurchases();
   const [open, setOpen] = useState<string | null>(null);
+  const [heroH, setHeroH] = useState(400);
+  const [past, setPast] = useState(false); // scrolled beyond the garden bed
   const today = dayKey();
   const plan = planFor(s, today);
   const done = s.done[today] ?? [];
@@ -149,10 +151,17 @@ export function Today({ openPaywall, goLog }: { openPaywall: (reason?: string) =
   );
 
   return (
-    <ScrollView style={{ backgroundColor: t.paper }} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+    <>
+    <ScrollView
+      style={{ backgroundColor: t.paper }}
+      contentContainerStyle={{ paddingBottom: 40 }}
+      showsVerticalScrollIndicator={false}
+      scrollEventThrottle={32}
+      onScroll={(e) => setPast(e.nativeEvent.contentOffset.y > heroH - inset.top)}
+    >
       {/* Garden bed. The extra block keeps the colour going when the page is pulled down. */}
       <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: t.hero }} />
-      <View style={[styles.hero, { backgroundColor: t.hero, paddingTop: inset.top + 14 }]}>
+      <View onLayout={(e) => setHeroH(e.nativeEvent.layout.height)} style={[styles.hero, { backgroundColor: t.hero, paddingTop: inset.top + 14 }]}>
         <Text style={{ fontFamily: FONTS.medium, fontSize: 14, color: t.soft }}>{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
         <Text accessibilityRole="header" style={{ fontFamily: FONTS.display, fontSize: 32, lineHeight: 40, color: t.ink, marginTop: 2 }}>
           {greeting(s.name)}
@@ -301,6 +310,8 @@ export function Today({ openPaywall, goLog }: { openPaywall: (reason?: string) =
         </Text>
       </View>
     </ScrollView>
+    <StatusShield color={past ? t.paper : t.hero} />
+    </>
   );
 }
 
