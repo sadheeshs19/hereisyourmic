@@ -1,17 +1,17 @@
-# Poselle: App Store listing (draft)
+# Posora: App Store listing (draft)
 
 | Field | Text | Length / limit |
 |---|---|---|
-| App name | Poselle: Pose Guide Camera | 26 / 30 |
+| App name | Posora: Pose Guide Camera | 26 / 30 |
 | Subtitle | Photo poses and selfie timer | 28 / 30 |
-| Bundle ID | com.snowpark.poselle | |
-| SKU | poselle-ios | |
+| Bundle ID | com.snowpark.posora | |
+| SKU | posora-ios | |
 | Primary / secondary category | Photo & Video / Lifestyle | |
 | Copyright | 2026 Snow Park Interactive | |
-| Support URL | https://poselle-app.netlify.app/ | |
-| Privacy URL | https://poselle-app.netlify.app/privacy.html | |
+| Support URL | https://posora-app.netlify.app/ | |
+| Privacy URL | https://posora-app.netlify.app/privacy.html | |
 
-"Posely" was not usable: "Posely: Pose Ideas & Coach" is already on the US App Store. No app called Poselle came up in the US search on Dec 24, 2026. App Store Connect gives the final answer when you create the record. A trademark check has not been done.
+Name approved Dec 24, 2026. Two things to know: an app called "Posora." (App Store ID 6825699330) is already on the US App Store, and so is "Posera: Camera Pose Guide", one letter away in the same category. App Store Connect decides whether the full name is accepted when you create the record. If it is refused, try "Posora: Pose & Selfie Camera". A trademark check has not been done.
 
 ## Keywords (100 max, no spaces, nothing repeated from the name or subtitle)
 
@@ -32,7 +32,7 @@ Not sure what to do with your hands? Pick a pose, see its outline over your came
 
 See the pose on your screen before you take the photo.
 
-Poselle draws a simple outline over your camera. Step into it, wait for the timer, and take the picture. The outline never appears in your photo.
+Posora draws a simple outline over your camera. Step into it, wait for the timer, and take the picture. The outline never appears in your photo.
 
 POSES FOR HOW YOU SHOOT
 • Selfie: soft tilt, chin on hand, over the shoulder and more
@@ -53,22 +53,22 @@ YOUR PHOTOS STAY WITH YOU
 No account, no ads and no photo uploads. Photos go to your library only when you tap Save.
 
 FREE AND PRO
-The camera, timer, grid, saved poses and 12 poses are free. Poselle Pro unlocks all 40 poses with a weekly or yearly subscription. Payment is charged to your Apple Account. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.
+The camera, timer, grid, saved poses and 12 poses are free. Posora Pro unlocks all 40 poses with a weekly or yearly subscription. Payment is charged to your Apple Account. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.
 
-Terms of use: https://poselle-app.netlify.app/terms.html
+Terms of use: https://posora-app.netlify.app/terms.html
 Apple licence agreement: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy policy: https://poselle-app.netlify.app/privacy.html
+Privacy policy: https://posora-app.netlify.app/privacy.html
 
 ## Subscriptions
 
-Group: Poselle Pro
+Group: Posora Pro
 
 | Product ID | Name (shown to users) | Description | US price | Trial |
 |---|---|---|---|---|
-| com.snowpark.poselle.pro.yearly | Poselle Pro Yearly | All 40 poses for one year | $29.99 | 3 days free, new subscribers |
-| com.snowpark.poselle.pro.weekly | Poselle Pro Weekly | All 40 poses, billed weekly | $4.99 | none |
+| com.snowpark.posora.pro.yearly | Posora Pro Yearly | All 40 poses for one year | $29.99 | 3 days free, new subscribers |
+| com.snowpark.posora.pro.weekly | Posora Pro Weekly | All 40 poses, billed weekly | $3.99 | none |
 
-These prices are a proposal. The app has no prices in its code: the paywall shows the App Store's own price text and trial, in the buyer's currency, so it follows whatever you set in App Store Connect. Do not put prices in screenshots, because they differ by country.
+These prices stand until the final App Store Connect setup. The app has no prices in its code: the paywall shows the App Store's own price text and trial, in the buyer's currency, so it follows whatever you set in App Store Connect. Do not put prices in screenshots, because they differ by country.
 
 ## App Privacy answers (draft, check against RevenueCat's current guidance)
 

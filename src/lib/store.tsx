@@ -13,7 +13,7 @@ export type Data = {
   mirror: boolean;
 };
 const DEFAULTS: Data = { onboarded: false, quiz: {}, saved: [], timer: 3, grid: true, mirror: true };
-const KEY = 'poselle.v1';
+const KEY = 'posora.v1';
 
 type Ctx = { ready: boolean; data: Data; update: (p: Partial<Data>) => void; toggleSaved: (id: string) => void };
 const StoreCtx = createContext<Ctx | null>(null);

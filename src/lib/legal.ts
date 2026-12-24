@@ -1,5 +1,5 @@
 // These three pages live in /site and must be online before the app is sent to review.
-const SITE = 'https://poselle-app.netlify.app';
+const SITE = 'https://posora-app.netlify.app';
 export const LEGAL = {
   privacy: `${SITE}/privacy.html`,
   terms: `${SITE}/terms.html`,

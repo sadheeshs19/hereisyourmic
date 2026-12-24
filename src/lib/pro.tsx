@@ -9,7 +9,7 @@ import Purchases, { CustomerInfo, INTRO_ELIGIBILITY_STATUS, PurchasesPackage } f
 const RC_KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_IOS_KEY : undefined;
 const TEST_UNLOCK = process.env.EXPO_PUBLIC_TEST_UNLOCK === '1';
 export const ENTITLEMENT = 'pro';
-const K_TEST = 'poselle.testPro';
+const K_TEST = 'posora.testPro';
 
 export type Plan = { id: 'annual' | 'weekly'; title: string; price: string; period: string; trial?: string; pkg: PurchasesPackage };
 export type StoreState = 'loading' | 'ready' | 'unavailable';
@@ -103,7 +103,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       if (!ok) Alert.alert('Purchase is pending', 'Pro turns on as soon as the App Store confirms it.');
       return ok;
     } catch (e: any) {
-      if (!e?.userCancelled) Alert.alert('Purchase did not go through', e?.message ?? 'You were not charged by Poselle. Try again.');
+      if (!e?.userCancelled) Alert.alert('Purchase did not go through', e?.message ?? 'You were not charged by Posora. Try again.');
       return false;
     }
   }, []);
@@ -116,7 +116,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     try {
       const ok = hasPro(await Purchases.restorePurchases());
       setIsPro(ok);
-      Alert.alert(ok ? 'Poselle Pro is on' : 'No active subscription found', ok ? 'Every pose is unlocked.' : 'Sign in with the Apple Account that bought Poselle Pro, then restore again.');
+      Alert.alert(ok ? 'Posora Pro is on' : 'No active subscription found', ok ? 'Every pose is unlocked.' : 'Sign in with the Apple Account that bought Posora Pro, then restore again.');
       return ok;
     } catch (e: any) {
       Alert.alert('Restore did not finish', e?.message ?? 'Check your connection and try again.');

@@ -146,12 +146,12 @@ export default function CameraScreen() {
         <StatusBar style="light" />
         <IconButton name="close" label="Close camera" color="#fff" onPress={() => router.back()} style={{ alignSelf: 'flex-start', marginLeft: 8 }} />
         <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 12 }}>
-          <T k="title" color="#fff">Poselle draws the pose over your camera</T>
-          <T color={C.onFilm}>Photos stay on your phone. Poselle never uploads them.</T>
+          <T k="title" color="#fff">Posora draws the pose over your camera</T>
+          <T color={C.onFilm}>Photos stay on your phone. Posora never uploads them.</T>
         </View>
         <View style={{ paddingHorizontal: 24 }}>
           <Button tone="wax" label={perm.canAskAgain ? 'Continue' : 'Open iPhone Settings'} onPress={() => (perm.canAskAgain ? ask() : Linking.openSettings())} />
-          {!perm.canAskAgain && <T k="small" color={C.onFilm} style={{ textAlign: 'center', marginTop: 10 }}>Turn on Camera for Poselle, then come back.</T>}
+          {!perm.canAskAgain && <T k="small" color={C.onFilm} style={{ textAlign: 'center', marginTop: 10 }}>Turn on Camera for Posora, then come back.</T>}
         </View>
       </View>
     );
@@ -177,7 +177,7 @@ export default function CameraScreen() {
         {focused && (
           <CameraView ref={cam} style={StyleSheet.absoluteFill} facing={facing} mode="picture" flash={flash && facing === 'back' ? 'on' : 'off'}
             mirror={facing === 'front' && data.mirror} onCameraReady={() => setReady(true)}
-            onMountError={() => Alert.alert('The camera did not start', 'Close other apps that use the camera, then open Poselle again.')} />
+            onMountError={() => Alert.alert('The camera did not start', 'Close other apps that use the camera, then open Posora again.')} />
         )}
         {data.grid && (
           <View pointerEvents="none" style={StyleSheet.absoluteFill}>

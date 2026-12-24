@@ -48,7 +48,7 @@ export default function Paywall() {
         <View style={{ paddingHorizontal: 24, paddingTop: 22 }}>
           <T k="title" accessibilityRole="header">Get all {POSES.length} poses</T>
           <T color={C.mute} style={{ marginTop: 8 }}>
-            Your {FREE_COUNT} free poses stay free. Poselle Pro adds {PRO_COUNT} more: {CATEGORIES.map(c => `${SHOW.filter(p => p.cat === c.id).length} ${c.name.toLowerCase()}`).join(', ')}.
+            Your {FREE_COUNT} free poses stay free. Posora Pro adds {PRO_COUNT} more: {CATEGORIES.map(c => `${SHOW.filter(p => p.cat === c.id).length} ${c.name.toLowerCase()}`).join(', ')}.
           </T>
           <T color={C.mute} style={{ marginTop: 6 }}>The camera, timer, grid and saved poses never need Pro.</T>
 

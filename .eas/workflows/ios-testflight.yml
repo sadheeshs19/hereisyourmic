@@ -1,8 +1,8 @@
 # Runs on Expo's servers (EAS Workflows), not on GitHub Actions.
-# Manual start only: expo.dev > Poselle > Workflows, or `npx eas-cli@latest workflow:run ios-testflight.yml`.
+# Manual start only: expo.dev > Posora > Workflows, or `npx eas-cli@latest workflow:run ios-testflight.yml`.
 # Uploads to App Store Connect / TestFlight. It does not submit the app to App Review.
 # Works after the first `eas build` from your laptop has saved the signing credentials.
-name: Poselle iOS to TestFlight
+name: Posora iOS to TestFlight
 on:
   workflow_dispatch:
 jobs:

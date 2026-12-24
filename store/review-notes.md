@@ -4,11 +4,11 @@ Paste this into App Review Information > Notes when you decide to submit. Attach
 Fill in the two bracketed lines from your own test first. Do not send the notes with brackets in them.
 
 ---
-Poselle is a camera app that shows a pose outline over the live camera preview so a person can line up before taking a photo.
+Posora is a camera app that shows a pose outline over the live camera preview so a person can line up before taking a photo.
 
 1. Account: none. There is no sign-in, so no demo account is needed.
 2. What is free: the camera, timer, grid, saved poses and 12 poses (3 in each of 4 categories). They work without a purchase or an internet connection.
-3. What is paid: an auto-renewable subscription, Poselle Pro (com.snowpark.poselle.pro.yearly and com.snowpark.poselle.pro.weekly), unlocks the other 28 poses. Prices and trial text on the paywall are read live from StoreKit.
+3. What is paid: an auto-renewable subscription, Posora Pro (com.snowpark.posora.pro.yearly and com.snowpark.posora.pro.weekly), unlocks the other 28 poses. Prices and trial text on the paywall are read live from StoreKit.
 4. How to reach the paywall: Poses > scroll down > "Unlock 28 more poses". Or open any pose with a lock. Restore, Terms, Privacy and Close are on the paywall.
 5. Camera permission: used for the live preview and to take the photo.
 6. Photos permission: add-only, asked when the user taps "Save to Photos".
@@ -26,7 +26,7 @@ To test: open the app > Find my poses > answer 4 questions > Open my poses > "We
 
 Record on a real iPhone with the TestFlight build, after deleting any older copy. One take, 2 to 3 minutes, no cuts. Turn on Do Not Disturb.
 
-1. Home Screen, tap the Poselle icon.
+1. Home Screen, tap the Posora icon.
 2. Welcome screen, tap Find my poses, answer all 4 questions, show the six picks, tap Open my poses.
 3. Scroll the library. Tap Selfie, Full body, Sitting and Mirror.
 4. Open a free pose, read the steps, tap Save. The pencil ring appears.
@@ -35,7 +35,7 @@ Record on a real iPhone with the TestFlight build, after deleting any older copy
 7. Set 3 seconds, press the shutter, let the countdown finish.
 8. Photo screen: tap Save to Photos, show the iOS prompt, allow it, wait for "Saved to Photos".
 9. Open the Photos app and show the picture without the outline.
-10. Back in Poselle, open the Saved tab.
+10. Back in Posora, open the Saved tab.
 11. Open a locked pose, tap Unlock. Hold on the paywall for 5 seconds so prices, trial and renewal text are readable.
 12. Open Terms and Privacy, and close each one.
 13. Buy the yearly plan with a sandbox account. Show the Apple sheet and the pose unlocking. Use the new pose in the camera.
@@ -51,4 +51,4 @@ Record on a real iPhone with the TestFlight build, after deleting any older copy
 
 ## Known review risk: Guideline 4.3 (spam)
 
-At least ten pose guide camera apps came up in one US search, and your account has published several apps in a short time. Point to what is Poselle's own: 40 original outlines, posing steps for each, a drag and pinch overlay, and no upload of photos.
+At least ten pose guide camera apps came up in one US search, and your account has published several apps in a short time. Point to what is Posora's own: 40 original outlines, posing steps for each, a drag and pinch overlay, and no upload of photos.

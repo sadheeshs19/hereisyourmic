@@ -38,9 +38,9 @@ export default function Settings() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: inset.bottom + 32 }}>
         <T k="title" accessibilityRole="header" style={{ marginBottom: 14 }}>Settings</T>
         {isPro ? (
-          <Item label="Manage subscription" note="Poselle Pro is on" onPress={() => Linking.openURL(LEGAL.manage)} />
+          <Item label="Manage subscription" note="Posora Pro is on" onPress={() => Linking.openURL(LEGAL.manage)} />
         ) : (
-          <Item label="Get Poselle Pro" note={`Unlock ${PRO_COUNT} more poses`} onPress={() => router.push('/paywall')} />
+          <Item label="Get Posora Pro" note={`Unlock ${PRO_COUNT} more poses`} onPress={() => router.push('/paywall')} />
         )}
         <Item label="Restore purchase" onPress={restore} />
         <Item label="Save selfies as you see them" note="Turn off to save front camera photos unmirrored, so text in the photo reads normally.">
@@ -51,7 +51,7 @@ export default function Settings() {
         <Item label="Privacy policy" onPress={web(LEGAL.privacy)} />
         <Item label="Terms of use" onPress={web(LEGAL.terms)} />
         {testMode && <Item label="Test build: Pro"><Switch value={isPro} onValueChange={setTestPro} {...sw} /></Item>}
-        <T k="small" color={C.mute} style={{ marginTop: 20 }}>Poselle {Constants.expoConfig?.version}</T>
+        <T k="small" color={C.mute} style={{ marginTop: 20 }}>Posora {Constants.expoConfig?.version}</T>
       </ScrollView>
     </View>
   );

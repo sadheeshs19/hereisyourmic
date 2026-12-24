@@ -23,10 +23,10 @@ export default function Review() {
   const save = async () => {
     setState('saving');
     try {
-      const p = await MediaLibrary.requestPermissionsAsync(true); // add-only: Poselle never reads the library
+      const p = await MediaLibrary.requestPermissionsAsync(true); // add-only: Posora never reads the library
       if (!p.granted) {
         setState('idle');
-        Alert.alert('Poselle cannot save to Photos yet', 'Allow adding photos in iPhone Settings, or use Share instead.', [
+        Alert.alert('Posora cannot save to Photos yet', 'Allow adding photos in iPhone Settings, or use Share instead.', [
           { text: 'Not now', style: 'cancel' },
           { text: 'Open Settings', onPress: () => Linking.openSettings() },
         ]);

@@ -1,4 +1,4 @@
-# Poselle
+# Posora
 
 Pose guide camera for iPhone. Expo SDK 58, Expo Router, RevenueCat. (Branch name `posely-app` is the working title.)
 

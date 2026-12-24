@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Poselle",
-    "slug": "poselle",
+    "name": "Posora",
+    "slug": "posora",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "scheme": "poselle",
+    "scheme": "posora",
     "userInterfaceStyle": "light",
     "backgroundColor": "#E9E6F1",
     "platforms": ["ios", "web"],
     "ios": {
-      "bundleIdentifier": "com.snowpark.poselle",
+      "bundleIdentifier": "com.snowpark.posora",
       "supportsTablet": false,
       "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
@@ -18,14 +18,14 @@
       "expo-router",
       ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#E9E6F1" }],
       ["expo-camera", {
-        "cameraPermission": "Poselle uses the camera to show pose outlines over the live picture and to take your photo.",
-        "microphonePermission": "Poselle takes photos only. It does not record sound.",
+        "cameraPermission": "Posora uses the camera to show pose outlines over the live picture and to take your photo.",
+        "microphonePermission": "Posora takes photos only. It does not record sound.",
         "recordAudioAndroid": false,
         "barcodeScannerEnabled": false
       }],
       ["expo-media-library", {
-        "photosPermission": "Poselle only adds the photos you choose to save. It does not look through your library.",
-        "savePhotosPermission": "Poselle adds the photos you choose to save to your Photos.",
+        "photosPermission": "Posora only adds the photos you choose to save. It does not look through your library.",
+        "savePhotosPermission": "Posora adds the photos you choose to save to your Photos.",
         "isAccessMediaLocationEnabled": false
       }],
       "expo-sharing",

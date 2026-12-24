@@ -1,4 +1,4 @@
-"""Draws every Poselle outline from joint angles and writes src/data/outlines.json.
+"""Draws every Posora outline from joint angles and writes src/data/outlines.json.
 
 All artwork is original: a jointed croquis figure posed by numbers, no traced photos.
 Canvas is 300 x 400 (3:4), the same shape as the iPhone photo the camera takes.
