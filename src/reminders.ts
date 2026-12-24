@@ -1,12 +1,14 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-const LINES = [
-  'A few verses before you sleep?',
-  'Your verse for today is waiting.',
-  'Five quiet minutes with the Quran.',
-  'Pick up where you left off.',
-];
+// Reminders show on the lock screen, so they never mention gentle mode or anything she has written.
+const LINES = {
+  morning: ['A verse to begin the day.', 'Your morning verse is waiting.', 'Five quiet minutes with the Quran.'],
+  evening: ['A few verses before you sleep?', 'Pick up where you left off.', 'A quiet moment to end the day.'],
+};
+type Slot = keyof typeof LINES;
+// 1.0 used "daily-read" for its only reminder. It stays the main one, so updating never doubles up.
+const IDS = { main: 'daily-read', second: 'daily-second' };
 
 async function allowed() {
   const perm = await Notifications.getPermissionsAsync();
@@ -18,13 +20,15 @@ async function allowed() {
   return granted;
 }
 
-export async function scheduleDailyReminder(hour: number, minute: number): Promise<boolean> {
+export async function scheduleDailyReminder(hour: number, minute: number, which: keyof typeof IDS = 'main'): Promise<boolean> {
   try {
     if (!(await allowed())) return false;
-    await Notifications.cancelScheduledNotificationAsync('daily-read').catch(() => {});
+    const slot: Slot = hour < 15 ? 'morning' : 'evening';
+    const lines = LINES[slot];
+    await Notifications.cancelScheduledNotificationAsync(IDS[which]).catch(() => {});
     await Notifications.scheduleNotificationAsync({
-      identifier: 'daily-read',
-      content: { title: 'Ayelle', body: LINES[Math.floor(Math.random() * LINES.length)] },
+      identifier: IDS[which],
+      content: { title: 'Ayelle', body: lines[Math.floor(Math.random() * lines.length)] },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute, channelId: 'daily' },
     });
     return true;
@@ -33,9 +37,9 @@ export async function scheduleDailyReminder(hour: number, minute: number): Promi
   }
 }
 
-export async function cancelReminders() {
+export async function cancelReminder(which: keyof typeof IDS) {
   try {
-    await Notifications.cancelScheduledNotificationAsync('daily-read');
+    await Notifications.cancelScheduledNotificationAsync(IDS[which]);
   } catch {}
 }
 
@@ -44,14 +48,19 @@ export function timeLabel(hour: number, minute: number) {
   return `${h}:${`${minute}`.padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
 }
 
-// Sent the day before a free trial turns into a paid plan, as the paywall promises.
-export async function scheduleTrialReminder(trialDays: number) {
+// Sent the day before a free week turns into a paid plan, as the paywall promises.
+// Returns false when notifications are off, so the paywall never promises a reminder it can't send.
+export async function scheduleTrialReminder(trialDays: number): Promise<boolean> {
   try {
-    if (!(await allowed())) return;
+    if (!(await allowed())) return false;
     const when = new Date(Date.now() + Math.max(1, trialDays - 1) * 24 * 60 * 60 * 1000);
     await Notifications.scheduleNotificationAsync({
-      content: { title: 'Your Ayelle trial ends tomorrow', body: 'Keep Premium, or cancel any time in your store subscriptions before then.' },
+      identifier: 'trial-end',
+      content: { title: 'Your free week ends tomorrow', body: 'Keep Ayelle Premium, or cancel in your store subscriptions before it renews.' },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: 'daily' },
     });
-  } catch {}
+    return true;
+  } catch {
+    return false;
+  }
 }

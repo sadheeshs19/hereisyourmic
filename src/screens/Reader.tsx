@@ -85,7 +85,7 @@ export function VerseSheet({ target, onClose, openPaywall }: { target: { s: numb
                   style={({ pressed }) => [styles.row, { borderColor: t.line, opacity: pressed ? 0.7 : 1 }]}
                 >
                   <Text style={{ fontFamily: FONTS.medium, fontSize: 16, color: t.ink }}>{label as string}</Text>
-                  {label === 'Write a note' && !isPremium ? <Text style={{ fontFamily: FONTS.bold, fontSize: 11, color: t.accent }}>PREMIUM</Text> : null}
+                  {label === 'Write a note' && !isPremium ? <Text style={{ fontFamily: FONTS.bold, fontSize: 13, color: t.accent }}>Premium</Text> : null}
                 </Pressable>
               ))}
             </View>
@@ -105,7 +105,7 @@ export function ReadingOptions({ visible, onClose }: { visible: boolean; onClose
   const Toggle = ({ label, on, onPress, disabled }: { label: string; on: boolean; onPress: () => void; disabled?: boolean }) => (
     <Pressable disabled={disabled} onPress={() => (tap(), onPress())} style={[styles.row, { borderColor: t.line, opacity: disabled ? 0.4 : 1 }]}>
       <Text style={{ fontFamily: FONTS.medium, fontSize: 16, color: t.ink }}>{label}</Text>
-      <View style={[styles.switch, { backgroundColor: on ? t.accent : t.line }]}>
+      <View style={[styles.switch, { backgroundColor: on ? t.accent : t.faint }]}>
         <View style={[styles.knob, { alignSelf: on ? 'flex-end' : 'flex-start' }]} />
       </View>
     </Pressable>
@@ -178,7 +178,7 @@ export function Reader({ s, startAyah, onBack, openPaywall }: { s: number; start
         {st.daysOff ? (
           <View style={[styles.offNote, { backgroundColor: t.wash }]}>
             <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.soft, lineHeight: 19 }}>
-              Days off is on. Your streak is paused. Tap {'\u201C'}Aa{'\u201D'} to read the meanings only, if you prefer.
+              Gentle mode is on. Your streak is resting. Tap {'\u201C'}Aa{'\u201D'} to read the meanings only, if you prefer.
             </Text>
           </View>
         ) : null}
@@ -190,7 +190,7 @@ export function Reader({ s, startAyah, onBack, openPaywall }: { s: number; start
   const footer = useCallback(
     () => (
       <View style={{ paddingVertical: 28, alignItems: 'center' }}>
-        <Text style={{ fontFamily: FONTS.arabic, fontSize: 22, color: t.gold }}>{'\u06DE'}</Text>
+        <Text style={{ fontFamily: FONTS.arabic, fontSize: 22, color: t.goldInk }}>{'\u06DE'}</Text>
         <Text style={{ fontFamily: FONTS.body, color: t.faint, marginTop: 6 }}>{`End of ${info.tr}`}</Text>
       </View>
     ),

@@ -111,3 +111,128 @@ export const INTENTIONS = [
   { id: 'khatm', title: 'Finish the whole Quran', sub: 'With a plan that fits my life' },
   { id: 'comfort', title: 'Find comfort and calm', sub: 'Verses for how I feel' },
 ];
+
+// Duas in the words of the Quran itself. Every one is a verse, shown with its reference;
+// "who" says only what the verse says about who is speaking.
+export type Dua = { ref: Ref; who: string };
+export type DuaSet = { id: string; title: string; sub: string; free?: boolean; items: Dua[] };
+
+export const DUAS: DuaSet[] = [
+  {
+    id: 'women',
+    title: 'Prayers women made',
+    sub: 'In their own words, in the Quran',
+    free: true,
+    items: [
+      { ref: { s: 66, from: 11 }, who: 'The wife of Pharaoh' },
+      { ref: { s: 3, from: 35 }, who: 'The mother of Maryam' },
+      { ref: { s: 27, from: 44 }, who: 'The Queen of Sheba' },
+      { ref: { s: 7, from: 23 }, who: 'Adam and his wife, together' },
+    ],
+  },
+  {
+    id: 'heavy',
+    title: 'When it feels heavy',
+    sub: 'Musa, Yunus and Ayyub, asking for relief',
+    free: true,
+    items: [
+      { ref: { s: 20, from: 25, to: 28 }, who: 'Musa, before facing Pharaoh' },
+      { ref: { s: 21, from: 87 }, who: 'Yunus, in the darkness' },
+      { ref: { s: 21, from: 83 }, who: 'Ayyub, in hardship' },
+      { ref: { s: 28, from: 24 }, who: 'Musa, resting in the shade at Madyan' },
+    ],
+  },
+  {
+    id: 'family',
+    title: 'For home and children',
+    sub: 'For the people you love',
+    items: [
+      { ref: { s: 25, from: 74 }, who: 'The servants of the Most Merciful' },
+      { ref: { s: 14, from: 40 }, who: 'Ibrahim, for his descendants' },
+      { ref: { s: 3, from: 38 }, who: 'Zakariya, asking for a child' },
+      { ref: { s: 46, from: 15 }, who: 'One who reaches forty, giving thanks' },
+    ],
+  },
+  {
+    id: 'parents',
+    title: 'For your parents',
+    sub: 'For those who cared for you when you were small',
+    items: [
+      { ref: { s: 17, from: 24 }, who: 'Taught to every son and daughter' },
+      { ref: { s: 14, from: 41 }, who: 'Ibrahim, for his parents and the believers' },
+      { ref: { s: 71, from: 28 }, who: 'Nuh, for his parents and his household' },
+    ],
+  },
+  {
+    id: 'forgive',
+    title: 'Asking forgiveness',
+    sub: 'Turning back, as often as you need',
+    items: [
+      { ref: { s: 23, from: 118 }, who: 'Words to say' },
+      { ref: { s: 7, from: 23 }, who: 'Adam and his wife, together' },
+      { ref: { s: 3, from: 193 }, who: 'Those who reflect on creation' },
+      { ref: { s: 59, from: 10 }, who: 'Those who came after, for those before' },
+    ],
+  },
+  {
+    id: 'guidance',
+    title: 'Guidance and knowledge',
+    sub: 'Before a decision, an exam, a new start',
+    items: [
+      { ref: { s: 3, from: 8 }, who: 'Those firm in knowledge' },
+      { ref: { s: 18, from: 10 }, who: 'The young people of the cave' },
+      { ref: { s: 20, from: 114 }, who: 'Words to say' },
+      { ref: { s: 26, from: 83 }, who: 'Ibrahim' },
+    ],
+  },
+  {
+    id: 'trust',
+    title: 'Courage and trust',
+    sub: 'When you need steady ground',
+    items: [
+      { ref: { s: 3, from: 173 }, who: 'Believers who were told to be afraid' },
+      { ref: { s: 9, from: 129 }, who: 'Words to say' },
+      { ref: { s: 27, from: 19 }, who: 'Sulayman, giving thanks' },
+      { ref: { s: 2, from: 201 }, who: 'Those who ask for good in both worlds' },
+    ],
+  },
+];
+
+// One short dua for each morning and each evening, in this order.
+export const MORNING_DUAS: Dua[] = [
+  { ref: { s: 20, from: 25, to: 28 }, who: 'Musa' },
+  { ref: { s: 2, from: 201 }, who: 'Those who ask for good in both worlds' },
+  { ref: { s: 18, from: 10 }, who: 'The young people of the cave' },
+  { ref: { s: 27, from: 19 }, who: 'Sulayman' },
+  { ref: { s: 28, from: 24 }, who: 'Musa' },
+];
+export const EVENING_DUAS: Dua[] = [
+  { ref: { s: 23, from: 118 }, who: 'Words to say' },
+  { ref: { s: 3, from: 8 }, who: 'Those firm in knowledge' },
+  { ref: { s: 14, from: 41 }, who: 'Ibrahim' },
+  { ref: { s: 9, from: 129 }, who: 'Words to say' },
+  { ref: { s: 7, from: 23 }, who: 'Adam and his wife, together' },
+];
+
+export const MORNING_PROMPTS = [
+  'What would you like to carry from this verse into today?',
+  'What are you asking Allah for this morning?',
+  'Who will you be gentle with today?',
+  'What is one small good thing you intend today?',
+  'Which word in this verse stayed with you?',
+];
+export const EVENING_PROMPTS = [
+  'What are you grateful for tonight?',
+  'What can you put down before you sleep?',
+  'Where did you notice mercy today?',
+  'What would you like to say to Allah about today?',
+  'What did today teach you?',
+];
+
+export function dayIndex(day: string) {
+  return Math.floor(new Date(`${day}T12:00:00`).getTime() / 86400000);
+}
+export const pick = <T,>(list: T[], day: string) => list[dayIndex(day) % list.length];
+
+// Where the first plan begins. Comfort starts with Ad-Duhaa, short and kind.
+export const START_FOR: Record<string, number> = { daily: 1, meaning: 1, khatm: 1, comfort: 93 };

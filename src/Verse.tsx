@@ -40,16 +40,16 @@ export function Verse({ s, a, onPress, compact }: { s: number; a: number; onPres
         <View style={[styles.num, { borderColor: marked ? t.accent : t.line, backgroundColor: marked ? t.accent : 'transparent' }]}>
           <Text style={{ fontFamily: FONTS.bold, fontSize: 11, color: marked ? t.accentInk : t.soft }}>{a}</Text>
         </View>
-        {note ? <Text style={{ fontFamily: FONTS.medium, fontSize: 12, color: t.gold }}>{'\u270E'} note</Text> : null}
+        {note ? <Text style={{ fontFamily: FONTS.medium, fontSize: 12, color: t.goldInk }}>{'\u270E'} note</Text> : null}
       </View>
       {showAr ? (
         <Text style={{ fontFamily: FONTS.arabic, fontSize: st.arabicSize, lineHeight: st.arabicSize * 2.05, color: t.ink, textAlign: 'right', writingDirection: 'rtl' }}>
           {arabic(s, a)}
-          <Text style={{ color: t.gold }}>{` \uFD3F${arabicNumber(a)}\uFD3E`}</Text>
+          <Text style={{ color: t.goldInk }}>{` \uFD3F${arabicNumber(a)}\uFD3E`}</Text>
         </Text>
       ) : null}
       {showEn ? (
-        <Text style={{ fontFamily: FONTS.body, fontSize: 16, lineHeight: 25, color: showAr ? t.soft : t.ink, marginTop: showAr ? 8 : 0 }}>{english(s, a)}</Text>
+        <Text style={{ fontFamily: FONTS.verse, fontSize: 19, lineHeight: 28, color: showAr ? t.soft : t.ink, marginTop: showAr ? 8 : 0 }}>{english(s, a)}</Text>
       ) : null}
       {note ? (
         <View style={[styles.note, { backgroundColor: t.wash }]}>

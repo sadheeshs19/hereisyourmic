@@ -60,7 +60,7 @@ export function Library({ openReader }: { openReader: (s: number, a?: number) =>
             return (
               <Pressable onPress={() => (tap(), openReader(item.n))} style={({ pressed }) => [styles.row, { borderColor: t.line, opacity: pressed ? 0.7 : 1 }]}>
                 <View style={[styles.num, { borderColor: p >= 1 ? t.gold : t.line, backgroundColor: p >= 1 ? t.gold : 'transparent' }]}>
-                  <Text style={{ fontFamily: FONTS.bold, fontSize: 12, color: p >= 1 ? t.card : t.soft, transform: [{ rotate: '-45deg' }] }}>{item.n}</Text>
+                  <Text style={{ fontFamily: FONTS.bold, fontSize: 12, color: p >= 1 ? '#2C1529' : t.soft, transform: [{ rotate: '-45deg' }] }}>{item.n}</Text>
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: t.ink }}>{item.tr}</Text>
@@ -90,7 +90,7 @@ export function Library({ openReader }: { openReader: (s: number, a?: number) =>
                 {arabic(item.s, item.a)}
               </Text>
               {HAS_ENGLISH ? (
-                <Text numberOfLines={2} style={{ fontFamily: FONTS.body, fontSize: 14, color: t.soft, marginTop: 2 }}>{english(item.s, item.a)}</Text>
+                <Text numberOfLines={2} style={{ fontFamily: FONTS.verse, fontSize: 17, lineHeight: 24, color: t.soft, marginTop: 2 }}>{english(item.s, item.a)}</Text>
               ) : null}
             </Pressable>
           )}

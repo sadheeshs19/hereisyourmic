@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { createContext, useContext, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { FONTS, THEMES, type Theme } from './theme';
+import { CREAM, FONTS, THEMES, type Theme } from './theme';
 import { useStore } from './store';
 import { usePurchases } from './purchases';
 
@@ -26,7 +26,7 @@ type TProps = { children: ReactNode; style?: StyleProp<TextStyle>; numberOfLines
 export function Display({ children, style, numberOfLines }: TProps) {
   const t = useTheme();
   return (
-    <Text numberOfLines={numberOfLines} style={[{ fontFamily: FONTS.display, color: t.ink, fontSize: 34, letterSpacing: -0.3 }, style]}>
+    <Text numberOfLines={numberOfLines} style={[{ fontFamily: FONTS.display, color: t.ink, fontSize: 31, lineHeight: 38 }, style]}>
       {children}
     </Text>
   );
@@ -43,7 +43,7 @@ export function Body({ children, style, numberOfLines }: TProps) {
 
 export function Label({ children, style }: TProps) {
   const t = useTheme();
-  return <Text style={[{ fontFamily: FONTS.bold, color: t.faint, fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase' }, style]}>{children}</Text>;
+  return <Text style={[{ fontFamily: FONTS.bold, color: t.faint, fontSize: 13 }, style]}>{children}</Text>;
 }
 
 export function Button({
@@ -55,15 +55,18 @@ export function Button({
 }: {
   title: string;
   onPress: () => void;
-  kind?: 'primary' | 'ghost' | 'outline';
+  kind?: 'primary' | 'ghost' | 'outline' | 'cream';
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
 }) {
   const t = useTheme();
-  const bg = kind === 'primary' ? t.accent : 'transparent';
-  const fg = kind === 'primary' ? t.accentInk : t.ink;
+  // "cream" is the button that sits on the sky.
+  const bg = kind === 'primary' ? t.accent : kind === 'cream' ? CREAM : 'transparent';
+  const fg = kind === 'primary' ? t.accentInk : kind === 'cream' ? '#43183D' : t.ink;
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={() => {
         tap();
@@ -84,37 +87,41 @@ export function Choice({ title, sub, selected, onPress, right }: { title: string
   const t = useTheme();
   return (
     <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
       onPress={() => {
         tap();
         onPress();
       }}
       style={({ pressed }) => [
         styles.choice,
-        { backgroundColor: selected ? t.ink : t.card, borderColor: selected ? t.ink : t.line, opacity: pressed ? 0.9 : 1 },
+        { backgroundColor: selected ? t.accent : t.card, borderColor: selected ? t.accent : t.line, opacity: pressed ? 0.9 : 1 },
       ]}
     >
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: FONTS.medium, fontSize: 17, color: selected ? t.paper : t.ink }}>{title}</Text>
-        {sub ? <Text style={{ fontFamily: FONTS.body, fontSize: 13, marginTop: 2, color: selected ? t.paper : t.faint, opacity: 0.85 }}>{sub}</Text> : null}
+        <Text style={{ fontFamily: FONTS.medium, fontSize: 17, color: selected ? t.accentInk : t.ink }}>{title}</Text>
+        {sub ? <Text style={{ fontFamily: FONTS.body, fontSize: 13, marginTop: 2, color: selected ? t.accentInk : t.faint, }}>{sub}</Text> : null}
       </View>
-      {right ? <Text style={{ fontFamily: FONTS.bold, fontSize: 11, letterSpacing: 1, color: selected ? t.paper : t.accent }}>{right}</Text> : null}
+      {right ? <Text style={{ fontFamily: FONTS.bold, fontSize: 11, letterSpacing: 1, color: selected ? t.accentInk : t.accent }}>{right}</Text> : null}
     </Pressable>
   );
 }
 
-export function IconButton({ glyph, label, onPress, active }: { glyph: string; label: string; onPress: () => void; active?: boolean }) {
+export function Switch({ on, onPress, label }: { on: boolean; onPress: () => void; label: string }) {
   const t = useTheme();
   return (
     <Pressable
+      accessibilityRole="switch"
       accessibilityLabel={label}
+      accessibilityState={{ checked: on }}
+      hitSlop={8}
       onPress={() => {
         tap();
         onPress();
       }}
-      style={({ pressed }) => [styles.icon, { borderColor: active ? t.accent : t.line, backgroundColor: active ? t.accent : t.card, opacity: pressed ? 0.8 : 1 }]}
+      style={[styles.switch, { backgroundColor: on ? t.accent : t.dark ? '#5A3C55' : '#CDBDC0' }]}
     >
-      <Text style={{ fontSize: 20, color: active ? t.accentInk : t.ink }}>{glyph}</Text>
-      <Text style={{ fontFamily: FONTS.medium, fontSize: 11, color: active ? t.accentInk : t.soft, marginTop: 2 }}>{label}</Text>
+      <View style={[styles.knob, { alignSelf: on ? 'flex-end' : 'flex-start' }]} />
     </Pressable>
   );
 }
@@ -122,5 +129,6 @@ export function IconButton({ glyph, label, onPress, active }: { glyph: string; l
 const styles = StyleSheet.create({
   btn: { height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, borderWidth: 1 },
   choice: { flexDirection: 'row', alignItems: 'center', paddingVertical: 16, paddingHorizontal: 18, borderRadius: 16, borderWidth: 1, marginBottom: 10 },
-  icon: { width: 70, height: 62, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  switch: { width: 50, height: 30, borderRadius: 15, padding: 3, justifyContent: 'center' },
+  knob: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' },
 });

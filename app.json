@@ -2,11 +2,11 @@
   "expo": {
     "name": "Ayelle",
     "slug": "ayelle",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F7F1EC",
+    "backgroundColor": "#FBF6EE",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.snowpark.ayelle",
@@ -18,7 +18,7 @@
       "package": "com.snowpark.ayelle",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#8C3F66",
+        "backgroundColor": "#64274F",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -33,7 +33,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F1EC",
+          "backgroundColor": "#FBF6EE",
           "image": "./assets/splash-icon.png",
           "imageWidth": 160
         }
@@ -42,7 +42,7 @@
       [
         "expo-notifications",
         {
-          "color": "#8C3F66"
+          "color": "#64274F"
         }
       ]
     ],

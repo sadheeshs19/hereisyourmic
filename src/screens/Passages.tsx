@@ -15,13 +15,13 @@ function Passage({ r, note, onVerse, onOpen }: { r: Ref; note?: string; onVerse:
     <View style={{ marginTop: 26 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Pressable onPress={() => (tap(), onOpen(r.s, r.from))}>
-          <Text style={{ fontFamily: FONTS.bold, fontSize: 13, color: t.accent, letterSpacing: 0.5 }}>{`${refLabel(r)}  \u203A`}</Text>
+          <Text style={{ fontFamily: FONTS.bold, fontSize: 13, color: t.accent, }}>{`${refLabel(r)}  \u203A`}</Text>
         </Pressable>
         <Pressable onPress={() => (tap(), shareVerse(r.s, r.from, r.to))} hitSlop={10}>
           <Text style={{ fontFamily: FONTS.medium, fontSize: 13, color: t.faint }}>Share</Text>
         </Pressable>
       </View>
-      {note ? <Text style={{ fontFamily: FONTS.displayItalic, fontSize: 18, color: t.soft, marginTop: 4, lineHeight: 24 }}>{note}</Text> : null}
+      {note ? <Text style={{ fontFamily: FONTS.verseItalic, fontSize: 18, color: t.soft, marginTop: 4, lineHeight: 24 }}>{note}</Text> : null}
       {verses(r).map((v) => (
         <Verse key={`${v.s}:${v.a}`} s={v.s} a={v.a} compact onPress={() => onVerse(v.s, v.a)} />
       ))}
@@ -75,7 +75,7 @@ export function Passages({
         <Display style={{ marginTop: 6 }}>{journey ? journey.title : feeling?.label}</Display>
         {journey ? (
           <>
-            <Text style={{ fontFamily: FONTS.displayItalic, fontSize: 19, color: t.soft, marginTop: 2 }}>{journey.who}</Text>
+            <Text style={{ fontFamily: FONTS.verseItalic, fontSize: 19, color: t.soft, marginTop: 2 }}>{journey.who}</Text>
             <Body style={{ marginTop: 12 }}>{journey.intro}</Body>
           </>
         ) : (

@@ -2,19 +2,20 @@ import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'r
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { JOURNEYS } from '../data/content';
 import { ARABIC_SOURCE, HAS_ENGLISH, TOTAL_VERSES, TRANSLATION_NAME } from '../data/quran';
-import { usePurchases } from '../purchases';
-import { cancelReminders, scheduleDailyReminder, timeLabel } from '../reminders';
+import { RESTORE_MESSAGE, usePurchases } from '../purchases';
+import { cancelReminder, scheduleDailyReminder, timeLabel } from '../reminders';
 import { useStore } from '../store';
+import { Star } from '../art';
 import { FONTS, THEMES } from '../theme';
 import { Body, Display, Label, tap, useTheme } from '../ui';
 
 const GOALS = [5, 10, 20, 40];
-const HOURS = [6, 9, 13, 18, 20, 22];
+const HOURS = [5, 6, 7, 8, 9, 13, 19, 20, 21, 22];
 
 export const PRIVACY_URL = 'https://ayelle-quran.netlify.app/#privacy';
 export const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
-export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => void; openCredits: () => void }) {
+export function Me({ openPaywall, openCredits, openGentle }: { openGentle: () => void; openPaywall: (r?: string) => void; openCredits: () => void }) {
   const t = useTheme();
   const inset = useSafeAreaInsets();
   const { s, update, reset } = useStore();
@@ -38,7 +39,7 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
         ].map(([n, l]) => (
           <View key={l} style={[styles.stat, { backgroundColor: t.card, borderColor: t.line }]}>
             <Text style={{ fontFamily: FONTS.bold, fontSize: 24, color: t.ink }}>{n}</Text>
-            <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: t.faint, textAlign: 'center' }}>{l}</Text>
+            <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.faint, textAlign: 'center' }}>{l}</Text>
           </View>
         ))}
       </View>
@@ -46,7 +47,7 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
       {!isPremium ? (
         <Pressable onPress={() => (tap(), openPaywall())} style={[styles.promo, { backgroundColor: t.accent }]}>
           <Text style={{ fontFamily: FONTS.display, fontSize: 24, color: t.accentInk }}>Ayelle Premium</Text>
-          <Text style={{ fontFamily: FONTS.body, fontSize: 14, color: t.accentInk, opacity: 0.9, marginTop: 2 }}>All journeys, every feeling, your khatm plan, notes and themes.</Text>
+          <Text style={{ fontFamily: FONTS.body, fontSize: 14, color: t.accentInk, opacity: 0.9, marginTop: 2 }}>Both daily moments, a full journal, every dua and journey, and your khatm plan.</Text>
         </Pressable>
       ) : null}
 
@@ -65,8 +66,9 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
         value={s.reminderOn ? timeLabel(s.reminderHour, s.reminderMinute) : 'Off'}
         onPress={async () => {
           if (s.reminderOn) {
-            await cancelReminders();
-            update({ reminderOn: false });
+            await cancelReminder('main');
+            await cancelReminder('second');
+            update({ reminderOn: false, secondOn: false });
           } else {
             const ok = await scheduleDailyReminder(s.reminderHour, s.reminderMinute);
             update({ reminderOn: ok });
@@ -92,6 +94,23 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
         </View>
       ) : null}
 
+      {s.reminderOn ? (
+        <Row
+          label="Second reminder"
+          value={s.secondOn ? timeLabel(s.secondHour, 0) : 'Off'}
+          onPress={async () => {
+            if (s.secondOn) {
+              await cancelReminder('second');
+              update({ secondOn: false });
+            } else {
+              const h = s.reminderHour < 15 ? 21 : 7;
+              update({ secondOn: await scheduleDailyReminder(h, 0, 'second'), secondHour: h });
+            }
+          }}
+        />
+      ) : null}
+      <Row label="Gentle mode" value={s.daysOff ? 'On' : 'Off'} onPress={openGentle} />
+
       <Label style={styles.section}>Colour</Label>
       <View style={styles.pills}>
         {THEMES.map((th) => {
@@ -105,7 +124,7 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
             >
               <View style={[styles.swatch, { backgroundColor: th.accent }]} />
               <Text style={{ fontFamily: FONTS.bold, fontSize: 13, color: th.ink }}>{th.name}</Text>
-              {locked ? <Text style={{ fontSize: 10, color: th.faint }}>{'\u2726'}</Text> : null}
+              {locked ? <Star size={9} color={th.gold} /> : null}
             </Pressable>
           );
         })}
@@ -115,8 +134,8 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
       <Row
         label="Restore purchase"
         onPress={async () => {
-          const ok = await restore();
-          Alert.alert(ok ? 'Premium restored' : 'Nothing to restore', ok ? 'Welcome back.' : 'We could not find an active subscription for this account.');
+          const [a, b] = RESTORE_MESSAGE[await restore()];
+          Alert.alert(a, b);
         }}
       />
       <Row label="Sources and credits" onPress={openCredits} />
@@ -125,14 +144,14 @@ export function Me({ openPaywall, openCredits }: { openPaywall: (r?: string) => 
       <Row
         label="Erase my reading data"
         onPress={() =>
-          Alert.alert('Erase everything?', 'Your streak, bookmarks, notes and progress on this phone will be deleted.', [
+          Alert.alert('Erase everything?', 'Your streak, bookmarks, notes, journal, gentle dates and progress on this phone will be deleted.', [
             { text: 'Cancel', style: 'cancel' },
             { text: 'Erase', style: 'destructive', onPress: reset },
           ])
         }
       />
       <Body style={{ fontSize: 13, marginTop: 18, color: t.faint }}>
-        {`Arabic text: ${ARABIC_SOURCE.source.split(' - ')[0]}. ${HAS_ENGLISH ? `English: ${TRANSLATION_NAME}.` : ''} Your reading stays on this phone.`}
+        {`Arabic text: ${ARABIC_SOURCE.source.split(' - ')[0]}. ${HAS_ENGLISH ? `English: ${TRANSLATION_NAME}.` : ''} Your reading, journal and gentle dates stay on this phone.`}
       </Body>
     </ScrollView>
   );
@@ -166,7 +185,11 @@ export function Credits({ onBack }: { onBack: () => void }) {
       <Text style={[styles.h, { color: t.ink }]}>Arabic font</Text>
       <Body>Amiri Quran by Khaled Hosny, under the SIL Open Font License.</Body>
       <Text style={[styles.h, { color: t.ink }]}>Journeys and notes</Text>
-      <Body>The short introductions to each journey are plain summaries of what the verses describe. They are not tafsir. For rulings, please follow your own scholars.</Body>
+      <Body>The short introductions to each journey are plain summaries of what the verses describe. They are not tafsir. The morning and evening moments are a reading routine, not a form of worship we prescribe. For rulings, please follow your own scholars.</Body>
+      <Text style={[styles.h, { color: t.ink }]}>Duas</Text>
+      <Body>Every dua in Ayelle is a verse of the Quran, shown whole with its reference.</Body>
+      <Text style={[styles.h, { color: t.ink }]}>Other fonts</Text>
+      <Body>Marcellus by Brian J. Bonislawsky, EB Garamond by Georg Duffner and Octavio Pardo, and Figtree by Erik Kennedy, under the SIL Open Font License.</Body>
     </ScrollView>
   );
 }
@@ -177,7 +200,7 @@ const styles = StyleSheet.create({
   promo: { borderRadius: 22, padding: 18, marginTop: 16 },
   section: { marginTop: 26, marginBottom: 8 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
+  pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth },
   theme: { width: '48%', flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 2, borderRadius: 16, padding: 12 },
   swatch: { width: 18, height: 18, borderRadius: 9 },

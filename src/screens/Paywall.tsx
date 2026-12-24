@@ -1,167 +1,193 @@
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { PRIVACY_URL, TERMS_URL } from './Me';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { usePurchases, type Plan } from '../purchases';
+import { Icon, Star, type IconName } from '../art';
+import { RESTORE_MESSAGE, usePurchases, yearlySaving, type Plan, type PlanId } from '../purchases';
 import { scheduleTrialReminder } from '../reminders';
-import { FONTS } from '../theme';
-import { Body, Button, Label, tap, useTheme } from '../ui';
+import { CREAM, FONTS, SKY_GOLD } from '../theme';
+import { Button, tap, useTheme } from '../ui';
+import { PRIVACY_URL, TERMS_URL } from './Me';
 
-const PERKS = [
-  ['Women of the Quran', 'Maryam, the mother of Musa, the Queen of Sheba and more, in their own verses'],
-  ['Verses for every feeling', 'Anxious, sad, lonely, grateful: the right verses when you need them'],
-  ['Your khatm plan', 'Finish the Quran in 30 days, a season or a year, at your pace'],
-  ['Notes on any verse', 'Keep what a verse means to you, right beside it'],
-  ['Every colour', 'Night, Sage and Rose themes'],
+const PERKS: [IconName, string, string][] = [
+  ['moon', 'Morning and evening', 'Both quiet moments, every day. Free includes one a day'],
+  ['journal', 'A journal with no end', 'Keep every reflection, and a note beside any verse'],
+  ['leaf', 'A rhythm that follows yours', 'A quiet heads-up when gentle days may be near'],
+  ['explore', 'Every journey, dua and feeling', 'The women of the Quran, and verses for how you feel'],
+  ['read', 'Your khatm plan', 'The whole Quran in a month, a season or a year'],
 ];
+const INK = '#2C1529';
 
 export function Paywall({ onClose, reason }: { onClose: () => void; reason?: string }) {
   const t = useTheme();
   const inset = useSafeAreaInsets();
-  const { plans, buy, restore, configured } = usePurchases();
-  const [pick, setPick] = useState<Plan['id']>('yearly');
+  const { plans, plansState, reloadPlans, buy, restore, testBuild } = usePurchases();
+  const [pick, setPick] = useState<PlanId>('yearly');
   const [busy, setBusy] = useState(false);
-  const closeOpacity = useRef(new Animated.Value(0)).current;
 
+  // Opened before the store answered, or while offline: ask again.
   useEffect(() => {
-    Animated.timing(closeOpacity, { toValue: 1, duration: 400, delay: 2500, useNativeDriver: true }).start();
-  }, [closeOpacity]);
+    if (plansState === 'error') reloadPlans();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const plan = plans.find((p) => p.id === pick) ?? plans[0];
-  const trial = plan.trialDays > 0;
+  const saving = yearlySaving(plans);
+  const anyFree = plans.some((p) => p.trialDays > 0);
 
-  const go = async () => {
+  const go = async (p: Plan) => {
     setBusy(true);
-    const ok = await buy(plan);
+    const r = await buy(p);
     setBusy(false);
-    if (ok) {
-      if (plan.trialDays > 0) scheduleTrialReminder(plan.trialDays);
+    if (r === 'ok') {
+      if (p.trialDays > 0) scheduleTrialReminder(p.trialDays);
       onClose();
-    }
+    } else if (r === 'pending') Alert.alert('Waiting for approval', 'Premium will open as soon as the purchase is approved.');
+    else if (r === 'failed') Alert.alert('That didn\u2019t go through', 'You haven\u2019t been charged by Ayelle. Please check your connection and try again.');
   };
+  const free = (p: Plan) => (p.trialDays === 7 ? 'First week free' : `First ${p.trialDays} days free`);
 
   return (
-    <View style={[styles.wrap, { backgroundColor: t.paper, paddingTop: inset.top + 8, paddingBottom: inset.bottom + 14 }]}>
-      <Animated.View style={{ opacity: closeOpacity, alignSelf: 'flex-end' }}>
-        <Pressable accessibilityLabel="Close" hitSlop={16} onPress={onClose} style={styles.close}>
-          <Text style={{ fontSize: 20, color: t.faint }}>{'\u2715'}</Text>
+    <LinearGradient colors={t.sky.night} locations={[0, 0.6, 1]} style={{ flex: 1, paddingTop: inset.top + 6 }}>
+      <View style={styles.top}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" hitSlop={12} onPress={onClose} style={styles.x}>
+          <Icon name="close" size={22} color={CREAM} />
         </Pressable>
-      </Animated.View>
+        <Pressable
+          accessibilityRole="button"
+          hitSlop={12}
+          onPress={async () => {
+            const r = await restore();
+            const [a, b] = RESTORE_MESSAGE[r];
+            Alert.alert(a, b);
+            if (r === 'ok') onClose();
+          }}
+          style={{ minHeight: 44, justifyContent: 'center' }}
+        >
+          <Text style={{ fontFamily: FONTS.medium, fontSize: 15, color: CREAM }}>Restore purchase</Text>
+        </Pressable>
+      </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
-        <Label style={{ color: t.accent }}>Ayelle Premium</Label>
-        <Text style={{ fontFamily: FONTS.display, fontSize: 36, lineHeight: 40, color: t.ink, marginTop: 8, letterSpacing: -0.8 }}>
-          {reason ?? 'Grow closer to the Quran, every day'}
-        </Text>
-        <Body style={{ marginTop: 8 }}>Reading the whole Quran is always free. Premium adds the guidance around it.</Body>
-
-        <View style={{ marginTop: 20 }}>
-          {PERKS.map(([a, b]) => (
-            <View key={a} style={styles.perk}>
-              <Text style={{ fontSize: 16, color: t.accent, width: 26 }}>{'\u2726'}</Text>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: 18 }}>
+        <Text accessibilityRole="header" style={styles.title}>{reason ?? 'Make room for the Quran, morning and evening'}</Text>
+        <Text style={styles.lead}>The whole Quran is free, always. Premium is everything around it.</Text>
+        <View style={{ marginTop: 18, gap: 13 }}>
+          {PERKS.map(([icon, a, b]) => (
+            <View key={a} style={{ flexDirection: 'row', gap: 14 }}>
+              <Icon name={icon} size={24} color={SKY_GOLD} />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: FONTS.bold, color: t.ink, fontSize: 15 }}>{a}</Text>
-                <Text style={{ fontFamily: FONTS.body, color: t.soft, fontSize: 13, marginTop: 1 }}>{b}</Text>
+                <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: CREAM }}>{a}</Text>
+                <Text style={{ fontFamily: FONTS.body, fontSize: 14, lineHeight: 19, color: CREAM, opacity: 0.85, marginTop: 1 }}>{b}</Text>
               </View>
             </View>
           ))}
         </View>
-
-        <View style={{ marginTop: 16 }}>
-          {plans.map((p) => {
-            const on = p.id === pick;
-            return (
-              <Pressable
-                key={p.id}
-                onPress={() => {
-                  tap();
-                  setPick(p.id);
-                }}
-                style={[styles.plan, { borderColor: on ? t.accent : t.line, backgroundColor: t.card, borderWidth: on ? 2 : 1 }]}
-              >
-                <View style={[styles.radio, { borderColor: on ? t.accent : t.faint }]}>{on ? <View style={[styles.dot, { backgroundColor: t.accent }]} /> : null}</View>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: t.ink }}>{p.title}</Text>
-                  <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.soft, marginTop: 2 }}>
-                    {p.trialDays > 0 ? `${p.trialDays} days free, then ${p.price}` : p.price}
-                  </Text>
-                </View>
-                {p.id === 'yearly' && p.perWeek ? (
-                  <View style={[styles.badge, { backgroundColor: t.accent }]}>
-                    <Text style={{ fontFamily: FONTS.bold, fontSize: 11, color: t.accentInk }}>{p.perWeek}</Text>
-                  </View>
-                ) : null}
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {trial ? (
-          <View style={[styles.timeline, { borderColor: t.line }]}>
-            {[
-              ['Today', 'Everything in Premium, free'],
-              [`Day ${Math.max(1, plan.trialDays - 1)}`, 'We remind you before the trial ends'],
-              [`Day ${plan.trialDays}`, `Your plan starts. Cancel any time before.`],
-            ].map(([d, txt], i) => (
-              <View key={d} style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: i < 2 ? 12 : 0 }}>
-                <View style={[styles.tdot, { backgroundColor: i === 0 ? t.accent : t.line }]} />
-                <Text style={{ fontFamily: FONTS.bold, color: t.ink, width: 64 }}>{d}</Text>
-                <Text style={{ fontFamily: FONTS.body, color: t.soft, flex: 1 }}>{txt}</Text>
-              </View>
-            ))}
-          </View>
-        ) : null}
-
-        {!configured ? (
-          <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: t.faint, marginTop: 14, textAlign: 'center' }}>
-            Test build: no store is connected, so the button unlocks Premium on this phone only and nothing is charged.
-          </Text>
-        ) : null}
       </ScrollView>
 
-      {busy ? (
-        <View style={{ height: 56, justifyContent: 'center' }}>
-          <ActivityIndicator color={t.accent} />
-        </View>
-      ) : (
-        <Button title={trial ? 'Start my free trial' : 'Continue'} onPress={go} />
-      )}
-      <View style={styles.foot}>
-        <Pressable
-          onPress={async () => {
-            const ok = await restore();
-            if (ok) onClose();
-            else Alert.alert('Nothing to restore', 'We could not find an active subscription for this account.');
-          }}
-        >
-          <Text style={{ fontFamily: FONTS.medium, color: t.soft, fontSize: 13 }}>Restore purchase</Text>
-        </Pressable>
-        <Text style={{ fontFamily: FONTS.body, color: t.faint, fontSize: 13 }}>{trial ? 'No payment now' : 'Cancel any time'}</Text>
-      </View>
-      <View style={[styles.foot, { justifyContent: 'center', gap: 18, marginTop: 8 }]}>
-        <Pressable onPress={() => Linking.openURL(TERMS_URL)}>
-          <Text style={{ fontFamily: FONTS.body, color: t.faint, fontSize: 12 }}>Terms of use</Text>
-        </Pressable>
-        {PRIVACY_URL ? (
-          <Pressable onPress={() => Linking.openURL(PRIVACY_URL)}>
-            <Text style={{ fontFamily: FONTS.body, color: t.faint, fontSize: 12 }}>Privacy policy</Text>
+      <View style={[styles.sheet, { paddingBottom: inset.bottom + 8 }]}>
+        {plansState === 'loading' ? (
+          <View style={styles.wait}>
+            <ActivityIndicator color="#64274F" />
+            <Text style={styles.waitText}>Getting prices from the store</Text>
+          </View>
+        ) : !plan ? (
+          <View style={styles.wait}>
+            <Text style={styles.waitText}>We couldn{'\u2019'}t load prices from the store. The free parts of Ayelle work as usual.</Text>
+            <Button title="Try again" kind="outline" onPress={reloadPlans} style={styles.retry} />
+          </View>
+        ) : (
+          <>
+            <View accessibilityRole="radiogroup" style={{ gap: 8 }}>
+              {plans.map((p) => {
+                const on = p.id === plan.id;
+                const sub = [p.trialDays > 0 ? free(p) : '', p.perMonth ? `about ${p.perMonth} a month` : ''].filter(Boolean).join(', ') || (anyFree ? 'No free week' : 'Billed every week');
+                return (
+                  <Pressable
+                    key={p.id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    accessibilityLabel={`${p.title}, ${p.price} a ${p.period}. ${sub}`}
+                    onPress={() => {
+                      tap();
+                      setPick(p.id);
+                    }}
+                    style={[styles.plan, { borderColor: on ? '#64274F' : '#DCCDBB', backgroundColor: on ? '#FFFDF9' : 'transparent', borderWidth: on ? 2 : 1, padding: on ? 12 : 13 }]}
+                  >
+                    <View style={[styles.radio, { borderColor: on ? '#64274F' : '#9A8693', backgroundColor: on ? '#64274F' : 'transparent' }]}>{on ? <Icon name="check" size={13} color={CREAM} /> : null}</View>
+                    <View style={{ flex: 1 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: INK }}>{p.title}</Text>
+                        {p.id === 'yearly' && saving >= 10 ? (
+                          <View style={styles.badge}>
+                            <Star size={8} color="#2C1529" />
+                            <Text style={{ fontFamily: FONTS.bold, fontSize: 12, color: INK }}>{`Save ${saving}%`}</Text>
+                          </View>
+                        ) : null}
+                      </View>
+                      <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: '#5F475B', marginTop: 1 }}>{sub}</Text>
+                    </View>
+                    <View style={{ alignItems: 'flex-end' }}>
+                      <Text style={{ fontFamily: FONTS.bold, fontSize: 18, color: INK }}>{p.price}</Text>
+                      <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: '#5F475B' }}>{`a ${p.period}`}</Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <View style={{ marginTop: 12 }}>
+              {busy ? (
+                <View style={{ height: 56, justifyContent: 'center' }}>
+                  <ActivityIndicator color="#64274F" />
+                </View>
+              ) : (
+                <Pressable accessibilityRole="button" onPress={() => (tap(), go(plan))} style={({ pressed }) => [styles.cta, { opacity: pressed ? 0.88 : 1 }]}>
+                  <Text style={{ fontFamily: FONTS.bold, fontSize: 17, color: CREAM }}>{plan.trialDays === 7 ? 'Start my free week' : plan.trialDays > 0 ? 'Start my free trial' : `Subscribe for ${plan.price} a ${plan.period}`}</Text>
+                </Pressable>
+              )}
+            </View>
+            <Text style={styles.terms}>
+              {plan.trialDays > 0
+                ? `Free for ${plan.trialDays} days, then ${plan.price} a ${plan.period}. Renews automatically until you cancel in your store settings, at least a day before it renews.`
+                : `${plan.price} is charged today, then every ${plan.period} until you cancel in your store settings, at least a day before it renews.`}
+            </Text>
+            {testBuild ? (
+              <Text testID="test-note" style={[styles.terms, { fontFamily: FONTS.bold }]}>
+                Test build: no store is connected, so nothing is charged.
+              </Text>
+            ) : null}
+          </>
+        )}
+        <View style={styles.links}>
+          <Pressable accessibilityRole="button" onPress={onClose} style={styles.link}>
+            <Text style={[styles.linkText, { fontFamily: FONTS.bold }]}>Continue with free</Text>
           </Pressable>
-        ) : null}
+          <Pressable accessibilityRole="link" onPress={() => Linking.openURL(TERMS_URL)} style={styles.link}>
+            <Text style={styles.linkText}>Terms</Text>
+          </Pressable>
+          <Pressable accessibilityRole="link" onPress={() => Linking.openURL(PRIVACY_URL)} style={styles.link}>
+            <Text style={styles.linkText}>Privacy</Text>
+          </Pressable>
+        </View>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, paddingHorizontal: 22 },
-  close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  perk: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 12 },
-  plan: { flexDirection: 'row', alignItems: 'center', padding: 16, borderRadius: 18, marginBottom: 10 },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, marginRight: 14, alignItems: 'center', justifyContent: 'center' },
-  dot: { width: 10, height: 10, borderRadius: 5 },
-  badge: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
-  timeline: { borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 6 },
-  tdot: { width: 10, height: 10, borderRadius: 5, marginTop: 5, marginRight: 10 },
-  foot: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, paddingHorizontal: 4 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingLeft: 12, paddingRight: 22 },
+  x: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: FONTS.display, fontSize: 30, lineHeight: 37, color: CREAM, marginTop: 8 },
+  lead: { fontFamily: FONTS.verseItalic, fontSize: 18, lineHeight: 25, color: CREAM, marginTop: 8 },
+  sheet: { backgroundColor: '#FBF6EE', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 18, paddingTop: 18 },
+  plan: { flexDirection: 'row', alignItems: 'center', borderRadius: 18 },
+  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, marginRight: 12, alignItems: 'center', justifyContent: 'center' },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EBCB92', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
+  cta: { minHeight: 56, borderRadius: 18, backgroundColor: '#64274F', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  terms: { fontFamily: FONTS.body, fontSize: 13, lineHeight: 18, color: '#5F475B', textAlign: 'center', marginTop: 10 },
+  links: { flexDirection: 'row', justifyContent: 'center', gap: 22, marginTop: 2 },
+  link: { minHeight: 44, justifyContent: 'center' },
+  linkText: { fontFamily: FONTS.medium, fontSize: 14, color: '#5F475B' },
+  wait: { minHeight: 180, alignItems: 'center', justifyContent: 'center', gap: 14, paddingHorizontal: 12 },
+  waitText: { fontFamily: FONTS.body, fontSize: 15, lineHeight: 22, color: '#5F475B', textAlign: 'center' },
+  retry: { borderColor: '#DCCDBB', alignSelf: 'stretch' },
 });

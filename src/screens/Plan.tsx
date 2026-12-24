@@ -22,10 +22,10 @@ export function Plan({ onBack }: { onBack: () => void }) {
     <View style={{ flex: 1, backgroundColor: t.paper }}>
       <TopBar title="Khatm plan" onBack={onBack} />
       <View style={{ flex: 1, padding: 22, paddingBottom: inset.bottom + 16 }}>
-        <Label style={{ color: t.gold }}>Finish the Quran</Label>
+        <Label style={{ color: t.goldInk }}>Finish the Quran</Label>
         <Display style={{ marginTop: 6 }}>How long would you like to take?</Display>
         <Body style={{ marginTop: 6, marginBottom: 18 }}>
-          {s.read.length ? `You have ${left.toLocaleString()} verses left. ` : ''}Days off don{'\u2019'}t count against you: the plan spreads what{'\u2019'}s left over the days remaining.
+          {s.read.length ? `You have ${left.toLocaleString()} verses left. ` : ''}Gentle days don{'\u2019'}t count against you: the plan spreads what{'\u2019'}s left over the days remaining.
         </Body>
         {OPTIONS.map((o) => (
           <Choice key={o.days} title={o.title} sub={o.sub} selected={s.plan?.days === o.days} onPress={() => update({ plan: { days: o.days, start: dayKey() } })} />
