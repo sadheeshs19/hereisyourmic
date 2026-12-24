@@ -39,6 +39,6 @@ struct Shelf: View {
       box(.systemMedium, 338, 158)
       box(.systemLarge, 338, 354)
     }
-    .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(red: 0.27, green: 0.33, blue: 0.5))
+    .scaleEffect(0.72).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(red: 0.27, green: 0.33, blue: 0.5))
   }
 }

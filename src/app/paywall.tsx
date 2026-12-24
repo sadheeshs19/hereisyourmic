@@ -53,7 +53,7 @@ export default function Paywall() {
         <T style={{ marginTop: 8, marginBottom: 18 }}>Your pad, notes, lists, widget, daily question and one game a week stay free. Your partner can see and play everything you start, without paying.</T>
         <View style={{ flexDirection: 'row', gap: 8, marginBottom: 18 }}>
           {THEMES.filter((x) => x.premium).map((x) => (
-            <View key={x.id} style={{ flex: 1, backgroundColor: x.desk, borderRadius: 12, padding: 8 }}><PadSheet small theme={x}><Text allowFontScaling={false} style={{ fontFamily: 'Gaegu_700Bold', fontSize: 20, lineHeight: ROW, textAlign: 'center', color: x.mine }}>us<Text style={{ color: x.theirs }}>two</Text></Text></PadSheet></View>
+            <View key={x.id} style={{ flex: 1, backgroundColor: x.desk, borderRadius: 12, padding: 8 }}><PadSheet small theme={x}><Text allowFontScaling={false} style={{ fontFamily: 'Gaegu_700Bold', fontSize: 20, lineHeight: ROW, textAlign: 'center', color: x.mine }}>me <Text style={{ color: x.theirs }}>you</Text></Text></PadSheet></View>
           ))}
         </View>
         {PERKS.map(([a, b]) => (

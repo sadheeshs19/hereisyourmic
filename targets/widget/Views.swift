@@ -9,6 +9,11 @@ struct PadEntry: TimelineEntry {
   var lock = "note"
 }
 
+/// A clock time rather than "5 minutes ago", so it stays true however long iOS waits to redraw.
+func stamp(_ d: Date) -> String {
+  Calendar.current.isDateInToday(d) ? d.formatted(date: .omitted, time: .shortened) : d.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+}
+
 struct Doodle: View {
   let strokes: [PadData.Stroke]
   let dark: Bool
@@ -73,7 +78,7 @@ struct PadView: View {
   private var small: Bool { family == .systemSmall }
   private var row: CGFloat { small ? 23 : 25 }
   private var size: CGFloat { small ? 18.5 : 20 }
-  private var rows: Int { family == .systemLarge ? (pad.art == nil ? 8 : 3) : 3 }
+  private var rows: Int { family == .systemLarge ? (pad.art == nil ? 10 : 3) : 4 }
 
   var body: some View {
     VStack(spacing: 0) {
@@ -152,7 +157,7 @@ struct PadView: View {
       if let g = pad.gameText, pad.myMove || (!small && pad.lines.isEmpty) {
         Text(g).fontWeight(.bold)
       } else if let by = pad.by, let u = pad.updated {
-        Text("\(by), \(Text(u, style: .relative)) ago")
+        Text("\(by), \(stamp(u))")
       } else { Text(pad.partner == nil ? "Waiting for your partner" : "Tap to write") }
       Spacer(minLength: 0)
     }
@@ -205,7 +210,7 @@ struct LockView: View {
       VStack(alignment: .leading, spacing: 1) {
         Text(pad?.partner.map { "You & \($0)" } ?? "TwoPad").font(.system(size: 12, weight: .bold, design: .rounded)).lineLimit(1)
         Text(headline).font(.system(size: 15, weight: .semibold, design: .rounded)).lineLimit(entry.lock == "note" ? 1 : 2).minimumScaleFactor(0.8)
-        if entry.lock == "note", let u = pad?.updated { Text("\(Text(u, style: .relative)) ago").font(.system(size: 12, design: .rounded)).lineLimit(1) }
+        if entry.lock == "note", let u = pad?.updated { Text(stamp(u)).font(.system(size: 12, design: .rounded)).lineLimit(1) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }

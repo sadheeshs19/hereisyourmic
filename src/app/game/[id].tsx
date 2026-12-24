@@ -1,11 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { Btn, PadSheet, Screen, Strokes, T, tap, useTheme } from '../../components/ui';
 import { GAME_NAMES, gameStatus } from '../../lib/labels';
 import { winLine, type Game, type Snapshot } from '../../lib/rules.ts';
 import { say, useStore } from '../../lib/store';
-import { UI, boardOf } from '../../lib/theme';
+import { boardOf } from '../../lib/theme';
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -39,7 +40,7 @@ function Board({ g, snap, mine, move }: P) {
         {[...b].map((c, i) => (
           <Pressable key={i} accessibilityRole="button" disabled={!mine || c !== '-'} accessibilityLabel={`Row ${Math.floor(i / 3) + 1}, column ${(i % 3) + 1}, ${c === '-' ? 'empty' : c === my ? 'yours' : `${snap.partner?.name ?? 'partner'}'s`}`} onPress={() => { tap(); void move({ i }); }}
             style={({ pressed }) => ({ width: '33.33%', height: '33.33%', alignItems: 'center', justifyContent: 'center', borderColor: t.ink, borderRightWidth: i % 3 < 2 ? 3 : 0, borderBottomWidth: i < 6 ? 3 : 0, backgroundColor: win?.includes(i) ? t.rule : pressed ? t.rule : 'transparent' })}>
-            {c === '-' ? null : <Text allowFontScaling={false} style={{ fontSize: 58, lineHeight: 74, fontFamily: look.id === 'ink' ? UI.bold : undefined, color: c === my ? t.mine : t.theirs }}>{c === 'x' ? look.x : look.o}</Text>}
+            {c === '-' ? null : look.id === 'ink' ? <Svg width="62%" height="62%" viewBox="0 0 100 100" fill="none" stroke={c === my ? t.mine : t.theirs} strokeWidth={13} strokeLinecap="round">{c === 'x' ? <Path d="M14 16C40 40 62 62 87 84M86 13C60 38 38 60 15 87" /> : <Path d="M52 10C24 9 9 30 10 52C11 76 30 91 53 90C77 89 91 70 90 48C89 25 73 11 46 12" />}</Svg> : <Text allowFontScaling={false} style={{ fontSize: 58, lineHeight: 74 }}>{c === 'x' ? look.x : look.o}</Text>}
           </Pressable>
         ))}
       </View>
