@@ -14,13 +14,22 @@ import { useC } from '../lib/theme';
 export default function Paywall() {
   const C = useC();
   const { t } = useT();
-  const { isPro, testMode, price, purchase, restore } = usePro();
+  const { isPro, testMode, price, loadPrice, purchase, restore } = usePro();
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(!price);
   const ins = useSafeAreaInsets();
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   useEffect(() => {
     if (isPro) close();
   }, [isPro]);
+  const load = async () => {
+    setLoading(true);
+    await loadPrice();
+    setLoading(false);
+  };
+  useEffect(() => {
+    if (!price) load();
+  }, []);
   const run = async (f: () => Promise<boolean>) => {
     setBusy(true);
     await f();
@@ -41,10 +50,10 @@ export default function Paywall() {
       </ScrollView>
       <View style={{ backgroundColor: C.wine, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 24, paddingTop: 20, paddingBottom: ins.bottom + 8 }}>
         <Row style={{ justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <Txt de w="bold" size={36} color={C.onWine}>{price}</Txt>
+          {price ? <Txt de w="bold" size={36} color={C.onWine}>{price}</Txt> : loading ? null : <Txt size={15} color={C.onWine} accessibilityRole="alert">{t.noPrice}</Txt>}
           <Txt size={15} color={C.wineDim} style={{ flexShrink: 1 }}>{t.once}</Txt>
         </Row>
-        <Button kind="butter" label={t.buy} busy={busy} onPress={() => run(() => purchase(t))} style={{ marginTop: 12 }} />
+        <Button kind="butter" label={price ? t.buy : t.retry} busy={busy || (!price && loading)} onPress={() => (price ? run(() => purchase(t)) : load())} style={{ marginTop: 12 }} />
         {testMode ? <Txt size={13} color={C.wineDim} style={{ textAlign: 'center', marginTop: 6 }}>{t.test}</Txt> : null}
         <Row style={{ justifyContent: 'center', gap: 20, flexWrap: 'wrap' }}>
           <LinkBtn label={t.restore} color={C.onWine} onPress={() => run(() => restore(t))} />

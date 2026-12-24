@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "Sprechprobe uses the microphone so you can answer the examiner out loud.",
-    "NSSpeechRecognitionUsageDescription": "Sprechprobe turns your spoken German answer into text so it can be checked."
+    "NSSpeechRecognitionUsageDescription": "Sprechprobe turns your spoken German answer into text so it can be checked.",
+    "NSPhotoLibraryUsageDescription": "Sprechprobe does not access your photos. This notice is only required because a built-in file component supports photo access."
   }
 }

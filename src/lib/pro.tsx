@@ -11,7 +11,7 @@ const TEST_UNLOCK = process.env.EXPO_PUBLIC_TEST_UNLOCK === '1';
 const K_TEST = 'sprechprobe.testPro';
 const PLANNED_PRICE = '29,99 €';
 
-type Ctx = { isPro: boolean; testMode: boolean; price: string; userId: string | null; purchase: (t: T) => Promise<boolean>; restore: (t: T) => Promise<boolean> };
+type Ctx = { isPro: boolean; testMode: boolean; price: string; userId: string | null; loadPrice: () => Promise<boolean>; purchase: (t: T) => Promise<boolean>; restore: (t: T) => Promise<boolean> };
 const ProCtx = createContext<Ctx | null>(null);
 const has = (ci: CustomerInfo) => !!ci.entitlements.active.pro;
 
@@ -39,6 +39,18 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // The offering may have failed to load while the phone was offline, so the paywall can ask again.
+  const loadPrice = useCallback(async () => {
+    if (!RC_KEY) return true;
+    try {
+      const p = (await Purchases.getOfferings()).current?.lifetime ?? null;
+      if (p) setPkg(p);
+      return !!p;
+    } catch {
+      return false;
+    }
+  }, []);
+
   const purchase = useCallback(async (t: T) => {
     if (!RC_KEY) {
       if (TEST_UNLOCK) {
@@ -50,14 +62,12 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       return false;
     }
     try {
-      // The offering may have failed to load while the phone was offline.
-      const p = pkg ?? (await Purchases.getOfferings()).current?.lifetime;
-      if (!p) {
+      // Never start a purchase before its price is on screen.
+      if (!pkg) {
         Alert.alert(t.failBuy, t.tryAgain);
         return false;
       }
-      setPkg(p);
-      const { customerInfo } = await Purchases.purchasePackage(p);
+      const { customerInfo } = await Purchases.purchasePackage(pkg);
       setIsPro(has(customerInfo));
       return has(customerInfo);
     } catch (e: any) {
@@ -82,7 +92,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       return false;
     }
   }, []);
-  const value = useMemo(() => ({ isPro, testMode: !RC_KEY && TEST_UNLOCK, price: pkg?.product.priceString ?? (RC_KEY ? '' : PLANNED_PRICE), userId, purchase, restore }), [isPro, pkg, userId, purchase, restore]);
+  const value = useMemo(() => ({ isPro, testMode: !RC_KEY && TEST_UNLOCK, price: pkg?.product.priceString ?? (RC_KEY ? '' : PLANNED_PRICE), userId, loadPrice, purchase, restore }), [isPro, pkg, userId, loadPrice, purchase, restore]);
   return <ProCtx.Provider value={value}>{children}</ProCtx.Provider>;
 }
 export function usePro() {

@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "يستخدم Sprechprobe الميكروفون لكي تجيب الممتحن بصوتك.",
-    "NSSpeechRecognitionUsageDescription": "يحوّل Sprechprobe إجابتك المنطوقة بالألمانية إلى نص لكي يتم فحصها."
+    "NSSpeechRecognitionUsageDescription": "يحوّل Sprechprobe إجابتك المنطوقة بالألمانية إلى نص لكي يتم فحصها.",
+    "NSPhotoLibraryUsageDescription": "لا يصل Sprechprobe إلى صورك. هذا التنبيه مطلوب فقط لأن أحد مكوّنات الملفات المدمجة يدعم الوصول إلى الصور."
   }
 }

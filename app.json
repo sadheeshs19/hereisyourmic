@@ -13,6 +13,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "Sprechprobe does not access your photos. This notice is only required because a built-in file component supports photo access.",
         "CFBundleDevelopmentRegion": "de",
         "CFBundleLocalizations": [
           "de",

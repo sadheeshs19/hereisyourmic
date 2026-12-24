@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "Sprechprobe nutzt das Mikrofon, damit du dem Prüfer laut antworten kannst.",
-    "NSSpeechRecognitionUsageDescription": "Sprechprobe wandelt deine gesprochene Antwort in Text um, damit sie geprüft werden kann."
+    "NSSpeechRecognitionUsageDescription": "Sprechprobe wandelt deine gesprochene Antwort in Text um, damit sie geprüft werden kann.",
+    "NSPhotoLibraryUsageDescription": "Sprechprobe greift nicht auf deine Fotos zu. Der Hinweis ist nur nötig, weil ein eingebauter Dateibaustein Fotozugriff unterstützt."
   }
 }

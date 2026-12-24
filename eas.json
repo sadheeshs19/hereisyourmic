@@ -27,6 +27,7 @@
   "submit": {
     "production": {
       "ios": {
+        "ascAppId": "6851607502",
         "appName": "Sprechprobe 34a",
         "language": "de-DE",
         "sku": "sprechprobe34a"

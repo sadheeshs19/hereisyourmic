@@ -1,18 +1,18 @@
-# Builds the Sprechprobe iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight).
+# Builds the Sprechprobe iPhone app on a GitHub Mac. It uploads to App Store Connect only when "submit" is ticked in a manual run.
 # Runs when the sprechprobe-ios-build branch is pushed, or from GitHub: Actions -> "Sprechprobe iOS build" -> Run workflow.
-# Needs one repository secret: EXPO_TOKEN. The RevenueCat key in eas.json is the public SDK key that ships inside the app.
+# Needs one repository secret, EXPO_TOKEN, and a signing certificate already set up on Expo (run one interactive `eas build` first). The RevenueCat key in eas.json is the public SDK key that ships inside the app.
 name: Sprechprobe iOS build
 
 on:
   push:
     branches:
-      - sprechprobe-ios-build   # builds and uploads to App Store Connect
+      - sprechprobe-ios-build   # builds only, no upload
   workflow_dispatch:
     inputs:
       submit:
         description: Upload to App Store Connect when the build finishes
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: sprechprobe-ios-build
@@ -50,7 +50,7 @@ jobs:
           path: sprechprobe.ipa
           retention-days: 7
       - name: Upload to App Store Connect
-        if: ${{ inputs.submit || (github.event_name == 'push' && github.ref_name == 'sprechprobe-ios-build') }}
+        if: ${{ inputs.submit }}
         run: |
           if [ -z "$(jq -r '.submit.production.ios.ascAppId // empty' eas.json)" ]; then echo "Build is fine. Add ascAppId to eas.json to upload it."; exit 0; fi
           eas submit --platform ios --profile production --path sprechprobe.ipa --non-interactive
