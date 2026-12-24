@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Roomlark",
+    "slug": "roomlark",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "roomlark",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#EDF1EC",
+    "ios": {
+      "bundleIdentifier": "com.snowpark.roomlark",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryAddUsageDescription": "Roomlark saves a redesign to your photos when you choose Save Image."
+      }
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 120, "backgroundColor": "#EDF1EC" }],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Roomlark uses the room photo you choose to show it in a new style.",
+          "cameraPermission": "Roomlark uses the camera to photograph the room you want to redesign.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      ["expo-secure-store", { "faceIDPermission": false }]
+    ],
+    "owner": "vishhhhhh8"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "production": {
+      "autoIncrement": true,
+      "ios": {
+        "resourceClass": "default"
+      },
+      "env": {
+        "EXPO_PUBLIC_RC_IOS_KEY": "appl_ioKmlKyjIlxzJzJMLgGDYiHQSWN"
+      }
+    },
+    "testflight": {
+      "autoIncrement": true,
+      "ios": {
+        "resourceClass": "default"
+      },
+      "env": {
+        "EXPO_PUBLIC_RC_IOS_KEY": "appl_ioKmlKyjIlxzJzJMLgGDYiHQSWN",
+        "EXPO_PUBLIC_TEST_BUILD": "1"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appName": "Roomlark: AI Interior Design",
+        "language": "en-US",
+        "sku": "roomlark"
+      }
+    },
+    "testflight": {
+      "ios": {
+        "appName": "Roomlark: AI Interior Design",
+        "language": "en-US",
+        "sku": "roomlark"
+      }
+    }
+  }
+}
