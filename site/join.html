@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a pad on TwoPad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Someone wants to share a notepad with you</h1>
+<p>This is your code. It works once.</p>
+<p class="code" id="code">Ask them for it</p>
+<ol><li>Get TwoPad from the App Store. Search for "TwoPad: Couples Shared Notepad".</li><li>Come back here and tap the button, or type the code in the app.</li></ol>
+<p><a class="btn" id="open" href="twopad://">Open TwoPad</a></p>
+<p>Don't know who sent this? Then don't join.</p>
+<script>
+var c=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+if(c.length===6){document.getElementById('code').textContent=c;document.getElementById('open').href='twopad://join/'+c}
+</script>
+</main>
+<nav><a href="index.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</body>
+</html>

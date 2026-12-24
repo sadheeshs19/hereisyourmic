@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "TwoPad",
+    "slug": "twopad",
+    "owner": "vishhhhhh8",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "twopad",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F6CCD6",
+    "platforms": ["ios", "web"],
+    "web": { "output": "single" },
+    "ios": {
+      "bundleIdentifier": "com.snowpark.twopad",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false },
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.com.snowpark.twopad"],
+        "aps-environment": "production"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 170, "backgroundColor": "#F6CCD6" }],
+      ["expo-image-picker", { "photosPermission": "TwoPad adds the photo you choose to the pad you share with your partner.", "cameraPermission": false, "microphonePermission": false }],
+      ["expo-notifications", { "mode": "production" }],
+      "expo-font",
+      "expo-secure-store",
+      "expo-system-ui",
+      "@react-native-community/datetimepicker",
+      "@bacons/apple-targets"
+    ]
+  }
+}

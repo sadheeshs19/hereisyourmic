@@ -1,0 +1,69 @@
+# Tests TwoPad and compiles its widget on a GitHub Mac, then photographs it in a simulator.
+# No signing, no Expo build, no upload. This repository is public, so these machines are free.
+name: TwoPad checks
+on:
+  push:
+    branches: [twopad-app]
+permissions:
+  contents: write   # saves the widget pictures on the twopad-shots branch
+concurrency:
+  group: twopad-checks
+  cancel-in-progress: true
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  widget:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          NEWEST=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
+          xcodebuild -version; swiftc --version
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path); T=$(uname -m)-apple-ios16.4-simulator
+          swiftc -typecheck -application-extension -parse-as-library -swift-version 5 -sdk "$SDK" -target $T targets/widget/*.swift
+          swiftc -typecheck -application-extension -parse-as-library -swift-version 5 -sdk "$SDK" -target $T targets/notify/*.swift
+          mkdir -p out/Harness.app shots
+          swiftc -D HARNESS -parse-as-library -swift-version 5 -sdk "$SDK" -target $T targets/widget/*.swift ci/Harness.swift -o out/Harness.app/Harness
+          cp targets/widget/assets/*.ttf out/Harness.app/
+          cat > out/Harness.app/Info.plist <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleIdentifier</key><string>com.snowpark.twopad.harness</string>
+          <key>CFBundleExecutable</key><string>Harness</string>
+          <key>CFBundleName</key><string>Harness</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleShortVersionString</key><string>1.0</string>
+          <key>UILaunchScreen</key><dict/>
+          </dict></plist>
+          P
+          codesign -s - --force out/Harness.app
+      - name: Photograph
+        run: |
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" out/Harness.app
+          for s in rose fig one art empty; do
+            SIMCTL_CHILD_STATE=$s xcrun simctl launch --terminate-running-process "$ID" com.snowpark.twopad.harness
+            sleep 5; xcrun simctl io "$ID" screenshot "shots/$s.png"
+          done
+      - name: Save the pictures on twopad-shots
+        run: |
+          cd shots
+          for f in *.png; do sips -Z 1600 "$f" >/dev/null; done
+          git init -q -b twopad-shots
+          git config user.name "Snow Park Interactive"
+          git config user.email "builds@users.noreply.github.com"
+          git add . && git commit -qm "TwoPad widget pictures"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" twopad-shots

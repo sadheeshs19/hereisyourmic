@@ -1,0 +1,11 @@
+:root{--desk:#F6CCD6;--ink:#45102B;--mine:#A3174F;--theirs:#0F5E73;--rule:#F6DCE3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.6 Gabarito,ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",Roboto,sans-serif;padding:28px 16px 60px}
+main{max-width:680px;margin:0 auto;background:#fff;border-radius:6px;border-top:30px solid var(--mine);padding:26px clamp(20px,5vw,48px) 44px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.1;margin:8px 0 14px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:36px 0 6px;color:var(--mine)}
+a{color:var(--theirs)}a:focus-visible,button:focus-visible{outline:3px solid var(--theirs);outline-offset:3px}
+li{margin:6px 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:2px solid var(--rule)}
+nav{max-width:680px;margin:18px auto 0;display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--ink)}
+.code{font-size:clamp(38px,12vw,60px);font-weight:800;letter-spacing:.12em;color:var(--mine);margin:10px 0}
+.btn{display:inline-block;background:var(--mine);color:#fff;border-radius:30px;padding:14px 28px;text-decoration:none;font-weight:700}
