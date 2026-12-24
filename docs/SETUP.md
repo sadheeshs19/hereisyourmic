@@ -44,11 +44,11 @@ npx supabase functions deploy widget-push --no-verify-jwt
 
 ## D. Subscriptions
 
-Prices below are a proposal. Approve them before creating anything.
+The prices below are approved. The products have not been created yet.
 
 1. App Store Connect: sign the Paid Apps agreement, create the app (`TwoPad: Couples Shared Notepad`, `com.snowpark.twopad`), and one subscription group with:
-   - `twopad_weekly`, 1 week, proposed $3.99, no trial
-   - `twopad_yearly`, 1 year, proposed $24.99, introductory offer: 7 days free for new subscribers
+   - `twopad_weekly`, 1 week, $3.99, no trial
+   - `twopad_yearly`, 1 year, $24.99, introductory offer: 7 days free for new subscribers
 2. RevenueCat: new project, App Store app, In-App Purchase key uploaded, entitlement `premium`, both products attached to it, and a current offering with the packages **Weekly** (`$rc_weekly`) and **Annual** (`$rc_annual`).
 3. Save the App Store public key (starts with `appl_`) in Expo's production environment as `EXPO_PUBLIC_RC_IOS_KEY`.
 

@@ -5,7 +5,7 @@ A notepad for two people. Both write on the same page, and it shows on both iPho
 Status: built and tested in code. Not yet run on an iPhone, not connected to a server, and nothing has been created in App Store Connect or RevenueCat.
 
 - [docs/SETUP.md](docs/SETUP.md): every account, key and step, in order
-- [docs/LAUNCH.md](docs/LAUNCH.md): name check, proposed prices, App Store text, screenshot plan
+- [docs/LAUNCH.md](docs/LAUNCH.md): name check, approved prices, App Store text, screenshot plan
 - [docs/APP-REVIEW.md](docs/APP-REVIEW.md): review notes, demo path, recording shot list
 - `src/app`: screens. `src/lib`: rules, content, storage, server calls
 - `targets/widget`, `targets/notify`: the widget and the alert extension (Swift)

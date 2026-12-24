@@ -15,9 +15,9 @@
 
 Checked with Apple's own App Store search, up to 200 results for each name in each country. It cannot show names reserved by apps that are not out yet, so App Store Connect has the final say when the app is created. No trademark search has been done. "Pad" is a common word, but Apple owns iPad, so a quick legal check is sensible.
 
-## Prices: a proposal, not set anywhere
+## Prices: approved, not set anywhere yet
 
-Weekly $3.99 without a trial. Yearly $24.99 with 7 days free.
+Weekly $3.99 without a trial. Yearly $24.99 with 7 days free. Approved by Sadheesh. Nothing has been created in App Store Connect or RevenueCat.
 
 One question worth deciding: should one subscription cover both partners? Today each person's Premium is their own, but the partner can see and play everything the subscriber starts.
 
