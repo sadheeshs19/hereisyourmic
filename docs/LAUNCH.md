@@ -1,11 +1,13 @@
-# Noorvia launch plan
+# Waqtara launch plan
 
 ## Name and IDs
 
-- Name on the phone: **Noorvia** (approved 24 Dec 2026)
-- Name in App Store Connect: **Noorvia: Prayer Times & Qibla**. Another developer already has an app called exactly "Noorvia" in the US and UK stores (App Store ID 6761079711, Lifestyle), so the bare name should be expected to be refused. No trademark check has been done.
+- Name on the phone: **Waqtara**, from waqt, Arabic for time
+- Name in App Store Connect: **Waqtara: Prayer Times & Qibla**
+- Checked 24 Dec 2026: no app named Waqtara in App Store searches for the US and UK, or in a US Google Play search. App Store Connect gives the final answer when the record is created. No trademark check has been done.
+- Rejected: Sakinly, Noorpath, Noorvia and Noorly (all taken), Fajrly (App Store search treats it as "Fairly")
 - Status: new app. No App Store Connect record, subscriptions or RevenueCat project exist yet.
-- Bundle ID: `com.snowpark.noorvia`
+- Bundle ID: `com.snowpark.waqtara`
 - Developer: Snow Park Interactive
 
 ## Prices: PROPOSAL ONLY, not decided
@@ -14,16 +16,16 @@ Nothing below exists in App Store Connect yet. The final prices are the ones set
 
 | Proposed product ID | Length | Proposed US price | Proposed trial |
 |---|---|---|---|
-| `noorvia_premium_yearly` | 1 year | $24.99 | 7 days free |
-| `noorvia_premium_weekly` | 1 week | $2.99 | none |
+| `waqtara_premium_yearly` | 1 year | $24.99 | 7 days free |
+| `waqtara_premium_weekly` | 1 week | $2.99 | none |
 
-Subscription group: Noorvia Premium. RevenueCat: entitlement `premium`, offering `default` set as current, packages `$rc_annual` and `$rc_weekly`.
+Subscription group: Waqtara Premium. RevenueCat: entitlement `premium`, offering `default` set as current, packages `$rc_annual` and `$rc_weekly`.
 
 **How the paywall always matches:** the app contains no prices, and `npm test` fails if someone types one in. It shows the App Store's own localized price, and shows "Prices did not load" when it has none. Changing a price in App Store Connect changes the paywall with no new build. The trial text appears only when Apple says the person is eligible.
 
 ## Store listing (US English)
 
-- Title (29/30): `Noorvia: Prayer Times & Qibla`
+- Title (29/30): `Waqtara: Prayer Times & Qibla`
 - Subtitle (26/30): `Namaz, Tasbih, Dhikr & Dua`
 - Keywords (100/100): `athan,azan,muslim,salah,salat,finder,compass,ramadan,islamic,hijri,calendar,zikr,adhkar,counter,fajr`
 - Category: Lifestyle first, Reference second. Age rating: answer the questionnaire; expected 4+.
@@ -49,7 +51,7 @@ Each of these returns about 250 apps, so they are crowded. "Ramadan countdown" a
 ### Description
 
 ```
-Noorvia shows prayer times for exactly where you are, and draws them on the path of the sun over your town.
+Waqtara shows prayer times for exactly where you are, and draws them on the path of the sun over your town.
 
 FREE
 • Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha by location or city
@@ -73,8 +75,8 @@ Prayer times, qibla and Ramadan dates are calculated estimates, not religious ru
 
 Premium is a weekly or yearly subscription charged to your Apple Account. It renews automatically unless cancelled at least 24 hours before the period ends. Manage it in your Apple Account subscriptions.
 
-Terms: https://noorvia-app.netlify.app/terms.html
-Privacy: https://noorvia-app.netlify.app/privacy.html
+Terms: https://waqtara.netlify.app/terms.html
+Privacy: https://waqtara.netlify.app/privacy.html
 ```
 
 ## Screenshots (6.9-inch iPhone, 1320 x 2868, taken from the real app)

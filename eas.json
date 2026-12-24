@@ -3,5 +3,5 @@
   "build": {
     "production": { "environment": "production", "autoIncrement": true }
   },
-  "submit": { "production": { "ios": { "appName": "Noorvia: Prayer Times & Qibla", "language": "en-US", "sku": "noorvia" } } }
+  "submit": { "production": { "ios": { "appName": "Waqtara: Prayer Times & Qibla", "language": "en-US", "sku": "waqtara" } } }
 }

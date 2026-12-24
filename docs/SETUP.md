@@ -1,4 +1,4 @@
-# Noorvia setup, in order
+# Waqtara setup, in order
 
 Nothing here sends the app to App Review.
 
@@ -9,30 +9,30 @@ Proposal: $24.99 a year with 7 days free, $2.99 a week with no trial. See LAUNCH
 ## 2. Put the support site online
 
 1. In Netlify, add a new site by dragging in the `site` folder.
-2. Rename it to `noorvia-app`. `noorvia.netlify.app` belongs to someone else, so do not use it.
+2. Rename it to `waqtara`. The address did not load on 24 Dec 2026, so it looks free; Netlify confirms it when you rename.
 3. Open these on a phone: `/`, `/privacy.html`, `/terms.html`.
 4. If you end up with another address, change `SITE` in `src/legal.ts` and the two links in LAUNCH.md before building.
 
 ## 3. App Store Connect record
 
-1. developer.apple.com, Identifiers, +, App IDs, App. Explicit bundle ID `com.snowpark.noorvia`. In-App Purchase is on by default. Push Notifications is not needed.
-2. App Store Connect, Apps, +, New App: iOS, name `Noorvia: Prayer Times & Qibla`, English (U.S.), the bundle ID above, SKU `noorvia`.
+1. developer.apple.com, Identifiers, +, App IDs, App. Explicit bundle ID `com.snowpark.waqtara`. In-App Purchase is on by default. Push Notifications is not needed.
+2. App Store Connect, Apps, +, New App: iOS, name `Waqtara: Prayer Times & Qibla`, English (U.S.), the bundle ID above, SKU `waqtara`.
 3. Check Business: the Paid Apps Agreement, tax and bank details must be Active.
-4. App Information: privacy policy URL `https://noorvia-app.netlify.app/privacy.html`, category Lifestyle, second category Reference.
-5. Version 1.0: support URL `https://noorvia-app.netlify.app/`. Put the terms link in the description.
+4. App Information: privacy policy URL `https://waqtara.netlify.app/privacy.html`, category Lifestyle, second category Reference.
+5. Version 1.0: support URL `https://waqtara.netlify.app/`. Put the terms link in the description.
 6. Copy the Apple ID number from App Information. Add it to `eas.json` as `submit.production.ios.ascAppId`.
 
 ## 4. Subscriptions, with your final prices
 
-1. Monetization, Subscriptions, new group `Noorvia Premium`. Both plans at the same level, since they unlock the same things.
-2. Create `noorvia_premium_yearly` (1 year) and `noorvia_premium_weekly` (1 week). Product IDs cannot be reused, so check the spelling.
+1. Monetization, Subscriptions, new group `Waqtara Premium`. Both plans at the same level, since they unlock the same things.
+2. Create `waqtara_premium_yearly` (1 year) and `waqtara_premium_weekly` (1 week). Product IDs cannot be reused, so check the spelling.
 3. For each: price, all countries, English name and description, review screenshot of the paywall.
 4. Yearly, Introductory Offer, Free, 1 week, new subscribers, if you keep the trial.
 5. Add an English name for the group too.
 
 ## 5. RevenueCat
 
-1. New project `Noorvia`, add an App Store app with bundle ID `com.snowpark.noorvia`.
+1. New project `Waqtara`, add an App Store app with bundle ID `com.snowpark.waqtara`.
 2. Upload the In-App Purchase key (.p8), Key ID and Issuer ID. The key used for your other apps on the same Apple account works.
 3. Add the App Store Connect API key too, so products can be imported.
 4. Import the two products.

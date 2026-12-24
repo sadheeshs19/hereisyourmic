@@ -1,4 +1,4 @@
-# Noorvia
+# Waqtara
 
 Prayer times, qibla, dhikr, daily verse and Ramadan countdown for iPhone. Expo SDK 58, RevenueCat. Branch `noorly-app`.
 

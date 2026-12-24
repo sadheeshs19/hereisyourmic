@@ -26,7 +26,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     return (
       <LinearGradient colors={t.sky} locations={[0, 0.6, 1]} style={{ flex: 1, paddingTop: inset.top + 40 }}>
         <View style={{ paddingHorizontal: 26 }}>
-          <T k="title" c="#fff" style={{ fontSize: 46, lineHeight: 58 }}>Noorvia</T>
+          <T k="title" c="#fff" style={{ fontSize: 46, lineHeight: 58 }}>Waqtara</T>
           <T c="#fff" style={{ fontSize: 20, lineHeight: 29, marginTop: 10, maxWidth: 330 }}>Prayer times that follow the sun over your own town.</T>
         </View>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>

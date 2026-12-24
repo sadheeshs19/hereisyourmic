@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { suggestedMethod, type AsrRule, type Calc, type MethodId, type Offsets, type Place, type PrayerId } from './times';
 
-const KEY = 'noorvia.state.v1';
+const KEY = 'waqtara.state.v1';
 
 export type State = {
   onboarded: boolean;

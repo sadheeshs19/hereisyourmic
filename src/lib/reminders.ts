@@ -7,7 +7,7 @@ import { addDays, clock, dayTimes, PRAYER_NAME, PRAYERS, valid, wall, weekday } 
 // iOS keeps at most 64 pending local notifications per app, so we plan as far ahead
 // as fits and refill every time the app opens.
 const MAX = 58;
-const PREFIX = 'n:';
+const PREFIX = 'w:';
 type Planned = { at: Date; title: string; body: string };
 
 export async function allowReminders(): Promise<boolean> {
@@ -45,7 +45,7 @@ export function plan(s: State, premium: boolean, from = new Date()): Planned[] {
       out.push({ at: new Date(t.dhuhr.getTime() - 60 * 60000), title: 'Friday prayer', body: `Dhuhr is at ${clock(t.dhuhr, place.tz, s.h24)}. Check your mosque for its Jumuah time.` });
     if (s.verseHour !== null && valid(t.dhuhr)) {
       const noon = wall(t.dhuhr, place.tz);
-      out.push({ at: new Date(t.dhuhr.getTime() + ((s.verseHour - noon.h) * 60 - noon.min) * 60000), title: 'Your verse for today', body: 'Open Noorvia to read it.' });
+      out.push({ at: new Date(t.dhuhr.getTime() + ((s.verseHour - noon.h) * 60 - noon.min) * 60000), title: 'Your verse for today', body: 'Open Waqtara to read it.' });
     }
   }
   return out.filter((x) => x.at.getTime() > from.getTime() + 5000).sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, MAX);
@@ -65,7 +65,7 @@ export function syncReminders(s: State, premium: boolean) {
       const items = plan(s, premium);
       if (!items.length || !(await Notifications.getPermissionsAsync()).granted) return;
       const last = items[items.length - 1].at;
-      items.push({ at: new Date(last.getTime() + 60000), title: 'Keep your reminders coming', body: 'Open Noorvia once to set up the next days.' });
+      items.push({ at: new Date(last.getTime() + 60000), title: 'Keep your reminders coming', body: 'Open Waqtara once to set up the next days.' });
       for (const [i, n] of items.entries()) {
         await Notifications.scheduleNotificationAsync({
           identifier: `${PREFIX}${i}`,
@@ -84,7 +84,7 @@ export async function trialReminder(days: number) {
     if (!(await Notifications.getPermissionsAsync()).granted) return;
     await Notifications.scheduleNotificationAsync({
       identifier: 'trial',
-      content: { title: 'Your free trial ends tomorrow', body: 'Keep Noorvia Premium, or cancel in your Apple subscriptions.' },
+      content: { title: 'Your free trial ends tomorrow', body: 'Keep Waqtara Premium, or cancel in your Apple subscriptions.' },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(Date.now() + (days - 1) * 86400000) },
     });
   } catch {}

@@ -25,7 +25,7 @@ export function PlacePicker({ onDone }: { onDone: (p: Place) => void }) {
     const r = await gpsPlace(true);
     setBusy(false);
     if (r.ok) onDone(r.place);
-    else if (r.why === 'denied') setErr('Location is off for Noorvia. Turn it on in the Settings app, or choose a city below.');
+    else if (r.why === 'denied') setErr('Location is off for Waqtara. Turn it on in the Settings app, or choose a city below.');
     else setErr('Your location could not be found. Try again near a window, or choose a city below.');
   };
   return (
@@ -184,7 +184,7 @@ function About() {
       <Group title="Links">
         {link('Adhan library (MIT licence)', 'https://github.com/batoulapps/adhan-js')}
         {link('Tanzil Project', 'https://tanzil.net')}
-        {link('Report a wrong time', `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Noorvia: wrong time')}&body=${encodeURIComponent('City:\nPrayer:\nTime in the app:\nTime at my mosque:\n')}`, true)}
+        {link('Report a wrong time', `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Waqtara: wrong time')}&body=${encodeURIComponent('City:\nPrayer:\nTime in the app:\nTime at my mosque:\n')}`, true)}
       </Group>
     </>
   );
