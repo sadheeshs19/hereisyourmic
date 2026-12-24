@@ -1,5 +1,7 @@
-import { InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans';
-import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from '@expo-google-fonts/instrument-serif';
+import { Figtree_400Regular } from '@expo-google-fonts/figtree/400Regular';
+import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
+import { Figtree_700Bold } from '@expo-google-fonts/figtree/700Bold';
+import { YoungSerif_400Regular } from '@expo-google-fonts/young-serif/400Regular';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
@@ -7,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon, type IconName } from './src/icons';
 import { PurchaseProvider, usePurchases } from './src/purchases';
 import { Learn } from './src/screens/Learn';
 import { Log } from './src/screens/Log';
@@ -24,11 +27,11 @@ Notifications.setNotificationHandler({
 });
 
 type TabId = 'today' | 'log' | 'learn' | 'me';
-const TABS: [TabId, string, string][] = [
-  ['today', 'Today', '\u2600'],
-  ['log', 'Check-in', '\u2661'],
-  ['learn', 'Learn', '\u2261'],
-  ['me', 'You', '\u25CB'],
+const TABS: [TabId, string, IconName][] = [
+  ['today', 'Today', 'garden'],
+  ['log', 'Check-in', 'checkin'],
+  ['learn', 'Learn', 'learn'],
+  ['me', 'You', 'you'],
 ];
 
 function Shell() {
@@ -58,9 +61,12 @@ function Shell() {
         <StatusBar style={t.dark ? 'light' : 'dark'} />
         <Onboarding
           onDone={() => {
-            update({ onboarded: true });
-            // Plans are shown once after setup, also to someone who already has Plus (they can just close it).
-            setPaywall({ open: true });
+            // Plans are shown once, right after the plan reveal, and close with one tap.
+            // Someone retaking the quiz from the You tab goes straight back to Today.
+            const first = s.quizV < 2 && !Object.keys(s.done).length;
+            update({ onboarded: true, quizV: 2 });
+            setTab('today');
+            if (first && !isPremium) setPaywall({ open: true });
           }}
         />
       </>
@@ -76,20 +82,22 @@ function Shell() {
         {tab === 'learn' ? <Learn openPaywall={openPaywall} /> : null}
         {tab === 'me' ? <Me openPaywall={openPaywall} openPlans={() => setPaywall({ open: true })} /> : null}
       </View>
-      <View style={[styles.tabs, { paddingBottom: inset.bottom + 6, borderColor: t.line, backgroundColor: t.paper }]}>
-        {TABS.map(([id, name, glyph]) => {
+      <View style={[styles.tabs, { paddingBottom: inset.bottom + 6, borderColor: t.line, backgroundColor: t.card }]}>
+        {TABS.map(([id, name, icon]) => {
           const on = tab === id;
           return (
             <Pressable
               key={id}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
               onPress={() => {
                 tap();
                 setTab(id);
               }}
               style={styles.tab}
             >
-              <Text style={{ fontSize: 20, color: on ? t.accent : t.faint }}>{glyph}</Text>
-              <Text style={{ fontFamily: on ? FONTS.bold : FONTS.medium, fontSize: 11, color: on ? t.ink : t.faint, marginTop: 2 }}>{name}</Text>
+              <Icon name={icon} color={on ? t.accent : t.faint} filled={on} />
+              <Text style={{ fontFamily: on ? FONTS.bold : FONTS.medium, fontSize: 12, color: on ? t.ink : t.faint, marginTop: 3 }}>{name}</Text>
             </Pressable>
           );
         })}
@@ -105,11 +113,10 @@ function Shell() {
 
 export default function App() {
   const [loaded] = useFonts({
-    InstrumentSerif_400Regular,
-    InstrumentSerif_400Regular_Italic,
-    InstrumentSans_400Regular,
-    InstrumentSans_500Medium,
-    InstrumentSans_600SemiBold,
+    YoungSerif_400Regular,
+    Figtree_400Regular,
+    Figtree_500Medium,
+    Figtree_700Bold,
   });
   if (!loaded) return null;
   return (
@@ -127,5 +134,5 @@ export default function App() {
 
 const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', borderTopWidth: 1, paddingTop: 8 },
-  tab: { flex: 1, alignItems: 'center' },
+  tab: { flex: 1, alignItems: 'center', minHeight: 48 },
 });

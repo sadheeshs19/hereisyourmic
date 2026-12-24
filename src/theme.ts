@@ -2,31 +2,35 @@ export type Theme = {
   id: string;
   name: string;
   premium: boolean;
-  paper: string;
+  paper: string; // page
   card: string;
   ink: string;
   soft: string;
-  faint: string;
+  faint: string; // smallest text, still at least 4.5:1 on paper
   accent: string;
   accentInk: string;
-  leaf: string; // ticks and "done" states
+  leaf: string; // ticks and "tended" states
   blood: string; // period days
   line: string;
+  hero: string; // the garden bed behind the bloom
+  petalQuiet: string; // a day with nothing logged. Always pretty, never grey.
+  petalTended: string; // a day with a check-in or something ticked
+  petalPeriod: string;
+  pollen: string;
   dark: boolean;
 };
 
+// Ids are saved on people's phones since 1.0, so they stay the same even though the looks changed.
 export const THEMES: Theme[] = [
-  { id: 'blush', name: 'Pomegranate', premium: false, paper: '#F5EFE7', card: '#FFFCF7', ink: '#231A17', soft: '#5E524C', faint: '#9C9088', accent: '#A8323F', accentInk: '#FFF7F3', leaf: '#4E7A5A', blood: '#C0392F', line: '#E7DDD2', dark: false },
-  { id: 'sage', name: 'Sage', premium: true, paper: '#ECEDE4', card: '#F8F8F2', ink: '#1C2219', soft: '#4D5646', faint: '#8B9383', accent: '#45633A', accentInk: '#F8F8F2', leaf: '#45633A', blood: '#A8453E', line: '#D7DACB', dark: false },
-  { id: 'plum', name: 'Fig', premium: true, paper: '#F0E9E7', card: '#FBF7F5', ink: '#28191F', soft: '#5C4951', faint: '#9C8990', accent: '#6E2C4B', accentInk: '#FBF5F7', leaf: '#5B7A57', blood: '#A93A46', line: '#E0D3D0', dark: false },
-  { id: 'night', name: 'Night', premium: true, paper: '#151211', card: '#1F1B19', ink: '#F2EAE2', soft: '#C1B5AB', faint: '#7E736A', accent: '#E07A6A', accentInk: '#1F120F', leaf: '#93B58A', blood: '#E8685C', line: '#302A26', dark: true },
+  { id: 'blush', name: 'Peach', premium: false, paper: '#FFEEE4', card: '#FFFAF6', ink: '#3B1224', soft: '#6F4353', faint: '#8A5F6C', accent: '#BE2D59', accentInk: '#FFF6F1', leaf: '#3F7350', blood: '#B3203F', line: '#F5D3C3', hero: '#FFC0A0', petalQuiet: '#FFE4D8', petalTended: '#FF8364', petalPeriod: '#C42B54', pollen: '#FFD874', dark: false },
+  { id: 'sage', name: 'Orchard', premium: true, paper: '#EEF1E2', card: '#FAFBF3', ink: '#1F2A17', soft: '#4C5A41', faint: '#5F6C54', accent: '#3F6B35', accentInk: '#F7FAEF', leaf: '#3F6B35', blood: '#B0353F', line: '#D6DDC2', hero: '#C9DBA6', petalQuiet: '#F3F6E4', petalTended: '#F2A48C', petalPeriod: '#BE3F50', pollen: '#FFE08A', dark: false },
+  { id: 'plum', name: 'Fig', premium: true, paper: '#F6E8EE', card: '#FFF9FB', ink: '#2E1026', soft: '#654458', faint: '#7C5C6B', accent: '#7A2458', accentInk: '#FFF5FA', leaf: '#4B7048', blood: '#AE2744', line: '#E9CFDB', hero: '#E9B7CD', petalQuiet: '#FAE6EE', petalTended: '#B9558C', petalPeriod: '#8E1F45', pollen: '#FFD58A', dark: false },
+  { id: 'night', name: 'Night', premium: true, paper: '#1E0F18', card: '#2C1824', ink: '#FFEDE4', soft: '#D9B9B8', faint: '#AE8A92', accent: '#FF9B7D', accentInk: '#2A0E1A', leaf: '#9CC79A', blood: '#FF7488', line: '#472A39', hero: '#4A1F35', petalQuiet: '#7A4257', petalTended: '#FF9B7D', petalPeriod: '#EF4E6E', pollen: '#FFD874', dark: true },
 ];
 
 export const FONTS = {
-  display: 'InstrumentSerif_400Regular',
-  displayItalic: 'InstrumentSerif_400Regular_Italic',
-  displayBold: 'InstrumentSerif_400Regular',
-  body: 'InstrumentSans_400Regular',
-  medium: 'InstrumentSans_500Medium',
-  bold: 'InstrumentSans_600SemiBold',
+  display: 'YoungSerif_400Regular',
+  body: 'Figtree_400Regular',
+  medium: 'Figtree_500Medium',
+  bold: 'Figtree_700Bold',
 };

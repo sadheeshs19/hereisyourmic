@@ -1,10 +1,13 @@
 import Constants from 'expo-constants';
 import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Bloom } from '../Bloom';
 import type { Diet } from '../data/meals';
+import type { Petal } from '../garden';
 import { PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '../legal';
 import { usePurchases } from '../purchases';
 import { cancelReminders, scheduleDailyReminder, timeLabel } from '../reminders';
+import { Icon } from '../icons';
 import { useStore } from '../store';
 import { FONTS, THEMES } from '../theme';
 import { Body, Chip, Display, Label, tap, useTheme } from '../ui';
@@ -20,6 +23,7 @@ export const LEVELS: [1 | 2 | 3, string, string][] = [
   [2, 'Steady', 'Walks, yoga and light strength'],
   [3, 'Active', 'Longer sessions most days'],
 ];
+const SWATCH: Petal[] = Array.from({ length: 13 }, (_, i) => (i < 4 ? 'period' : i % 3 ? 'tended' : 'quiet'));
 const TIMES: [number, number][] = [
   [7, 0],
   [8, 0],
@@ -50,13 +54,12 @@ export function Me({ openPaywall, openPlans }: { openPaywall: (reason?: string) 
 
   return (
     <ScrollView style={{ backgroundColor: t.paper }} contentContainerStyle={{ paddingTop: inset.top + 18, paddingHorizontal: 22, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
-      <Label>You</Label>
-      <Display style={{ fontSize: 34, marginTop: 6 }}>Make it yours</Display>
+      <Display>Make it yours</Display>
 
-      <Pressable onPress={openPlans} style={[styles.premium, { backgroundColor: t.ink }]}>
-        <Text style={{ fontFamily: FONTS.display, fontSize: 22, color: t.paper }}>{isPremium ? 'Ovella Plus is on' : 'Try Ovella Plus free'}</Text>
-        <Body style={{ color: t.paper, opacity: 0.75, marginTop: 4, fontSize: 14 }}>
-          {isPremium ? 'Your full plan, every lesson and your patterns. Thank you.' : 'Your full daily plan, meal swaps, every lesson and your patterns.'}
+      <Pressable onPress={openPlans} style={[styles.premium, { backgroundColor: t.hero }]}>
+        <Text style={{ fontFamily: FONTS.display, fontSize: 22, lineHeight: 29, color: t.ink }}>{isPremium ? 'Ovella Plus is on' : 'Ovella Plus'}</Text>
+        <Body style={{ color: t.ink, marginTop: 4, fontSize: 15 }}>
+          {isPremium ? 'Your full plan, every lesson and your patterns. Thank you, truly.' : 'Your full daily plan, meal swaps, every lesson and your patterns.'}
         </Body>
       </Pressable>
 
@@ -96,13 +99,13 @@ export function Me({ openPaywall, openPlans }: { openPaywall: (reason?: string) 
                 if (locked) openPaywall('Unlock every colour theme');
                 else update({ themeId: th.id });
               }}
-              style={[styles.theme, { backgroundColor: th.paper, borderColor: on ? t.accent : t.line, borderWidth: on ? 2 : 1 }]}
+              style={[styles.theme, { backgroundColor: th.hero, borderColor: on ? t.accent : t.line, borderWidth: on ? 2 : 1 }]}
             >
-              <View style={[styles.swatch, { backgroundColor: th.accent }]} />
-              <Text style={{ fontFamily: FONTS.medium, color: th.soft, fontSize: 11 }}>
-                {th.name}
-                {locked ? ' \u{1F512}' : ''}
-              </Text>
+              <Bloom petals={SWATCH} size={46} leaves={false} theme={th} />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+                <Text style={{ fontFamily: FONTS.medium, color: th.ink, fontSize: 13 }}>{th.name}</Text>
+                {locked ? <Icon name="lock" size={13} color={th.ink} /> : null}
+              </View>
             </Pressable>
           );
         })}
@@ -161,13 +164,14 @@ export function Me({ openPaywall, openPlans }: { openPaywall: (reason?: string) 
       ) : (
         <Row title="Test build: turn Plus off" onPress={() => update({ testPremium: false })} />
       )}
+      <Row title="Retake the quiz" onPress={() => update({ onboarded: false })} />
       <Row title="Help and contact" onPress={() => Linking.openURL(SUPPORT_URL).catch(() => {})} />
       <Row title="Privacy Policy" onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} />
       <Row title="Terms of Use" onPress={() => Linking.openURL(TERMS_URL).catch(() => {})} />
       <Row
         title="Start over"
         onPress={() =>
-          Alert.alert('Start over?', 'This deletes your logs, plan and settings from this phone.', [
+          Alert.alert('Start over?', 'This deletes your garden, logs and settings from this phone. It can\u2019t be undone.', [
             { text: 'Cancel', style: 'cancel' },
             { text: 'Delete', style: 'destructive', onPress: reset },
           ])
@@ -194,8 +198,7 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, height: 48, fontSize: 16 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   themes: { flexDirection: 'row', justifyContent: 'space-between' },
-  theme: { width: '23%', borderRadius: 16, paddingVertical: 14, alignItems: 'center' },
-  swatch: { width: 18, height: 18, borderRadius: 9, marginBottom: 6 },
+  theme: { width: '23%', borderRadius: 16, paddingVertical: 14, alignItems: 'center', gap: 6 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1 },
   note: { borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 26 },
 });

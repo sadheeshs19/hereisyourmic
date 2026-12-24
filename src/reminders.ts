@@ -2,10 +2,10 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 const LINES = [
-  'Your plan for today is ready. Breakfast first.',
-  'Small steps count. Open today\u2019s plan.',
-  'How are you feeling today? A 10-second log helps you spot patterns.',
-  'Today\u2019s gentle movement is waiting. Ten minutes is enough.',
+  'Your plan is ready. Breakfast first, everything else after.',
+  'One small thing for you today. Come and pick it.',
+  'How are you, really? It takes ten seconds to say.',
+  'A new petal opened today. Come and see.',
 ];
 
 async function allowed() {
@@ -44,13 +44,17 @@ export function timeLabel(hour: number, minute: number) {
   return `${h}:${`${minute}`.padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
 }
 
-// Sent the day before a free trial turns into a paid plan, as the paywall promises.
+// Apple needs a cancellation at least 24 hours before a trial ends, so a reminder on the
+// last day would come too late to be useful. This one goes out two days before the end.
+export const trialReminderDay = (trialDays: number) => Math.max(1, trialDays - 2);
+
 export async function scheduleTrialReminder(trialDays: number) {
   try {
     if (!(await allowed())) return;
-    const when = new Date(Date.now() + Math.max(1, trialDays - 1) * 24 * 60 * 60 * 1000);
+    const when = new Date(Date.now() + trialReminderDay(trialDays) * 24 * 60 * 60 * 1000);
     await Notifications.scheduleNotificationAsync({
-      content: { title: 'Your Ovella trial ends tomorrow', body: 'Keep your plan, or cancel any time in your store subscriptions before then.' },
+      identifier: 'trial-ending',
+      content: { title: 'Your Ovella Plus trial ends in 2 days', body: 'Happy? Do nothing. Not for you? Cancel today in your store subscriptions and you won\u2019t be charged.' },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: 'daily' },
     });
   } catch {}

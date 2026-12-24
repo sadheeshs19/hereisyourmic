@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
-import { createContext, useContext, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Icon } from './icons';
 import { FONTS, THEMES, type Theme } from './theme';
 import { useStore } from './store';
 import { usePurchases } from './purchases';
@@ -21,12 +22,22 @@ export function tap() {
   Haptics.selectionAsync().catch(() => {});
 }
 
+export function useReduceMotion() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setOn).catch(() => {});
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setOn);
+    return () => sub.remove();
+  }, []);
+  return on;
+}
+
 type TProps = { children: ReactNode; style?: StyleProp<TextStyle>; numberOfLines?: number };
 
 export function Display({ children, style, numberOfLines }: TProps) {
   const t = useTheme();
   return (
-    <Text numberOfLines={numberOfLines} style={[{ fontFamily: FONTS.display, color: t.ink, fontSize: 34, letterSpacing: -0.3 }, style]}>
+    <Text numberOfLines={numberOfLines} style={[{ fontFamily: FONTS.display, color: t.ink, fontSize: 30, lineHeight: 38, letterSpacing: -0.3 }, style]}>
       {children}
     </Text>
   );
@@ -43,7 +54,7 @@ export function Body({ children, style, numberOfLines }: TProps) {
 
 export function Label({ children, style }: TProps) {
   const t = useTheme();
-  return <Text style={[{ fontFamily: FONTS.medium, color: t.soft, fontSize: 14, letterSpacing: 0.1 }, style]}>{children}</Text>;
+  return <Text style={[{ fontFamily: FONTS.medium, color: t.soft, fontSize: 14 }, style]}>{children}</Text>;
 }
 
 export function Button({
@@ -64,6 +75,8 @@ export function Button({
   const fg = kind === 'primary' ? t.accentInk : t.ink;
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={() => {
         tap();
@@ -80,54 +93,38 @@ export function Button({
   );
 }
 
-export function Choice({ title, sub, selected, onPress, right }: { title: string; sub?: string; selected: boolean; onPress: () => void; right?: string }) {
+export function Choice({ title, sub, selected, onPress, multi }: { title: string; sub?: string; selected: boolean; onPress: () => void; multi?: boolean }) {
   const t = useTheme();
   return (
     <Pressable
+      accessibilityRole={multi ? 'checkbox' : 'radio'}
+      accessibilityState={{ checked: selected }}
       onPress={() => {
         tap();
         onPress();
       }}
-      style={({ pressed }) => [
-        styles.choice,
-        { backgroundColor: selected ? t.ink : t.card, borderColor: selected ? t.ink : t.line, opacity: pressed ? 0.9 : 1 },
-      ]}
+      style={({ pressed }) => [styles.choice, { backgroundColor: selected ? t.hero : t.card, borderColor: selected ? t.accent : t.line, opacity: pressed ? 0.9 : 1 }]}
     >
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: FONTS.medium, fontSize: 17, color: selected ? t.paper : t.ink }}>{title}</Text>
-        {sub ? <Text style={{ fontFamily: FONTS.body, fontSize: 13, marginTop: 2, color: selected ? t.paper : t.faint, opacity: 0.85 }}>{sub}</Text> : null}
+        <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: t.ink }}>{title}</Text>
+        {sub ? <Text style={{ fontFamily: FONTS.body, fontSize: 14, marginTop: 2, color: t.soft }}>{sub}</Text> : null}
       </View>
-      {right ? <Text style={{ fontFamily: FONTS.bold, fontSize: 11, letterSpacing: 1, color: selected ? t.paper : t.accent }}>{right}</Text> : null}
-    </Pressable>
-  );
-}
-
-export function IconButton({ glyph, label, onPress, active }: { glyph: string; label: string; onPress: () => void; active?: boolean }) {
-  const t = useTheme();
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      onPress={() => {
-        tap();
-        onPress();
-      }}
-      style={({ pressed }) => [styles.icon, { borderColor: active ? t.accent : t.line, backgroundColor: active ? t.accent : t.card, opacity: pressed ? 0.8 : 1 }]}
-    >
-      <Text style={{ fontSize: 20, color: active ? t.accentInk : t.ink }}>{glyph}</Text>
-      <Text style={{ fontFamily: FONTS.medium, fontSize: 11, color: active ? t.accentInk : t.soft, marginTop: 2 }}>{label}</Text>
+      <View style={[styles.tick, { borderRadius: multi ? 8 : 12, borderColor: selected ? t.accent : t.faint, backgroundColor: selected ? t.accent : 'transparent' }]}>
+        {selected ? <Icon name="check" size={16} color={t.accentInk} /> : null}
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  btn: { height: 56, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, borderWidth: 1 },
-  choice: { flexDirection: 'row', alignItems: 'center', paddingVertical: 16, paddingHorizontal: 18, borderRadius: 16, borderWidth: 1, marginBottom: 10 },
-  icon: { width: 70, height: 62, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  btn: { minHeight: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, borderWidth: 1 },
+  choice: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 18, borderRadius: 20, borderWidth: 1.5, marginBottom: 10, gap: 12 },
+  tick: { width: 24, height: 24, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
-  return <View style={[{ backgroundColor: t.card, borderColor: t.line, borderWidth: 1, borderRadius: 20, padding: 18 }, style]}>{children}</View>;
+  return <View style={[{ backgroundColor: t.card, borderRadius: 24, padding: 18 }, style]}>{children}</View>;
 }
 
 export function Chip({ title, on, onPress, color }: { title: string; on: boolean; onPress: () => void; color?: string }) {
@@ -135,11 +132,13 @@ export function Chip({ title, on, onPress, color }: { title: string; on: boolean
   const c = color ?? t.ink;
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: on }}
       onPress={() => {
         tap();
         onPress();
       }}
-      style={({ pressed }) => [{ paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999, borderWidth: 1, borderColor: on ? c : t.line, backgroundColor: on ? c : t.card, opacity: pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [{ paddingHorizontal: 14, paddingVertical: 11, borderRadius: 999, borderWidth: 1, borderColor: on ? c : t.line, backgroundColor: on ? c : t.paper, opacity: pressed ? 0.85 : 1 }]}
     >
       <Text style={{ fontFamily: FONTS.medium, fontSize: 14, color: on ? t.paper : t.ink }}>{title}</Text>
     </Pressable>
@@ -162,7 +161,7 @@ export function Scale({ value, onChange, low, high }: { value?: number; onChange
                 tap();
                 onChange(n);
               }}
-              style={{ width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: on ? t.accent : t.line, backgroundColor: on ? t.accent : t.card }}
+              style={{ width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: on ? t.accent : t.line, backgroundColor: on ? t.accent : t.paper }}
             >
               <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: on ? t.accentInk : t.soft }}>{n}</Text>
             </Pressable>
@@ -170,8 +169,8 @@ export function Scale({ value, onChange, low, high }: { value?: number; onChange
         })}
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
-        <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: t.faint }}>{low}</Text>
-        <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: t.faint }}>{high}</Text>
+        <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.faint }}>{low}</Text>
+        <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.faint }}>{high}</Text>
       </View>
     </View>
   );

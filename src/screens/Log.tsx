@@ -1,6 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Bloom } from '../Bloom';
+import { pastBlooms } from '../garden';
+import { Icon } from '../icons';
 import { usePurchases } from '../purchases';
 import { addDays, bleeding, cycleInfo, dayKey, fromKey, useStore, type Flow, type State } from '../store';
 import { FONTS } from '../theme';
@@ -36,7 +39,7 @@ function insights(s: State) {
     out.push(
       energyWith > energyWithout
         ? `Your energy was ${energyWith.toFixed(1)} on days you moved, and ${energyWithout.toFixed(1)} on days you didn\u2019t.`
-        : `Your energy was a little lower on days you moved (${energyWith.toFixed(1)} vs ${energyWithout.toFixed(1)}). Try an easier option on tired days.`,
+        : `Your energy was a little lower on days you moved (${energyWith.toFixed(1)} vs ${energyWithout.toFixed(1)}). Easier options are there on tired days.`,
     );
   }
 
@@ -70,6 +73,7 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
   const log = s.logs[day] ?? { symptoms: [] };
   const cycle = cycleInfo(s, today);
   const strip = useMemo(() => Array.from({ length: 14 }, (_, i) => addDays(today, -13 + i)), [today]);
+  const past = useMemo(() => pastBlooms(s, today), [s, today]);
   const notes = useMemo(() => (isPremium ? insights(s) : []), [isPremium, s]);
 
   const toggleSymptom = (x: string) => {
@@ -81,8 +85,7 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
 
   return (
     <ScrollView style={{ backgroundColor: t.paper }} contentContainerStyle={{ paddingTop: inset.top + 18, paddingHorizontal: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
-      <Label>Check-in</Label>
-      <Text style={{ fontFamily: FONTS.display, fontSize: 32, color: t.ink, marginTop: 6, letterSpacing: -0.6 }}>{label}</Text>
+      <Text accessibilityRole="header" style={{ fontFamily: FONTS.display, fontSize: 30, lineHeight: 38, color: t.ink }}>{label === 'Today' ? 'How was today?' : label}</Text>
 
       <ScrollView
         ref={stripRef}
@@ -104,9 +107,9 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
               }}
               style={[styles.day, { borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.card, opacity: lockedDay ? 0.5 : 1 }]}
             >
-              <Text style={{ fontFamily: FONTS.medium, fontSize: 11, color: on ? t.paper : t.faint }}>{fromKey(d).toLocaleDateString(undefined, { weekday: 'narrow' })}</Text>
+              <Text style={{ fontFamily: FONTS.medium, fontSize: 12, color: on ? t.paper : t.faint }}>{fromKey(d).toLocaleDateString(undefined, { weekday: 'narrow' })}</Text>
               <Text style={{ fontFamily: FONTS.bold, fontSize: 16, color: on ? t.paper : t.ink, marginTop: 2 }}>{fromKey(d).getDate()}</Text>
-              <View style={[styles.mini, { backgroundColor: bleeding(f) ? t.blood : s.logs[d] ? t.leaf : 'transparent' }]} />
+              <View style={[styles.mini, { backgroundColor: bleeding(f) ? t.petalPeriod : s.logs[d] ? t.petalTended : 'transparent' }]} />
             </Pressable>
           );
         })}
@@ -147,11 +150,11 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
         />
       </Card>
 
-      <Label style={{ marginTop: 26, marginBottom: 10 }}>Your cycle</Label>
+      <Text accessibilityRole="header" style={[styles.h2, { color: t.ink }]}>Your garden</Text>
       <Card>
         {cycle.day ? (
           <>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 26, color: t.ink }}>
+            <Text style={{ fontFamily: FONTS.display, fontSize: 24, lineHeight: 31, color: t.ink }}>
               {cycle.estimated ? 'About day ' : 'Day '}
               {cycle.day}
             </Text>
@@ -171,12 +174,23 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
             ) : null}
           </>
         ) : (
-          <Body style={{ fontSize: 14 }}>Log the days you bleed above, and Ovella will keep a record of your cycle lengths to share with your doctor.</Body>
+          <Body style={{ fontSize: 14 }}>Log the days you bleed above. Each cycle becomes a flower here, and a record you can take to your doctor.</Body>
         )}
-        <Body style={{ fontSize: 12, marginTop: 10, color: t.faint }}>Ovella does not predict periods or fertile days, and is not a form of contraception.</Body>
+        {past.length ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 16, marginHorizontal: -18 }} contentContainerStyle={{ paddingHorizontal: 18, gap: 12 }}>
+            {past.map((b) => (
+              <View key={b.start} style={[styles.past, { backgroundColor: t.hero }]}>
+                <Bloom petals={b.petals} size={92} label={`A finished flower with ${b.days} petals`} />
+                <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: t.ink, marginTop: 6 }}>{b.days} days</Text>
+                <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.soft }}>from {fromKey(b.start).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</Text>
+              </View>
+            ))}
+          </ScrollView>
+        ) : null}
+        <Body style={{ fontSize: 13, lineHeight: 18, marginTop: 12, color: t.faint }}>Ovella does not predict periods or fertile days, and is not a form of contraception.</Body>
       </Card>
 
-      <Label style={{ marginTop: 26, marginBottom: 10 }}>Your patterns</Label>
+      <Text accessibilityRole="header" style={[styles.h2, { color: t.ink }]}>Your patterns</Text>
       {isPremium ? (
         <Card>
           {notes.length ? (
@@ -188,13 +202,16 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
           ) : (
             <Body style={{ fontSize: 14 }}>Log on 5 days or more and your patterns will show here.</Body>
           )}
-          <Body style={{ fontSize: 12, marginTop: 6, color: t.faint }}>Patterns from your own logs, not medical advice.</Body>
+          <Body style={{ fontSize: 13, marginTop: 6, color: t.faint }}>Patterns from your own logs, not medical advice.</Body>
         </Card>
       ) : (
         <Pressable onPress={() => openPaywall('See patterns in how you feel')}>
           <Card>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 19, color: t.ink }}>{'\u{1F512}'}  See what helps you</Text>
-            <Body style={{ fontSize: 14, marginTop: 4 }}>Ovella Plus links your logs to your sleep, movement and cycle, so you can see what makes your good days good.</Body>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Icon name="lock" size={20} color={t.accent} />
+              <Text style={{ fontFamily: FONTS.bold, fontSize: 17, color: t.ink }}>What your good days share</Text>
+            </View>
+            <Body style={{ fontSize: 14, marginTop: 4 }}>Ovella Plus sets your logs next to your sleep and movement, so you can see what tends to go together.</Body>
           </Card>
         </Pressable>
       )}
@@ -204,6 +221,8 @@ export function Log({ openPaywall }: { openPaywall: (reason?: string) => void })
 
 const styles = StyleSheet.create({
   day: { width: 46, paddingVertical: 8, borderRadius: 16, borderWidth: 1, alignItems: 'center' },
+  h2: { fontFamily: FONTS.display, fontSize: 22, lineHeight: 29, marginTop: 30, marginBottom: 12 },
+  past: { borderRadius: 22, paddingVertical: 14, width: 124, alignItems: 'center' },
   mini: { width: 6, height: 6, borderRadius: 3, marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   note: { borderWidth: 1, borderRadius: 14, padding: 12, marginTop: 14, minHeight: 70, fontSize: 15, textAlignVertical: 'top' },

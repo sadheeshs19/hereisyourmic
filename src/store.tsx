@@ -21,11 +21,14 @@ export type State = {
   goals: string[];
   diet: Diet;
   level: 1 | 2 | 3;
+  hard: string; // what makes days hard, from the 1.1 quiz
+  quizV: number; // 2 = answered the 1.1 quiz, which also shapes the plan
   cycleType: string;
   lastStartGuess: string; // a rough day from onboarding, used until real period days are logged
   logs: Record<string, DayLog>;
   done: Record<string, string[]>; // plan items ticked off, by day
   water: Record<string, number>;
+  lighter: Record<string, boolean>; // days she asked to keep to one small thing
   swaps: Record<string, Record<string, number>>; // day -> slot -> how many times swapped
   readLessons: string[];
   reminderOn: boolean;
@@ -42,11 +45,14 @@ const initial: State = {
   goals: [],
   diet: 'any',
   level: 1,
+  hard: '',
+  quizV: 0,
   cycleType: '',
   lastStartGuess: '',
   logs: {},
   done: {},
   water: {},
+  lighter: {},
   swaps: {},
   readLessons: [],
   reminderOn: false,

@@ -1,0 +1,40 @@
+# Builds the Ovella 1.1 iPhone app on Expo's servers (EAS). It does NOT upload to App Store
+# Connect, TestFlight or App Review: there is no submit step here on purpose.
+# Runs only for a commit on ovella-theme-1-1 whose message contains "[eas build]".
+# Needs the same repository secrets as the 1.0 workflow: EXPO_TOKEN and OVELLA_RC_IOS_KEY.
+name: Ovella 1.1 EAS build (no submit)
+
+on:
+  push:
+    branches: [ovella-theme-1-1]
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    if: contains(github.event.head_commit.message, '[eas build]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install packages
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Pass the RevenueCat key to the build
+        env:
+          RC_KEY: ${{ secrets.OVELLA_RC_IOS_KEY }}
+        run: |
+          test -n "$RC_KEY"
+          jq --arg k "$RC_KEY" '.build.production.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY = $k' eas.json > eas.tmp && mv eas.tmp eas.json
+      - name: Build on Expo
+        run: eas build --platform ios --profile production --non-interactive --wait

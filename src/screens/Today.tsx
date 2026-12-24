@@ -1,245 +1,318 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { Meal, Slot } from '../data/meals';
-import { FREE_ITEMS, PLAN_ITEMS, SLOTS, planFor } from '../plan';
+import { Bloom, MoodFlower } from '../Bloom';
+import type { Slot } from '../data/meals';
+import { currentBloom } from '../garden';
+import { Icon } from '../icons';
+import { FREE_ITEMS, PLAN_ITEMS, planFor } from '../plan';
 import { usePurchases } from '../purchases';
-import { cycleInfo, dayKey, useStore } from '../store';
+import { dayKey, useStore } from '../store';
 import { FONTS } from '../theme';
-import { Body, Card, Label, tap, useTheme } from '../ui';
+import { Body, Button, Card, tap, useReduceMotion, useTheme } from '../ui';
+import { MOODS, MOOD_REPLY, greeting, sisterNote } from '../voice';
 
 const SLOT_NAME: Record<Slot, string> = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+function SectionTitle({ children }: { children: ReactNode }) {
+  const t = useTheme();
+  return (
+    <Text accessibilityRole="header" style={{ fontFamily: FONTS.display, fontSize: 22, lineHeight: 29, color: t.ink, marginTop: 30, marginBottom: 12 }}>
+      {children}
+    </Text>
+  );
+}
+
+type RowProps = {
+  first?: boolean;
+  label: string;
+  title: string;
+  why: string;
+  on: boolean;
+  onTick: () => void;
+  open?: boolean;
+  onOpen?: () => void;
+  onSwap?: () => void;
+  swapText?: string;
+  openText?: string;
+  children?: ReactNode;
+};
+
+function PlanRow({ first, label, title, why, on, onTick, open, onOpen, onSwap, swapText = 'Swap', openText = 'Recipe', children }: RowProps) {
+  const t = useTheme();
+  return (
+    <View style={[styles.row, first ? null : { borderTopWidth: 1, borderColor: t.line }]}>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: on }}
+        accessibilityLabel={`${label}, ${title}`}
+        hitSlop={12}
+        onPress={() => {
+          tap();
+          onTick();
+        }}
+        style={[styles.check, { borderColor: on ? t.leaf : t.faint, backgroundColor: on ? t.leaf : 'transparent' }]}
+      >
+        {on ? <Icon name="check" size={18} color={t.card} /> : null}
+      </Pressable>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: FONTS.medium, fontSize: 13, color: t.faint }}>{label}</Text>
+        <Text style={{ fontFamily: FONTS.bold, fontSize: 17, lineHeight: 23, color: t.ink, marginTop: 1 }}>{title}</Text>
+        <Body style={{ fontSize: 14, lineHeight: 20, marginTop: 2 }}>{why}</Body>
+        {open ? <View style={{ marginTop: 12 }}>{children}</View> : null}
+        {onOpen || onSwap ? (
+          <View style={styles.actions}>
+            {onOpen ? (
+              <Pressable accessibilityRole="button" hitSlop={10} onPress={onOpen}>
+                <Text style={{ fontFamily: FONTS.bold, color: t.accent, fontSize: 14 }}>{open ? 'Close' : openText}</Text>
+              </Pressable>
+            ) : null}
+            {onSwap ? (
+              <Pressable accessibilityRole="button" hitSlop={10} onPress={onSwap} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                <Icon name="swap" size={15} color={t.soft} />
+                <Text style={{ fontFamily: FONTS.medium, color: t.soft, fontSize: 14 }}>{swapText}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
 }
 
 export function Today({ openPaywall, goLog }: { openPaywall: (reason?: string) => void; goLog: () => void }) {
   const t = useTheme();
   const inset = useSafeAreaInsets();
-  const { s, toggleDone, setWater, swap } = useStore();
+  const still = useReduceMotion();
+  const { s, update, setLog, toggleDone, setWater, swap } = useStore();
   const { isPremium } = usePurchases();
   const [open, setOpen] = useState<string | null>(null);
   const today = dayKey();
   const plan = planFor(s, today);
   const done = s.done[today] ?? [];
-  const items = isPremium ? [...PLAN_ITEMS] : FREE_ITEMS;
-  const count = items.filter((i) => done.includes(i)).length;
+  const lighter = Boolean(s.lighter[today]);
+  const items: string[] = lighter ? ['habit'] : isPremium ? [...PLAN_ITEMS] : FREE_ITEMS;
+  const tended = items.filter((i) => done.includes(i)).length;
+  const allDone = tended === items.length;
   const water = s.water[today] ?? 0;
-  const cycle = cycleInfo(s, today);
-  const logged = Boolean(s.logs[today]);
-  const locked = (id: string) => !isPremium && !FREE_ITEMS.includes(id);
+  const bloom = currentBloom(s, today);
+  const mood = s.logs[today]?.mood;
 
-  const Check = ({ id }: { id: string }) => {
-    const on = done.includes(id);
+  const toggleOpen = (id: string) => {
+    tap();
+    if (!still) LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setOpen(open === id ? null : id);
+  };
+  const setLighter = (on: boolean) => {
+    tap();
+    if (!still) LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    update({ lighter: { ...s.lighter, [today]: on } });
+  };
+
+  const mealRow = (slot: Slot, first?: boolean) => {
+    const meal = plan.meals[slot];
     return (
-      <Pressable
-        accessibilityLabel={on ? 'Mark not done' : 'Mark done'}
-        hitSlop={10}
-        onPress={() => {
+      <PlanRow
+        key={slot}
+        first={first}
+        label={`${SLOT_NAME[slot]}, ${meal.mins} min`}
+        title={meal.name}
+        why={meal.why}
+        on={done.includes(slot)}
+        onTick={() => toggleDone(today, slot)}
+        open={open === slot}
+        onOpen={() => toggleOpen(slot)}
+        onSwap={() => {
           tap();
-          toggleDone(today, id);
+          if (isPremium) swap(today, slot);
+          else openPaywall('Swap any meal you don\u2019t fancy');
         }}
-        style={[styles.check, { borderColor: on ? t.leaf : t.line, backgroundColor: on ? t.leaf : 'transparent' }]}
+        swapText={isPremium ? 'Swap' : 'Swap with Plus'}
       >
-        {on ? <Text style={{ color: t.paper, fontSize: 15, fontFamily: FONTS.bold }}>{'\u2713'}</Text> : null}
-      </Pressable>
+        {meal.items.map((x) => (
+          <Body key={x} style={{ fontSize: 15 }}>
+            {'\u2022'}  {x}
+          </Body>
+        ))}
+        <View style={{ height: 10 }} />
+        {meal.steps.map((x, i) => (
+          <Body key={x} style={{ fontSize: 15, marginBottom: 4 }}>
+            {i + 1}.  {x}
+          </Body>
+        ))}
+      </PlanRow>
     );
   };
 
-  const MealCard = ({ slot, meal }: { slot: Slot; meal: Meal }) => {
-    const id = slot;
-    const isOpen = open === id;
-    if (locked(id)) {
-      return (
-        <Pressable onPress={() => openPaywall('Unlock your full daily plan')}>
-          <Card style={{ marginBottom: 12, opacity: 0.9 }}>
-            <Label>{SLOT_NAME[slot]}</Label>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 19, color: t.faint, marginTop: 6 }}>{'\u{1F512}'}  Part of Ovella Plus</Text>
-          </Card>
-        </Pressable>
-      );
-    }
-    return (
-      <Card style={{ marginBottom: 12 }}>
-        <Pressable
-          onPress={() => {
-            tap();
-            setOpen(isOpen ? null : id);
-          }}
-          style={styles.rowTop}
-        >
-          <View style={{ flex: 1, paddingRight: 12 }}>
-            <Label>{`${SLOT_NAME[slot]} \u00B7 ${meal.mins} min`}</Label>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: t.ink, marginTop: 6 }}>{meal.name}</Text>
-            <Body style={{ fontSize: 14, marginTop: 4 }}>{meal.why}</Body>
-          </View>
-          <Check id={id} />
-        </Pressable>
-        {isOpen ? (
-          <View style={{ marginTop: 12 }}>
-            <Label style={{ marginBottom: 6 }}>You need</Label>
-            {meal.items.map((x) => (
-              <Body key={x} style={{ fontSize: 14 }}>
-                {'\u2022'}  {x}
-              </Body>
-            ))}
-            <Label style={{ marginTop: 12, marginBottom: 6 }}>How</Label>
-            {meal.steps.map((x, i) => (
-              <Body key={x} style={{ fontSize: 14 }}>
-                {i + 1}.  {x}
-              </Body>
-            ))}
-          </View>
-        ) : null}
-        <View style={styles.actions}>
-          <Pressable onPress={() => setOpen(isOpen ? null : id)}>
-            <Text style={{ fontFamily: FONTS.medium, color: t.accent, fontSize: 13 }}>{isOpen ? 'Hide recipe' : 'See recipe'}</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => {
-              tap();
-              if (!isPremium) openPaywall('Swap any meal you don\u2019t fancy');
-              else swap(today, slot);
-            }}
-          >
-            <Text style={{ fontFamily: FONTS.medium, color: t.soft, fontSize: 13 }}>{'\u21BB'} Swap</Text>
-          </Pressable>
-        </View>
-      </Card>
-    );
-  };
+  const habitRow = (first?: boolean) => (
+    <PlanRow first={first} label="One small habit" title={plan.habit.text} why={plan.habit.why} on={done.includes('habit')} onTick={() => toggleDone(today, 'habit')} />
+  );
 
   return (
-    <ScrollView style={{ backgroundColor: t.paper }} contentContainerStyle={{ paddingTop: inset.top + 18, paddingHorizontal: 20, paddingBottom: 40 }}>
-      <Label>{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</Label>
-      <Text style={{ fontFamily: FONTS.display, fontSize: 32, color: t.ink, marginTop: 6, letterSpacing: -0.6 }}>
-        {greeting()}
-        {s.name ? `, ${s.name}` : ''}
-      </Text>
-
-      <View style={styles.topRow}>
-        <Pressable onPress={goLog} style={[styles.pill, { backgroundColor: t.card, borderColor: t.line }]}>
-          <View style={[styles.dot, { backgroundColor: t.blood }]} />
-          <Text style={{ fontFamily: FONTS.medium, color: t.ink, fontSize: 13 }}>
-            {cycle.day ? `${cycle.estimated ? 'About day' : 'Cycle day'} ${cycle.day}` : 'Log your period'}
+    <ScrollView style={{ backgroundColor: t.paper }} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+      {/* Garden bed. The extra block keeps the colour going when the page is pulled down. */}
+      <View style={{ position: 'absolute', top: -600, left: 0, right: 0, height: 600, backgroundColor: t.hero }} />
+      <View style={[styles.hero, { backgroundColor: t.hero, paddingTop: inset.top + 14 }]}>
+        <Text style={{ fontFamily: FONTS.medium, fontSize: 14, color: t.soft }}>{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
+        <Text accessibilityRole="header" style={{ fontFamily: FONTS.display, fontSize: 32, lineHeight: 40, color: t.ink, marginTop: 2 }}>
+          {greeting(s.name)}
+        </Text>
+        <Body style={{ color: t.ink, marginTop: 4 }}>{sisterNote(s, today)}</Body>
+        <Pressable accessibilityRole="button" accessibilityHint="Opens your check-in" onPress={goLog} style={{ alignItems: 'center', marginTop: 10 }}>
+          <Bloom petals={bloom.petals} size={236} label={`Your cycle flower, ${bloom.count} petals`} />
+          <Text style={{ fontFamily: FONTS.display, fontSize: 21, lineHeight: 28, color: t.ink, marginTop: 8 }}>
+            {bloom.day ? `${bloom.estimated ? 'About day' : 'Cycle day'} ${bloom.day}` : 'Your flower has started'}
+          </Text>
+          <Text style={{ fontFamily: FONTS.body, fontSize: 14, color: t.soft, marginTop: 1 }}>
+            {bloom.day ? 'One petal a day, for as long as it takes' : 'Log a period day whenever one comes'}
           </Text>
         </Pressable>
-        <View style={[styles.pill, { backgroundColor: t.card, borderColor: t.line }]}>
-          <Text style={{ fontFamily: FONTS.medium, color: t.ink, fontSize: 13 }}>
-            {count} of {items.length} done
+      </View>
+
+      <View style={{ paddingHorizontal: 20 }}>
+        <Card style={{ marginTop: -26 }}>
+          <Text accessibilityRole="header" style={{ fontFamily: FONTS.bold, fontSize: 17, color: t.ink }}>
+            {mood ? MOOD_REPLY[mood] : 'How are you, really?'}
           </Text>
-        </View>
-      </View>
-
-      <View style={[styles.bar, { backgroundColor: t.line }]}>
-        <View style={{ width: `${(count / items.length) * 100}%`, height: '100%', borderRadius: 4, backgroundColor: t.leaf }} />
-      </View>
-
-      {!logged ? (
-        <Pressable onPress={goLog} style={[styles.logCta, { backgroundColor: t.ink }]}>
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 18, color: t.paper }}>How do you feel today?</Text>
-            <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.paper, opacity: 0.75, marginTop: 2 }}>A 10-second check-in helps you spot patterns.</Text>
+          <View style={styles.moods}>
+            {MOODS.map(([n, name]) => {
+              const on = mood === n;
+              return (
+                <Pressable
+                  key={n}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: on }}
+                  accessibilityLabel={name}
+                  onPress={() => {
+                    tap();
+                    setLog(today, { mood: n });
+                  }}
+                  style={[styles.mood, { backgroundColor: on ? t.hero : 'transparent' }]}
+                >
+                  <View style={{ opacity: !mood || on ? 1 : 0.45 }}>
+                    <MoodFlower level={n} size={46} color={t.petalTended} />
+                  </View>
+                  <Text style={{ fontFamily: on ? FONTS.bold : FONTS.medium, fontSize: 13, color: on ? t.ink : t.soft, marginTop: 4 }}>{name}</Text>
+                </Pressable>
+              );
+            })}
           </View>
-          <Text style={{ color: t.paper, fontSize: 22 }}>{'\u203A'}</Text>
-        </Pressable>
-      ) : null}
-
-      <Label style={{ marginTop: 24, marginBottom: 10 }}>Today’s meals</Label>
-      {SLOTS.map((slot) => (
-        <MealCard key={slot} slot={slot} meal={plan.meals[slot]} />
-      ))}
-
-      <Label style={{ marginTop: 12, marginBottom: 10 }}>Gentle movement</Label>
-      {locked('move') ? (
-        <Pressable onPress={() => openPaywall('Unlock daily movement')}>
-          <Card style={{ marginBottom: 12 }}>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 19, color: t.faint }}>{'\u{1F512}'}  Part of Ovella Plus</Text>
-          </Card>
-        </Pressable>
-      ) : (
-        <Card style={{ marginBottom: 12 }}>
-          <Pressable onPress={() => setOpen(open === 'move' ? null : 'move')} style={styles.rowTop}>
-            <View style={{ flex: 1, paddingRight: 12 }}>
-              <Label>{`${plan.move.kind} \u00B7 ${plan.move.mins} min`}</Label>
-              <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: t.ink, marginTop: 6 }}>{plan.move.name}</Text>
-              <Body style={{ fontSize: 14, marginTop: 4 }}>{plan.move.why}</Body>
-            </View>
-            <Check id="move" />
-          </Pressable>
-          {open === 'move'
-            ? plan.move.steps.map((x, i) => (
-                <Body key={x} style={{ fontSize: 14, marginTop: i === 0 ? 12 : 0 }}>
-                  {i + 1}.  {x}
-                </Body>
-              ))
-            : null}
-          <View style={styles.actions}>
-            <Pressable onPress={() => setOpen(open === 'move' ? null : 'move')}>
-              <Text style={{ fontFamily: FONTS.medium, color: t.accent, fontSize: 13 }}>{open === 'move' ? 'Hide steps' : 'See steps'}</Text>
+          {mood ? (
+            <Pressable accessibilityRole="button" hitSlop={8} onPress={goLog} style={{ marginTop: 12, alignSelf: 'flex-start' }}>
+              <Text style={{ fontFamily: FONTS.bold, fontSize: 14, color: t.accent }}>Add sleep, energy or your period</Text>
             </Pressable>
-            <Pressable
-              onPress={() => {
-                tap();
-                swap(today, 'move');
-              }}
-            >
-              <Text style={{ fontFamily: FONTS.medium, color: t.soft, fontSize: 13 }}>{'\u21BB'} Something easier</Text>
-            </Pressable>
-          </View>
+          ) : null}
         </Card>
-      )}
 
-      <Label style={{ marginTop: 12, marginBottom: 10 }}>Today’s small habit</Label>
-      <Card style={{ marginBottom: 12 }}>
-        <View style={styles.rowTop}>
-          <View style={{ flex: 1, paddingRight: 12 }}>
-            <Text style={{ fontFamily: FONTS.display, fontSize: 20, color: t.ink }}>{plan.habit.text}</Text>
-            <Body style={{ fontSize: 14, marginTop: 4 }}>{plan.habit.why}</Body>
+        <SectionTitle>{allDone ? 'That\u2019s today tended' : lighter ? 'Just this one' : 'Today\u2019s ritual'}</SectionTitle>
+        <Card style={{ paddingVertical: 4 }}>
+          {lighter ? (
+            habitRow(true)
+          ) : (
+            <>
+              {mealRow('breakfast', true)}
+              {isPremium ? (
+                <>
+                  {mealRow('lunch')}
+                  {mealRow('dinner')}
+                  {mealRow('snack')}
+                  <PlanRow
+                    label={`${plan.move.kind}, ${plan.move.mins} min`}
+                    title={plan.move.name}
+                    why={plan.move.why}
+                    on={done.includes('move')}
+                    onTick={() => toggleDone(today, 'move')}
+                    open={open === 'move'}
+                    onOpen={() => toggleOpen('move')}
+                    openText="Steps"
+                    onSwap={() => {
+                      tap();
+                      swap(today, 'move');
+                    }}
+                    swapText="Try another"
+                  >
+                    {plan.move.steps.map((x, i) => (
+                      <Body key={x} style={{ fontSize: 15, marginBottom: 4 }}>
+                        {i + 1}.  {x}
+                      </Body>
+                    ))}
+                  </PlanRow>
+                </>
+              ) : null}
+              {habitRow()}
+            </>
+          )}
+        </Card>
+        {allDone && !lighter ? null : (
+          <Pressable accessibilityRole="button" hitSlop={6} onPress={() => setLighter(!lighter)} style={styles.lighter}>
+            <Text style={{ fontFamily: FONTS.bold, fontSize: 15, color: t.soft, textAlign: 'center' }}>{lighter ? 'Bring back the full plan' : 'Hard day? Make today lighter'}</Text>
+          </Pressable>
+        )}
+
+        {!isPremium && !lighter ? (
+          <View style={[styles.plus, { backgroundColor: t.hero }]}>
+            <Text style={{ fontFamily: FONTS.display, fontSize: 20, lineHeight: 27, color: t.ink }}>Also planned for you today</Text>
+            <View style={{ marginTop: 10, marginBottom: 16, gap: 8 }}>
+              {(
+                [
+                  ['meal', 'Lunch', plan.meals.lunch.name],
+                  ['meal', 'Dinner', plan.meals.dinner.name],
+                  ['move', 'Movement', plan.move.name],
+                ] as const
+              ).map(([icon, k, v]) => (
+                <View key={k} style={{ flexDirection: 'row', gap: 10 }}>
+                  <Icon name={icon} size={20} color={t.ink} />
+                  <Text style={{ flex: 1, fontFamily: FONTS.body, fontSize: 15, lineHeight: 20, color: t.ink }}>
+                    <Text style={{ fontFamily: FONTS.bold }}>{k}: </Text>
+                    {v}
+                  </Text>
+                </View>
+              ))}
+            </View>
+            <Button title="See Ovella Plus" onPress={() => openPaywall()} />
           </View>
-          <Check id="habit" />
-        </View>
-      </Card>
+        ) : null}
 
-      <Label style={{ marginTop: 12, marginBottom: 10 }}>Water</Label>
-      <Card>
-        <View style={styles.water}>
-          {Array.from({ length: 8 }).map((_, i) => {
-            const on = i < water;
-            return (
-              <Pressable
-                key={i}
-                accessibilityLabel={`${i + 1} glasses`}
-                onPress={() => {
-                  tap();
-                  setWater(today, water === i + 1 ? i : i + 1);
-                }}
-                style={[styles.glass, { borderColor: on ? t.accent : t.line, backgroundColor: on ? t.accent : 'transparent' }]}
-              />
-            );
-          })}
-        </View>
-        <Body style={{ fontSize: 13, marginTop: 10 }}>{water} of 8 glasses</Body>
-      </Card>
+        <SectionTitle>Water</SectionTitle>
+        <Card>
+          <View style={styles.water}>
+            {Array.from({ length: 8 }).map((_, i) => {
+              const on = i < water;
+              return (
+                <Pressable
+                  key={i}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${i + 1} glasses of water`}
+                  hitSlop={{ top: 8, bottom: 8, left: 3, right: 3 }}
+                  onPress={() => {
+                    tap();
+                    setWater(today, water === i + 1 ? i : i + 1);
+                  }}
+                  style={[styles.glass, { borderColor: on ? t.petalTended : t.line, backgroundColor: on ? t.petalTended : t.paper }]}
+                />
+              );
+            })}
+          </View>
+          <Body style={{ fontSize: 14, marginTop: 10 }}>{water ? `${water} ${water === 1 ? 'glass' : 'glasses'} so far` : 'Tap a glass each time you have one'}</Body>
+        </Card>
 
-      <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: t.faint, marginTop: 24, textAlign: 'center', lineHeight: 17 }}>
-        Ovella is for general wellness and is not medical advice.{'\n'}Talk to your doctor about your health.
-      </Text>
+        <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: t.faint, marginTop: 28, textAlign: 'center', lineHeight: 18 }}>
+          Ovella is for general wellness and is not medical advice. Talk to your doctor about your health.
+        </Text>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  topRow: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  pill: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
-  dot: { width: 8, height: 8, borderRadius: 4, marginRight: 8 },
-  bar: { height: 8, borderRadius: 4, overflow: 'hidden', marginTop: 14 },
-  logCta: { flexDirection: 'row', alignItems: 'center', borderRadius: 22, padding: 18, marginTop: 18 },
-  rowTop: { flexDirection: 'row', alignItems: 'flex-start' },
-  check: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  actions: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 },
+  hero: { paddingHorizontal: 22, paddingBottom: 50, borderBottomLeftRadius: 36, borderBottomRightRadius: 36 },
+  moods: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, marginHorizontal: -8 },
+  mood: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 18 },
+  row: { flexDirection: 'row', gap: 14, paddingVertical: 16 },
+  check: { width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', marginTop: 3 },
+  actions: { flexDirection: 'row', gap: 22, marginTop: 10 },
+  lighter: { minHeight: 48, justifyContent: 'center', marginTop: 4 },
+  plus: { borderRadius: 28, padding: 20, marginTop: 14 },
   water: { flexDirection: 'row', justifyContent: 'space-between' },
-  glass: { width: 28, height: 38, borderRadius: 8, borderWidth: 2 },
+  glass: { width: 30, height: 40, borderWidth: 1.5, borderTopLeftRadius: 6, borderTopRightRadius: 6, borderBottomLeftRadius: 13, borderBottomRightRadius: 13 },
 });
