@@ -1,0 +1,7 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "build": {
+    "production": { "environment": "production", "autoIncrement": true }
+  },
+  "submit": { "production": { "ios": { "appName": "Waqtara", "language": "en-US", "sku": "waqtara" } } }
+}

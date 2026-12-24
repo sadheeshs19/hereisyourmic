@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Waqtara",
+    "slug": "waqtara",
+    "owner": "vishhhhhh8",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#33265E",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.snowpark.waqtara",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      "./plugins/withoutPushEntitlement",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#33265E",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 170
+        }
+      ],
+      "expo-font",
+      "expo-notifications",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Waqtara uses your location to work out prayer times and the direction of the qibla where you are.",
+          "locationAlwaysPermission": false,
+          "locationAlwaysAndWhenInUsePermission": false,
+          "motionUsagePermission": false
+        }
+      ]
+    ]
+  }
+}
