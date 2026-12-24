@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Poselle",
+    "slug": "poselle",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "poselle",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E9E6F1",
+    "platforms": ["ios", "web"],
+    "ios": {
+      "bundleIdentifier": "com.snowpark.poselle",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#E9E6F1" }],
+      ["expo-camera", {
+        "cameraPermission": "Poselle uses the camera to show pose outlines over the live picture and to take your photo.",
+        "microphonePermission": "Poselle takes photos only. It does not record sound.",
+        "recordAudioAndroid": false,
+        "barcodeScannerEnabled": false
+      }],
+      ["expo-media-library", {
+        "photosPermission": "Poselle only adds the photos you choose to save. It does not look through your library.",
+        "savePhotosPermission": "Poselle adds the photos you choose to save to your Photos.",
+        "isAccessMediaLocationEnabled": false
+      }],
+      "expo-sharing",
+      "expo-font",
+      "expo-image",
+      "expo-web-browser"
+    ],
+    "experiments": { "typedRoutes": false },
+    "owner": "vishhhhhh8"
+  }
+}
