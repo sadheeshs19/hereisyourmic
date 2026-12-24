@@ -6,6 +6,7 @@ import { CreateOrJoin, Invite } from '../components/pairing';
 import { Btn, DemoBar, Icon, PadSheet, T, tap, useTheme } from '../components/ui';
 import { WidgetSteps } from '../components/widget-steps';
 import { PRIVACY_URL, TERMS_URL } from '../lib/legal';
+import { looksAbusive } from '../lib/filter';
 import { askPermission } from '../lib/notify';
 import { useStore } from '../lib/store';
 import { ROW } from '../lib/theme';
@@ -59,7 +60,8 @@ export default function Onboarding() {
           <View style={{ width: 28, height: 28, borderRadius: 6, borderWidth: 2.5, borderColor: t.text, backgroundColor: agreed ? t.text : 'transparent', alignItems: 'center', justifyContent: 'center' }}>{agreed ? <Icon name="check" size={20} color={t.desk} /> : null}</View>
           <T style={{ flex: 1 }}>I am 13 or older and agree to the terms: no threats, bullying, or sexual or illegal content. You can report or block at any time.</T>
         </Pressable>
-        <Btn title="Next" disabled={!agreed || !name.trim()} onPress={() => setStep('pair')} />
+        {looksAbusive(name) ? <T k="small" style={{ marginBottom: 12 }}>Choose another name. TwoPad doesn&apos;t allow threats, abuse or hate.</T> : null}
+        <Btn title="Next" disabled={!agreed || !name.trim() || looksAbusive(name)} onPress={() => setStep('pair')} />
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 26, marginTop: 16 }}>
           {[['Terms', TERMS_URL], ['Privacy', PRIVACY_URL]].map(([l, u]) => <Pressable key={l} accessibilityRole="link" hitSlop={12} onPress={() => void Linking.openURL(u)}><T k="small" style={{ textDecorationLine: 'underline' }}>{l}</T></Pressable>)}
         </View>
@@ -82,9 +84,8 @@ export default function Onboarding() {
     alerts: () => (
       <>
         <T k="title">Hear about new notes and moves</T>
-        <T style={{ marginTop: 10, marginBottom: 26 }}>{demo ? 'With a real partner, TwoPad tells you when they write or take a turn. The demo sends nothing.' : 'A short alert when your partner writes or takes a turn. It never shows what they wrote. It also helps the widget keep up.'}</T>
-        <Btn title={demo ? 'Next' : 'Turn on alerts'} onPress={() => { if (demo) setStep('widget'); else void askPermission().then(registerPush).finally(() => setStep('widget')); }} />
-        {demo ? null : <Btn quiet title="Not now" onPress={() => setStep('widget')} />}
+        <T style={{ marginTop: 10, marginBottom: 26 }}>{demo ? 'With a real partner, TwoPad tells you when they write or take a turn. The demo sends nothing.' : 'A short alert when your partner writes or takes a turn. It never shows what they wrote. It also helps the widget keep up. iOS asks you next.'}</T>
+        <Btn title={demo ? 'Next' : 'Continue'} onPress={() => { if (demo) setStep('widget'); else void askPermission().then(registerPush).finally(() => setStep('widget')); }} />
       </>
     ),
     widget: () => (

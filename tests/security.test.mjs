@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { DemoDb, ME } from '../src/lib/demo.ts';
 import { fails, sqlBackend, uid } from './backend.mjs';
 
 const [A, B, C, D] = [1, 2, 3, 4].map(uid);
@@ -116,4 +118,20 @@ test('push tokens belong to one person', async () => {
   await call(A, 'set_push_token', { p_token: 'ExponentPushToken[abc]' }); await call(B, 'set_push_token', { p_token: 'ExponentPushToken[abc]' });
   assert.deepEqual((await db.query('select name from public.profiles where expo_token is not null')).rows, [{ name: 'Bo' }]);
   assert.match(await fails(() => call(A, 'set_push_token', { p_token: 'nope' })), /bad_token/);
+});
+
+test('threats and slurs are refused before they are posted, on the server and in the demo', async () => {
+  const { call, pad } = await paired();
+  const round = await call(A, 'open_round', { p_pad: pad, p_kind: 'daily', p_questions: ['q:everyday:0'] });
+  const note = randomUUID();
+  await call(A, 'add_block', { p_pad: pad, p_id: note, p_kind: 'text', p_text: "You're killing it. Scunthorpe on Friday?" });
+  const bad = "I'll hurt you";
+  const tries = (block, r) => [['set_profile', { p_name: 'KYS' }], ['add_block', { p_pad: pad, p_id: randomUUID(), p_kind: 'check', p_text: bad }], ['save_block', { p_id: block, p_text: bad, p_rev: 1 }],
+    ['answer_round', { p_round: r, p_value: [bad] }], ['start_game', { p_pad: pad, p_kind: 'drawing', p_payload: { word: 'go die', strokes: [{ c: '#000', w: 1, p: [1, 1] }] } }]];
+  for (const [fn, args] of tries(note, round)) assert.match(await fails(() => call(A, fn, args)), /not_allowed/, `${fn} on the server`);
+  await call(A, 'answer_round', { p_round: round, p_value: ['Your laugh'] });
+  const demo = new DemoDb();
+  for (const [fn, args] of tries(note, round)) assert.throws(() => demo.call(ME, fn, args), /not_allowed/, `${fn} in the demo`);
+  const list = (f, re) => readFileSync(new URL(f, import.meta.url), 'utf8').match(re)[1];
+  assert.equal(list('../supabase/migrations/0001_twopad.sql', /t ~\* '\\y(.+)\\y' then/).replaceAll("''", "'"), list('../src/lib/filter.ts', /BAD = \/\\b(.+)\\b\/i/));
 });

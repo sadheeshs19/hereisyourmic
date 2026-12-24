@@ -216,6 +216,24 @@ end $$;
 create function app.plain(t text) returns text
 language sql immutable set search_path = '' as $$ select regexp_replace(lower(t), '[^a-z0-9]', '', 'g') $$;
 
+-- Refuses threats, abuse and slurs before anything is saved, wherever people can type.
+-- The same list is in src/lib/filter.ts. Keep the two in step.
+create function app.clean() returns trigger
+language plpgsql set search_path = '' as $$
+declare t text := case tg_table_name
+  when 'profiles' then to_jsonb(new) ->> 'name'
+  when 'blocks' then to_jsonb(new) ->> 'text'
+  when 'answers' then array_to_string(array(select jsonb_array_elements_text(to_jsonb(new) -> 'value')), E'\n')
+  else coalesce(to_jsonb(new) ->> 'secret', '') || ' ' || ((to_jsonb(new) -> 'state') - 'strokes')::text end;
+begin
+  if t ~* '\y(kill (yo)?u(rself)?|kys|hang yourself|i(''| wi)ll hurt you|you deserve to die|go die|worthless (bitch|whore|slut)|stupid (bitch|whore|slut)|f+u+c+k+ you|c+u+n+t+|n[i1]gg(er|a)s?|f[a4]gg?ots?|k[i1]kes?|rape you)\y' then raise exception 'not_allowed'; end if;
+  return new;
+end $$;
+create trigger clean before insert or update of name on public.profiles for each row execute function app.clean();
+create trigger clean before insert or update of text on public.blocks for each row execute function app.clean();
+create trigger clean before insert or update of value on public.answers for each row execute function app.clean();
+create trigger clean before insert or update of state, secret on public.games for each row execute function app.clean();
+
 create function app.release_due(p_pad uuid default null) returns void
 language plpgsql set search_path = '' as $$
 declare r record; v_page uuid;

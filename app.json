@@ -15,6 +15,15 @@
       "bundleIdentifier": "com.snowpark.twopad",
       "supportsTablet": false,
       "infoPlist": { "ITSAppUsesNonExemptEncryption": false },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyAccessedAPITypes": [
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults", "NSPrivacyAccessedAPITypeReasons": ["CA92.1", "1C8F.1"] },
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp", "NSPrivacyAccessedAPITypeReasons": ["C617.1", "0A2A.1", "3B52.1"] },
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryDiskSpace", "NSPrivacyAccessedAPITypeReasons": ["E174.1", "85F4.1"] },
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime", "NSPrivacyAccessedAPITypeReasons": ["35F9.1"] }
+        ]
+      },
       "entitlements": {
         "com.apple.security.application-groups": ["group.com.snowpark.twopad"],
         "aps-environment": "production"
@@ -26,7 +35,7 @@
       ["expo-image-picker", { "photosPermission": "TwoPad adds the photo you choose to the pad you share with your partner.", "cameraPermission": false, "microphonePermission": false }],
       ["expo-notifications", { "mode": "production" }],
       "expo-font",
-      "expo-secure-store",
+      ["expo-secure-store", { "faceIDPermission": false }],
       "expo-system-ui",
       "@react-native-community/datetimepicker",
       "@bacons/apple-targets"

@@ -1,6 +1,7 @@
 // The demo: a whole pad that lives on this phone, with a scripted partner called Robin.
 // It answers the same calls as the server so every screen can be tried without an account or a
 // second iPhone. Nothing here is sent anywhere, and the app says so on every screen.
+import { anyAbusive } from './filter.ts';
 import { gameLine, isWord, plain, winLine, type Block, type Game, type Page, type Round, type Snapshot, type Stroke } from './rules.ts';
 
 type RoundRow = Omit<Round, 'mine' | 'theirs' | 'theyAnswered'> & { answers: Record<string, string[]> };
@@ -26,6 +27,7 @@ export class DemoDb {
   call(me: string, fn: string, a: any): any {
     const f = (this as any)[`_${fn}`];
     if (!f) fail(`no_function_${fn}`);
+    if (fn !== 'report' && anyAbusive(a)) fail('not_allowed');
     return structuredCloneish(f.call(this, me, a));
   }
 

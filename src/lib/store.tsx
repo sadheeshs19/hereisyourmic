@@ -14,6 +14,7 @@ const START: Local = { onboarded: false, name: '', mode: null, padId: null, lock
 const KEY = 'twopad.local';
 
 const SAY: [RegExp, string][] = [
+  [/not_allowed/, "That can't go on the pad. TwoPad doesn't allow threats, abuse or hate."],
   [/not_member/, 'This pad has been closed.'], [/no_partner/, 'Your partner needs to join first.'], [/page_full/, 'This page is full. Turn the page to keep writing.'],
   [/bad_word/, 'Use one word, letters only, at least three of them.'], [/wrong_letter/, 'Your word has to start with the last letter of theirs.'], [/used_word/, 'That word is already in the chain.'],
   [/not_your_turn/, "It isn't your turn yet."], [/game_over/, 'This game has finished.'], [/bad_time/, 'Pick a time that is still to come.'], [/bad_date/, 'Pick today or an earlier day.'],

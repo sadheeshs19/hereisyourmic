@@ -54,7 +54,7 @@ Pair with a code. No public profiles, no strangers, no ads. Unpair, block, repor
 MAKE IT YOURS
 Doodles and photos on the pad. Notes that open on the day you choose. Five question packs, five themes, and your own papers, handwriting and game pieces. Turn to a new page whenever you like, and look back through the old ones.
 
-FREE
+EVERYTHING INCLUDED
 Every feature is included. There is nothing to buy in the app.
 
 Terms: https://twopad.netlify.app/terms.html
@@ -64,11 +64,7 @@ Privacy: https://twopad.netlify.app/privacy.html
 
 **Categories:** Lifestyle, then Social Networking. **Support URL:** https://twopad.netlify.app
 
-**Age rating:** answer that the app has user-generated content and messaging between users. No gambling, no contests, no unrestricted web access, no ads. The account holder answers these questions in App Store Connect.
-
-**Content rights:** the app shows no third-party content. The fonts are open licensed, and the questions, icon and artwork were made for TwoPad.
-
-**App privacy:** no tracking. Linked to the person, for app functionality: name, other user content, photos, user ID, device ID (push token).
+**Age rating, content rights and app privacy:** see the answers in [APP-REVIEW.md](APP-REVIEW.md).
 
 ## Screenshots
 
@@ -89,6 +85,6 @@ Ready in `store/screenshots/iphone-6.9`: ten pictures, 1320 x 2868, the 6.9-inch
 
 How they were made: the app screens are the real TwoPad code, paired through the real database rules and photographed in a browser at iPhone size. The widgets are the real widget code in an iPhone simulator. Ana and Robin are made up. Compare them with the first TestFlight build on an iPhone, and retake any that differ, before App Review.
 
-The pictures say "included" and not "free", because Apple's guideline 2.3.7 asks for no price wording in screenshots. The description says that the app is free.
+The pictures say "included" and not "free", because Apple's guideline 2.3.7 asks for no price wording in screenshots. The description says "nothing to buy" for the same reason, and the App Store itself shows the price as free.
 
 To make them again, follow the steps at the top of `store/tools/capture.mjs`.

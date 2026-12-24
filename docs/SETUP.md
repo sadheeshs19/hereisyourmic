@@ -61,12 +61,12 @@ The app links to `https://twopad.netlify.app`. Whether that address is free has 
 
 Reports are in Supabase, Table Editor, `reports`, with a copy of the reported note. Add a daily reminder to look. To remove an account, delete the person under Authentication, Users, then their pad in the `pads` table.
 
-## G. Store build, when you decide
+## G. Store build
 
 ```bash
 npx eas-cli@latest build --platform ios --profile production
 ```
-It stops with a plain message if a Supabase value from B is missing or is a secret key. It does not submit anything.
+It stops with a plain message if a Supabase value from B is missing or is a secret key. It does not submit anything. After the build is checked in internal TestFlight, follow `docs/APP-REVIEW.md` to submit it.
 
 ## Known limits
 
