@@ -50,7 +50,7 @@ export default function Paywall() {
       </ScrollView>
       <View style={{ backgroundColor: C.wine, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 24, paddingTop: 20, paddingBottom: ins.bottom + 8 }}>
         <Row style={{ justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          {price ? <Txt de w="bold" size={36} color={C.onWine}>{price}</Txt> : loading ? null : <Txt size={15} color={C.onWine} accessibilityRole="alert">{t.noPrice}</Txt>}
+          {price ? <Txt de w="bold" size={36} color={C.onWine}>{price}</Txt> : loading ? null : <Txt size={15} color={C.onWine} accessibilityRole="alert" style={{ flexShrink: 1 }}>{t.noPrice}</Txt>}
           <Txt size={15} color={C.wineDim} style={{ flexShrink: 1 }}>{t.once}</Txt>
         </Row>
         <Button kind="butter" label={price ? t.buy : t.retry} busy={busy || (!price && loading)} onPress={() => (price ? run(() => purchase(t)) : load())} style={{ marginTop: 12 }} />
