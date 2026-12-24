@@ -2,12 +2,12 @@
   "expo": {
     "name": "Sundew",
     "slug": "sundew",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "sundew",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#FBF6EF",
+    "backgroundColor": "#FFF9F6",
     "ios": {
       "bundleIdentifier": "com.snowpark.sundew",
       "supportsTablet": false,
@@ -19,7 +19,7 @@
       "package": "com.snowpark.sundew",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FBF6EF"
+        "backgroundColor": "#FFF9F6"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -40,13 +40,13 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 140,
-          "backgroundColor": "#FBF6EF"
+          "backgroundColor": "#FFF9F6"
         }
       ],
       [
         "expo-notifications",
         {
-          "color": "#5B3A68"
+          "color": "#6A3A66"
         }
       ],
       "expo-font",

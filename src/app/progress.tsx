@@ -47,8 +47,10 @@ export default function Progress() {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }}>
         <View style={st.statsRow}>
           <Big value={String(stats.afDays)} label="alcohol-free days" />
-          <Big value={money(stats.saved, profile.currency)} label="kept in pocket" />
+          <Big value={money(stats.saved, profile.currency)} label="not spent" />
         </View>
+
+        {stats.streak > 1 ? <Text style={[T.dim, { marginTop: 12, textAlign: 'center' }]}>{stats.streak} alcohol-free days in a row right now.</Text> : null}
 
         {/* Calendar */}
         <Card style={{ marginTop: 14 }}>
@@ -89,7 +91,7 @@ export default function Progress() {
                     style={[
                       st.cellDot,
                       l && l.drinks === 0 && { backgroundColor: C.dew },
-                      l && l.drinks > 0 && { backgroundColor: C.blushSoft, borderWidth: 1.5, borderColor: C.blush },
+                      l && l.drinks > 0 && { backgroundColor: C.sunSoft, borderWidth: 1.5, borderColor: C.sun },
                       k === todayKey && !l && { borderWidth: 2, borderColor: C.plum },
                       future && { opacity: 0.35 },
                     ]}
@@ -102,7 +104,7 @@ export default function Progress() {
           </View>
           <View style={st.legend}>
             <Legend color={C.dew} label="Alcohol-free" />
-            <Legend color={C.blushSoft} border={C.blush} label="Had a drink" />
+            <Legend color={C.sunSoft} border={C.sun} label="Had a drink" />
           </View>
           <Text style={[T.small, { marginTop: 8 }]}>Tap any past day to add or change it.</Text>
         </Card>
@@ -124,7 +126,7 @@ export default function Progress() {
                     width: 18,
                     height: Math.max(4, (w.drinks / maxW) * 120),
                     borderRadius: 6,
-                    backgroundColor: w.drinks > profile.weeklyLimit ? C.blush : C.dew,
+                    backgroundColor: w.drinks > profile.weeklyLimit ? C.sun : '#7FC7C4',
                     opacity: i === weeks.length - 1 ? 1 : 0.75,
                   }}
                 />
@@ -155,7 +157,7 @@ export default function Progress() {
               <Lock size={13} color={C.plum} />
               <Text style={T.h3}>See your patterns</Text>
             </View>
-            <Text style={[T.dim, { marginTop: 6 }]}>Your hardest day of the week, how your mood changes on alcohol-free days, and your notes in one place.</Text>
+            <Text style={[T.dim, { marginTop: 6 }]}>Which days ask the most of you, how your mood moves through the week, and your notes in one place.</Text>
             <PrimaryButton label="Unlock with Sundew Plus" style={{ marginTop: 14 }} onPress={() => router.push({ pathname: '/paywall', params: { from: 'insights' } })} />
           </Card>
         )}
@@ -200,8 +202,8 @@ function buildInsights(logs: Record<string, DayLog>): { title: string; body: str
     const easy = valid.reduce((m, x) => (x.a < m.a ? x : m));
     if (hard.a > 0) {
       out.push({
-        title: `${WEEKDAY_LONG[hard.i]} are your hardest day`,
-        body: `You average ${hard.a.toFixed(1)} drinks on ${WEEKDAY_LONG[hard.i]}. A small plan for that evening could make the biggest difference.`,
+        title: `${WEEKDAY_LONG[hard.i]} ask the most of you`,
+        body: `You average ${hard.a.toFixed(1)} drinks on ${WEEKDAY_LONG[hard.i]}. A small plan for that evening might help.`,
       });
     }
     if (easy.i !== hard.i) {
@@ -214,7 +216,7 @@ function buildInsights(logs: Record<string, DayLog>): { title: string; body: str
   if (afMoodN >= 2 && drMoodN >= 2) {
     const a = afMood / afMoodN;
     const d = drMood / drMoodN;
-    if (a > d + 0.2) out.push({ title: 'You feel better on alcohol-free days', body: `Your mood averages ${a.toFixed(1)} out of 5 on alcohol-free days, and ${d.toFixed(1)} on drinking days.` });
+    if (a > d + 0.2) out.push({ title: 'Your mood on alcohol-free days', body: `Your mood averages ${a.toFixed(1)} out of 5 on alcohol-free days, and ${d.toFixed(1)} on drinking days.` });
     else out.push({ title: 'Your mood is steady', body: `Your mood averages ${a.toFixed(1)} on alcohol-free days and ${d.toFixed(1)} on drinking days. Keep noting it and see how it changes.` });
   }
   const af = entries.filter(([, v]) => v.drinks === 0).length;
@@ -243,7 +245,7 @@ function Legend({ color, border, label }: { color: string; border?: string; labe
 const st = StyleSheet.create({
   statsRow: { flexDirection: 'row', gap: 10 },
   big: { flex: 1, backgroundColor: C.surface, borderRadius: 20, padding: 16 },
-  bigNum: { fontFamily: F.serif, fontSize: 32, color: C.plum },
+  bigNum: { fontFamily: F.medium, fontSize: 30, color: C.plum },
   navBtn: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
   calHead: { flexDirection: 'row', marginTop: 14 },
   calHeadText: { flex: 1, textAlign: 'center', fontFamily: F.medium, fontSize: 12, color: C.faint },

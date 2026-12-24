@@ -15,9 +15,9 @@ if (Platform.OS !== 'web') {
 }
 
 const LINES = [
-  'How was today? A 10-second check-in keeps you on track.',
-  'Time for your evening check-in. Every day counts, whatever the number.',
-  'Quick check-in: alcohol-free day, or a drink or two?',
+  'Good evening. How was today?',
+  'Dew is here whenever you’re ready.',
+  'A quiet minute for you.',
 ];
 
 // Asks for permission and schedules one daily reminder. Returns false if not allowed.

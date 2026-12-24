@@ -1,57 +1,42 @@
-# Builds the Sundew iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight).
-# Runs when the sundew-ios-build branch is pushed, or from GitHub: Actions -> "Sundew iOS build" -> Run workflow.
-# Needs two repository secrets: EXPO_TOKEN (an Expo access token) and SUNDEW_RC_IOS_KEY
-# (the Sundew App Store public SDK key from RevenueCat, starts with appl_).
-# Uploading to TestFlight does not send the app for App Store review.
-name: Sundew iOS build
+# Builds Sundew 1.1 for iPhone on Expo's servers (EAS).
+# Runs only when the sundew-1-1-build branch is pushed.
+# It does NOT upload to App Store Connect, so the 1.0 submission is never touched from here.
+# Needs two repository secrets: EXPO_TOKEN and SUNDEW_RC_IOS_KEY (RevenueCat public App Store key).
+name: Sundew 1.1 EAS build
 
 on:
   push:
     branches:
-      - sundew-ios-build
-  workflow_dispatch:
+      - sundew-1-1-build
 
 concurrency:
-  group: sundew-ios-build
+  group: sundew-1-1-build
   cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Use the newest stable Xcode
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Set up EAS
-        uses: expo/expo-github-action@v8
+      - uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
-      - name: Install packages
-        run: npm ci
-      - name: Typecheck
-        run: npx tsc --noEmit
-      - name: Check the RevenueCat key is set
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run test:plans
+      - name: Check Expo package versions
+        run: npx expo install --check
+      - name: Pass the RevenueCat key to the build
         env:
-          RC_IOS_KEY: ${{ secrets.SUNDEW_RC_IOS_KEY }}
+          RC_KEY: ${{ secrets.SUNDEW_RC_IOS_KEY }}
         run: |
-          if [ -z "$RC_IOS_KEY" ]; then echo "Add the SUNDEW_RC_IOS_KEY secret before building"; exit 1; fi
-      - name: Build the app (signing keys stored on Expo)
-        env:
-          EXPO_PUBLIC_RC_IOS_KEY: ${{ secrets.SUNDEW_RC_IOS_KEY }}
-        run: eas build --platform ios --profile production --local --non-interactive --output ${{ github.workspace }}/sundew.ipa
-      - name: Keep a copy of the build
-        uses: actions/upload-artifact@v4
-        with:
-          name: sundew-ios-${{ github.run_number }}
-          path: sundew.ipa
-          retention-days: 7
-      - name: Upload to App Store Connect
-        run: eas submit --platform ios --profile production --path sundew.ipa --non-interactive
+          if [ -z "$RC_KEY" ]; then echo "Add the SUNDEW_RC_IOS_KEY repository secret first."; exit 1; fi
+          jq --arg k "$RC_KEY" '.build.production.env.EXPO_PUBLIC_RC_IOS_KEY = $k' eas.json > eas.tmp && mv eas.tmp eas.json
+      - name: Build on Expo (no upload)
+        run: eas build --platform ios --profile production --non-interactive --wait

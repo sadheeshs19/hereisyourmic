@@ -149,23 +149,23 @@ export function Header({ title, close, right }: { title?: string; close?: boolea
 export function PlusBadge() {
   return (
     <View style={s.badge}>
-      <Text style={s.badgeText}>PLUS</Text>
+      <Text style={s.badgeText}>Plus</Text>
     </View>
   );
 }
 
 export const s = StyleSheet.create({
   primary: {
-    borderRadius: 18,
+    borderRadius: 28,
     minHeight: 56,
     paddingHorizontal: 24,
     alignItems: 'center',
     justifyContent: 'center',
   },
   primaryLabel: { color: C.white, fontFamily: F.semi, fontSize: 17, letterSpacing: 0.2 },
-  primarySub: { color: 'rgba(255,255,255,0.8)', fontFamily: F.medium, fontSize: 12, marginTop: 2 },
+  primarySub: { color: 'rgba(255,255,255,0.9)', fontFamily: F.medium, fontSize: 12, marginTop: 2 },
   secondary: {
-    borderRadius: 18,
+    borderRadius: 26,
     minHeight: 52,
     paddingHorizontal: 20,
     alignItems: 'center',
@@ -177,7 +177,7 @@ export const s = StyleSheet.create({
   secondaryLabel: { color: C.text, fontFamily: F.semi, fontSize: 16 },
   ghost: { paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
   ghostLabel: { color: C.dim, fontFamily: F.medium, fontSize: 14 },
-  card: { backgroundColor: C.surface, borderRadius: 22, padding: 18, ...shadow },
+  card: { backgroundColor: C.surface, borderRadius: 26, padding: 20, ...shadow },
   chip: {
     paddingHorizontal: 16,
     paddingVertical: 11,
@@ -201,21 +201,21 @@ export const s = StyleSheet.create({
     justifyContent: 'center',
   },
   stepSign: { fontSize: 26, color: C.plum, fontFamily: F.medium, marginTop: -2 },
-  stepValue: { minWidth: 110, textAlign: 'center', fontFamily: F.serif, fontSize: 40, color: C.text },
+  stepValue: { minWidth: 120, textAlign: 'center', fontFamily: F.medium, fontSize: 44, color: C.text },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8 },
-  headerBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
-  headerBtnGhost: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  headerBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
+  headerBtnGhost: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   headerTitle: { flex: 1, textAlign: 'center', fontFamily: F.semi, fontSize: 16, color: C.text },
-  badge: { backgroundColor: C.sun, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
-  badgeText: { color: C.text, fontFamily: F.semi, fontSize: 10, letterSpacing: 1 },
+  badge: { backgroundColor: C.lilac, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
+  badgeText: { color: C.text, fontFamily: F.semi, fontSize: 11.5 },
 });
 
 export const T = StyleSheet.create({
-  h1: { fontFamily: F.serif, fontSize: 32, lineHeight: 38, color: C.text },
-  h2: { fontFamily: F.serif, fontSize: 24, lineHeight: 30, color: C.text },
+  h1: { fontFamily: F.serif, fontSize: 34, lineHeight: 41, color: C.text },
+  h2: { fontFamily: F.serif, fontSize: 27, lineHeight: 34, color: C.text },
   h3: { fontFamily: F.semi, fontSize: 17, color: C.text },
   body: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.text },
   dim: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.dim },
   small: { fontFamily: F.medium, fontSize: 13, color: C.dim },
-  label: { fontFamily: F.semi, fontSize: 12, letterSpacing: 1.2, color: C.dim, textTransform: 'uppercase' },
+  label: { fontFamily: F.semi, fontSize: 14, color: C.dim },
 });

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { C } from '../lib/theme';
+import { Dew } from './Dew';
 
 // Small drawn icons so the app needs no icon font.
 export function Plus({ color = C.white, size = 18 }: { color?: string; size?: number }) {
@@ -65,42 +66,25 @@ export function Pause({ color = C.text, size = 16 }: { color?: string; size?: nu
   );
 }
 
+// Settings: two sliders.
 export function Gear({ color = C.dim, size = 18 }: { color?: string; size?: number }) {
+  const line = (left: number) => (
+    <View style={{ height: size * 0.34, justifyContent: 'center' }}>
+      <View style={{ height: 2, borderRadius: 1, backgroundColor: color }} />
+      <View style={{ position: 'absolute', left: size * left, width: size * 0.34, height: size * 0.34, borderRadius: size, backgroundColor: color }} />
+    </View>
+  );
   return (
-    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      {[0, 45, 90, 135].map(r => (
-        <View key={r} style={{ position: 'absolute', width: size, height: size / 4.5, borderRadius: 2, backgroundColor: color, transform: [{ rotate: `${r}deg` }] }} />
-      ))}
-      <View style={{ width: size * 0.62, height: size * 0.62, borderRadius: size, backgroundColor: color }} />
-      <View style={{ position: 'absolute', width: size * 0.28, height: size * 0.28, borderRadius: size, backgroundColor: C.bg }} />
+    <View style={{ width: size, height: size, justifyContent: 'space-evenly' }}>
+      {line(0.58)}
+      {line(0.08)}
     </View>
   );
 }
 
-// The Sundew mark: a rising sun with a dew drop beneath it.
+// The Sundew mark: Dew.
 export function Mark({ size = 28 }: { size?: number }) {
-  const sun = size * 0.62;
-  const drop = size * 0.34;
-  return (
-    <View style={{ width: size, height: size, alignItems: 'center' }}>
-      <View style={{ width: sun, height: sun / 2, overflow: 'hidden', marginTop: size * 0.12 }}>
-        <View style={{ width: sun, height: sun, borderRadius: sun, backgroundColor: C.sun }} />
-      </View>
-      <View style={{ width: size * 0.86, height: Math.max(2, size * 0.06), borderRadius: 2, backgroundColor: C.plum, marginTop: size * 0.03 }} />
-      <View
-        style={{
-          width: drop,
-          height: drop,
-          marginTop: size * 0.08,
-          backgroundColor: C.dew,
-          borderTopRightRadius: drop,
-          borderBottomLeftRadius: drop,
-          borderBottomRightRadius: drop,
-          transform: [{ rotate: '-45deg' }],
-        }}
-      />
-    </View>
-  );
+  return <Dew size={size} stage={1} shadow={false} />;
 }
 
 export function Check({ color = C.white, size = 14 }: { color?: string; size?: number }) {

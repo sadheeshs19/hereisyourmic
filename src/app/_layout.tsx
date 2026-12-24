@@ -1,5 +1,5 @@
-import { Fraunces_500Medium_Italic, Fraunces_600SemiBold } from '@expo-google-fonts/fraunces';
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold } from '@expo-google-fonts/figtree';
+import { Rosarivo_400Regular, Rosarivo_400Regular_Italic } from '@expo-google-fonts/rosarivo';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -16,11 +16,11 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 function Gate() {
   const { ready } = useStore();
   const [fontsLoaded] = useFonts({
-    Fraunces_600SemiBold,
-    Fraunces_500Medium_Italic,
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
+    Rosarivo_400Regular,
+    Rosarivo_400Regular_Italic,
+    Figtree_400Regular,
+    Figtree_500Medium,
+    Figtree_600SemiBold,
   });
   const done = ready && fontsLoaded;
   useEffect(() => {

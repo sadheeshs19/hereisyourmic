@@ -8,7 +8,7 @@ export const WHYS = [
   'Feel in control',
   'Fewer hangovers',
   'Health',
-  'Lose the wine belly',
+  'Feel good in my body',
   'Sharper at work',
   'Be a role model',
 ];
@@ -85,7 +85,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     name: 'Kombucha Mule',
-    vibe: 'Tangy, gut-friendly, fizzy',
+    vibe: 'Tangy, gingery, fizzy',
     ingredients: ['150 ml ginger kombucha', 'Juice of half a lime', 'Mint sprig', 'Ice'],
     method: 'Pour over ice in a tumbler, squeeze in lime, add mint.',
   },

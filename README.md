@@ -2,10 +2,12 @@
 
 Expo SDK 58 app (expo-router, RevenueCat via react-native-purchases 11.1.1, expo-notifications for a local daily reminder).
 Bundle id com.snowpark.sundew. Entitlement "plus" (Sundew Plus). Offering should hold $rc_annual and $rc_monthly.
-Planned prices (not yet confirmed): $39.99/year with a 7-day free trial, $9.99/month.
+Prices always come from the store. See design/THEME-1.1.md for the 1.1 theme, Dew, and the planned move to $49.99/year.
 
 Free: onboarding plan, daily check-in and drink log, weekly target, alcohol-free days, streak, money kept, calendar, craving tool, Get support page, reminder, lessons 1-3, 2 recipes.
-Plus: lessons 4-30, insights and notes, all 12 recipes.
+Plus: lessons 4-30, insights and notes, all 12 recipes, the Sunday letter, three more skies.
+
+Build 1.1: push sundew-theme-1-1 to the sundew-1-1-build branch. It builds on EAS and does not upload to App Store Connect.
 
 ## Test build on Android (no store needed)
     npm install

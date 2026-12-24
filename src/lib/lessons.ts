@@ -44,7 +44,7 @@ export const LESSONS: Lesson[] = [
     body: [
       'For many women the strongest pull comes at a set time: the end of the workday, dinner prep, or once the house goes quiet.',
       'That urge is often less about alcohol and more about a switch. A signal that says: you’re off duty now. The drink is doing a job.',
-      'If you can find another way to flip that switch, the pull gets weaker. A shower, a walk round the block, changing into soft clothes, a special alcohol-free drink in a nice glass.',
+      'There are other ways to flip that switch, and you get to choose which. A shower, a walk round the block, changing into soft clothes, a special alcohol-free drink in a nice glass.',
     ],
     try: 'Pick one “off duty” signal to try at your usual drinking time this week.',
   },
@@ -53,9 +53,9 @@ export const LESSONS: Lesson[] = [
     title: 'Cravings rise and fall',
     read: '2 min',
     body: [
-      'A craving feels like it will grow until you give in. In practice, most urges peak and then fade, often within 15 to 20 minutes.',
+      'A craving feels like it will grow until you give in. Many people find that if they wait a little while, it softens on its own.',
       'Think of it as a wave. You don’t have to fight it or obey it. You can ride it: notice it, breathe, and wait for it to pass.',
-      'Every time you ride one out, the next one tends to be a little easier.',
+      'Each time you ride one out, you learn a little more about what helps you.',
     ],
     try: 'Next time you feel the pull, open “I want a drink” and stay with the breathing for 3 minutes.',
   },
@@ -119,8 +119,8 @@ export const LESSONS: Lesson[] = [
     title: 'Alcohol and sleep',
     read: '2 min',
     body: [
-      'Many people find a drink helps them fall asleep, but later in the night they wake more, sleep more lightly, or wake feeling flat.',
-      'Lots of women who cut back say better sleep is the first thing they notice. It can take a little while, so give it a couple of weeks.',
+      'A drink can feel like the start of winding down. How the rest of the night feels is worth noticing for yourself.',
+      'Everyone is different, so treat it as a gentle experiment rather than something to get right.',
       'Try noting how you feel on mornings after alcohol-free nights compared with others.',
     ],
     try: 'Add a mood to tomorrow morning’s check-in and compare it over the week.',

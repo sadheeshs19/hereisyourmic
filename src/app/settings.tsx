@@ -1,17 +1,19 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import React, { useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Dew } from '../components/Dew';
 import { Chevron } from '../components/icons';
-import { Card, Chip, Header, Stepper, T, tap } from '../components/ui';
+import { Card, Chip, Header, PlusBadge, Stepper, T, tap } from '../components/ui';
 import { WHYS } from '../lib/content';
 import { LEGAL } from '../lib/legal';
 import { money } from '../lib/money';
 import { usePro } from '../lib/pro';
 import { cancelDaily, scheduleDaily } from '../lib/reminders';
 import { Goal, goalLabel, useStore } from '../lib/store';
-import { C, F } from '../lib/theme';
+import { C, F, SKIES, skyById } from '../lib/theme';
 
 const GOALS: Goal[] = ['cutback', 'break', 'free'];
 
@@ -24,7 +26,8 @@ function hourLabel(h: number) {
 export default function Settings() {
   const insets = useSafeAreaInsets();
   const { profile, updateProfile, resetAll } = useStore();
-  const { isPro, restore } = usePro();
+  const { isPro, restore, trialDays } = usePro();
+  const current = skyById(profile.sky, isPro).id;
   const [name, setName] = useState(profile.name);
   const [customWhy, setCustomWhy] = useState('');
   const allWhys = Array.from(new Set([...WHYS, ...profile.whys]));
@@ -64,6 +67,37 @@ export default function Settings() {
             style={st.input}
             maxLength={24}
           />
+        </Card>
+
+        <Text style={st.section}>Your sky</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          {SKIES.map(sk => (
+            <Pressable
+              key={sk.id}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: current === sk.id }}
+              accessibilityLabel={`${sk.name}${sk.free || isPro ? '' : ', with Plus'}`}
+              onPress={() => {
+                tap();
+                if (sk.free || isPro) updateProfile({ sky: sk.id });
+                else router.push({ pathname: '/paywall', params: { from: 'sky' } });
+              }}
+              style={[st.sky, current === sk.id && { borderColor: C.plum }]}
+            >
+              <LinearGradient colors={sk.sky} style={st.skyArt}>
+                <Dew size={58} stage={1} sky={sk} shadow={false} />
+              </LinearGradient>
+              <View style={{ flexDirection: 'row', alignItems: 'center', padding: 11 }}>
+                <Text style={[T.small, { flex: 1, color: C.text }]}>{sk.name}</Text>
+                {sk.free || isPro ? null : <PlusBadge />}
+              </View>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={st.section}>Your plan</Text>
+        <Card style={{ paddingVertical: 4 }}>
+          <Row label="Retake the quiz with Dew" onPress={() => router.push('/onboarding')} last />
         </Card>
 
         <Text style={st.section}>Your goal</Text>
@@ -140,7 +174,7 @@ export default function Settings() {
 
         <Text style={st.section}>Sundew Plus</Text>
         <Card style={{ paddingVertical: 4 }}>
-          <Row label={isPro ? 'Plus is active' : 'Try Plus free for 7 days'} onPress={() => (isPro ? null : router.push('/paywall'))} />
+          <Row label={isPro ? 'Plus is active' : trialDays ? `Try Plus free for ${trialDays} days` : 'See what’s in Plus'} onPress={() => (isPro ? null : router.push('/paywall'))} />
           <Row label="Restore purchases" onPress={() => restore()} last />
         </Card>
 
@@ -193,7 +227,9 @@ function Row({ label, onPress, last, danger }: { label: string; onPress: () => v
 }
 
 const st = StyleSheet.create({
-  section: { fontFamily: F.semi, fontSize: 12, letterSpacing: 1.2, color: C.dim, textTransform: 'uppercase', marginTop: 22, marginBottom: 10 },
+  sky: { width: '48%', flexGrow: 1, borderRadius: 22, borderWidth: 2, borderColor: C.line, backgroundColor: C.surface, overflow: 'hidden' },
+  skyArt: { height: 96, alignItems: 'center', justifyContent: 'center' },
+  section: { fontFamily: F.semi, fontSize: 14, color: C.dim, marginTop: 22, marginBottom: 10 },
   input: { marginTop: 8, backgroundColor: C.surface2, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontFamily: F.medium, fontSize: 17, color: C.text },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
 });

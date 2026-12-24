@@ -2,19 +2,22 @@ import { Redirect, router } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Chevron, Gear, Lock, Mark } from '../components/icons';
+import { Dew, Drop } from '../components/Dew';
+import { Chevron, Gear } from '../components/icons';
+import { Sky } from '../components/Sky';
 import { Card, PlusBadge, T, tap } from '../components/ui';
-import { addDays, dayKey, greeting, startOfWeek, WEEKDAYS } from '../lib/dates';
+import { addDays, dayKey, greeting, startOfWeek, WEEKDAY_LONG, WEEKDAYS } from '../lib/dates';
 import { FREE_LESSONS, LESSONS } from '../lib/lessons';
 import { money } from '../lib/money';
+import { dewLine, dewStage, needById, tinyPlan } from '../lib/plan';
 import { usePro } from '../lib/pro';
 import { computeStats, useStore } from '../lib/store';
-import { C, F } from '../lib/theme';
+import { C, F, shadow, skyById } from '../lib/theme';
 
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { profile, logs, lessonsDone, logDay } = useStore();
-  const { isPro } = usePro();
+  const { isPro, trialDays } = usePro();
 
   if (!profile.onboarded) return <Redirect href="/onboarding" />;
 
@@ -25,174 +28,185 @@ export default function Home() {
   const ws = startOfWeek(now);
   const limit = profile.weeklyLimit;
   const over = stats.thisWeek > limit;
-  const pct = limit > 0 ? Math.min(1, stats.thisWeek / limit) : stats.thisWeek > 0 ? 1 : 0;
+  const checkIns = Object.keys(logs).length;
+  const dew = dewStage(checkIns);
+  const sky = skyById(profile.sky, isPro);
+  const need = needById(profile.need);
+  const tiny = need ? tinyPlan(need, profile.moments) : null;
+  const mood = today ? (now.getHours() >= 21 ? 'sleepy' : 'happy') : 'awake';
 
   const nextLesson = LESSONS.find(l => !lessonsDone.includes(l.day)) ?? LESSONS[LESSONS.length - 1];
   const lessonLocked = nextLesson.day > FREE_LESSONS && !isPro;
+  const sceneH = insets.top + 384;
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 40, paddingHorizontal: 20 }}>
-      <View style={st.topRow}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <Mark size={30} />
-          <View>
-            <Text style={T.h3}>
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
+      {/* Dew's place */}
+      <Sky sky={sky} height={sceneH} />
+      <View style={{ height: sceneH, paddingTop: insets.top + 8, paddingHorizontal: 20 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+          <View style={{ flex: 1, paddingTop: 6 }}>
+            <Text accessibilityRole="header" style={[st.hello, { color: sky.ink }]}>
               {greeting(now)}
               {profile.name ? `, ${profile.name}` : ''}
             </Text>
-            <Text style={T.small}>{now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
+            <Text style={[T.dim, { color: sky.inkDim, marginTop: 2 }]}>{dewLine({ logged: !!today, drinks: today?.drinks ?? 0, hour: now.getHours(), checkIns })}</Text>
           </View>
+          <Pressable accessibilityRole="button" accessibilityLabel="Settings" hitSlop={6} onPress={() => router.push('/settings')} style={st.gearBtn}>
+            <Gear color={C.text} size={19} />
+          </Pressable>
         </View>
-        <Pressable accessibilityLabel="Settings" hitSlop={10} onPress={() => router.push('/settings')} style={st.gearBtn}>
-          <Gear color={C.dim} size={18} />
-        </Pressable>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 62 }}>
+          <Dew size={164} stage={dew.stage} mood={mood} sky={sky} float />
+        </View>
       </View>
 
-      {/* This week */}
-      <Card style={{ marginTop: 18 }}>
-        <Text style={T.label}>This week</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 6 }}>
-          <Text style={st.bigNum}>{stats.thisWeek}</Text>
-          <Text style={[T.dim, { marginLeft: 8, marginBottom: 9 }]}>
-            {limit > 0 ? `of ${limit} drinks` : `drink${stats.thisWeek === 1 ? '' : 's'} · target 0`}
-          </Text>
-        </View>
-        <View style={st.bar}>
-          <View style={[st.barFill, { width: `${pct * 100}%`, backgroundColor: over ? C.blush : C.dew }]} />
-        </View>
-        <Text style={[T.small, { marginTop: 8 }]}>
-          {over
-            ? 'A bit over this week. That’s okay, tomorrow is a fresh day.'
-            : limit > 0
-              ? `${limit - stats.thisWeek} left in your week. You’ve got this.`
-              : 'Every alcohol-free day counts.'}
-        </Text>
-        <View style={st.weekRow}>
-          {WEEKDAYS.map((w, i) => {
-            const d = addDays(ws, i);
-            const k = dayKey(d);
-            const l = logs[k];
-            const isToday = k === todayKey;
-            const future = k > todayKey;
-            return (
-              <View key={w} style={{ alignItems: 'center', flex: 1 }}>
-                <View
-                  style={[
-                    st.dot,
-                    l && l.drinks === 0 && { backgroundColor: C.dew, borderColor: C.dew },
-                    l && l.drinks > 0 && { backgroundColor: C.blushSoft, borderColor: C.blush },
-                    isToday && !l && { borderColor: C.plum, borderWidth: 2 },
-                    future && { opacity: 0.4 },
-                  ]}
-                >
-                  {l && l.drinks > 0 ? <Text style={st.dotNum}>{l.drinks}</Text> : null}
-                </View>
-                <Text style={[st.dotLabel, isToday && { color: C.text, fontFamily: F.semi }]}>{w[0]}</Text>
+      <View style={{ paddingHorizontal: 20, marginTop: -46 }}>
+        {/* Check-in */}
+        <Card>
+          {today ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <Text style={T.h2}>{today.drinks === 0 ? 'Alcohol-free today' : `${today.drinks} drink${today.drinks === 1 ? '' : 's'} today`}</Text>
+                <Text style={[T.dim, { marginTop: 2 }]}>
+                  {dew.toNext ? `${dew.name}. ${dew.toNext} more check-in${dew.toNext === 1 ? '' : 's'} and Dew grows again.` : 'Dew is in full bloom, thanks to you.'}
+                </Text>
               </View>
-            );
-          })}
-        </View>
-      </Card>
-
-      {/* Check-in */}
-      <Card style={{ marginTop: 14 }}>
-        {today ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <View style={{ flex: 1 }}>
-              <Text style={T.label}>Today</Text>
-              <Text style={[T.h2, { marginTop: 4, fontSize: 21 }]}>
-                {today.drinks === 0 ? 'Alcohol-free day' : `${today.drinks} drink${today.drinks === 1 ? '' : 's'}`}
-              </Text>
-              <Text style={[T.small, { marginTop: 4 }]}>{today.drinks === 0 ? 'Lovely. Your future self says thank you.' : 'Logged. Noticing is how change starts.'}</Text>
+              <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/log', params: { day: todayKey } })} style={st.editBtn}>
+                <Text style={st.editText}>Edit</Text>
+              </Pressable>
             </View>
-            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/log', params: { day: todayKey } })} style={st.editBtn}>
-              <Text style={st.editText}>Edit</Text>
-            </Pressable>
+          ) : (
+            <View>
+              <Text style={T.h2}>How was today?</Text>
+              <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    tap();
+                    logDay(todayKey, { drinks: 0 });
+                  }}
+                  style={({ pressed }) => [st.checkBtn, { backgroundColor: C.dew }, pressed && { opacity: 0.85 }]}
+                >
+                  <Text style={[st.checkText, { color: C.white }]}>Alcohol-free</Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push({ pathname: '/log', params: { day: todayKey } })}
+                  style={({ pressed }) => [st.checkBtn, { backgroundColor: C.lilacSoft, borderWidth: 1.5, borderColor: C.lilac }, pressed && { opacity: 0.85 }]}
+                >
+                  <Text style={[st.checkText, { color: C.text }]}>I had a drink</Text>
+                </Pressable>
+              </View>
+              <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/log', params: { day: dayKey(addDays(now, -1)) } })} hitSlop={10}>
+                <Text style={[st.quietLink, { marginTop: 14 }]}>Add yesterday instead</Text>
+              </Pressable>
+            </View>
+          )}
+        </Card>
+
+        {/* Craving */}
+        <Pressable accessibilityRole="button" onPress={() => router.push('/sos')} style={({ pressed }) => [st.sos, pressed && { opacity: 0.9 }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={st.sosTitle}>Want a drink right now?</Text>
+            <Text style={st.sosSub}>Breathe with Dew for three minutes first.</Text>
+          </View>
+          <Chevron color={C.white} size={11} />
+        </Pressable>
+
+        {/* This week */}
+        <Card style={{ marginTop: 14 }} onPress={() => router.push('/progress')}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
+            <Text style={T.h2}>This week</Text>
+            <Text style={T.small}>{limit > 0 ? `${stats.thisWeek} of ${limit} drinks` : `${stats.thisWeek} drink${stats.thisWeek === 1 ? '' : 's'}`}</Text>
+          </View>
+          <View style={st.weekRow}>
+            {WEEKDAYS.map((w, i) => {
+              const k = dayKey(addDays(ws, i));
+              const l = logs[k];
+              const isToday = k === todayKey;
+              return (
+                <View key={w} accessible accessibilityLabel={`${WEEKDAY_LONG[i].slice(0, -1)}: ${l ? (l.drinks === 0 ? 'alcohol-free' : `${l.drinks} drinks`) : 'no check-in'}`} style={{ alignItems: 'center', flex: 1 }}>
+                  <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+                    <Drop size={31} fill={l ? (l.drinks === 0 ? '#7FC7C4' : C.sunSoft) : C.bg} stroke={l ? (l.drinks === 0 ? '#7FC7C4' : C.sun) : isToday ? C.plum : C.line} strokeWidth={isToday && !l ? 2.4 : 1.8} />
+                    {l && l.drinks > 0 ? <Text style={st.dropNum}>{l.drinks}</Text> : null}
+                  </View>
+                  <Text style={[st.dayLabel, isToday && { color: C.text, fontFamily: F.semi }]}>{w}</Text>
+                </View>
+              );
+            })}
+          </View>
+          <Text style={[T.dim, { marginTop: 12 }]}>
+            {over && limit > 0
+              ? 'A little over the number you chose. That’s okay. Tomorrow is new.'
+              : limit > 0
+                ? stats.thisWeek === limit ? 'Right on the number you chose.' : `${limit - stats.thisWeek} left of the ${limit} you chose.`
+                : stats.thisWeek > 0
+                  ? 'Every day is its own day.'
+                  : 'One day at a time.'}
+          </Text>
+          <View style={st.stats}>
+            <Stat value={String(stats.afDays)} label="alcohol-free days" />
+            <Stat value={String(checkIns)} label={checkIns === 1 ? 'check-in' : 'check-ins'} />
+            <Stat value={money(stats.saved, profile.currency)} label="not spent" />
+          </View>
+        </Card>
+
+        {/* Plan */}
+        {tiny && need ? (
+          <View style={st.planCard}>
+            <Text style={T.label}>Your {need.plan} plan</Text>
+            <Text style={st.move}>
+              {tiny.when}, {tiny.then}
+            </Text>
           </View>
         ) : (
-          <View>
-            <Text style={T.label}>Check in</Text>
-            <Text style={[T.h2, { marginTop: 4, fontSize: 21 }]}>How was today?</Text>
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => {
-                  tap();
-                  logDay(todayKey, { drinks: 0 });
-                }}
-                style={[st.checkBtn, { backgroundColor: C.dew }]}
-              >
-                <Text style={[st.checkText, { color: C.white }]}>Alcohol-free</Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push({ pathname: '/log', params: { day: todayKey } })}
-                style={[st.checkBtn, { backgroundColor: C.surface2 }]}
-              >
-                <Text style={[st.checkText, { color: C.text }]}>I had a drink</Text>
-              </Pressable>
-            </View>
-            <Pressable onPress={() => router.push({ pathname: '/log', params: { day: dayKey(addDays(now, -1)) } })} hitSlop={8}>
-              <Text style={[T.small, { marginTop: 12, color: C.dew }]}>Log yesterday instead</Text>
-            </Pressable>
-          </View>
+          <Card style={{ marginTop: 14, backgroundColor: C.sunSoft }} onPress={() => router.push('/onboarding')}>
+            <Text style={T.h2}>Shape a plan around your evenings</Text>
+            <Text style={[T.dim, { marginTop: 4, color: C.text }]}>A few gentle questions from Dew. Your check-ins stay as they are.</Text>
+          </Card>
         )}
-      </Card>
 
-      {/* Stats */}
-      <View style={st.statsRow}>
-        <Stat value={String(stats.afDays)} label="alcohol-free days" />
-        <Stat value={String(stats.streak)} label={stats.streak === 1 ? 'day in a row' : 'days in a row'} />
-        <Stat value={money(stats.saved, profile.currency)} label="kept in pocket" />
-      </View>
+        {/* Lesson */}
+        <Card style={{ marginTop: 14 }} onPress={() => router.push({ pathname: '/lesson/[day]', params: { day: String(nextLesson.day) } })}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={T.label}>
+              Day {nextLesson.day}, {nextLesson.read} read
+            </Text>
+            {lessonLocked ? <PlusBadge /> : null}
+          </View>
+          <Text style={[T.h2, { marginTop: 4 }]}>{nextLesson.title}</Text>
+          <Text style={[T.dim, { marginTop: 4 }]} numberOfLines={2}>
+            {nextLesson.body[0]}
+          </Text>
+        </Card>
 
-      {/* Craving */}
-      <Pressable accessibilityRole="button" onPress={() => router.push('/sos')} style={({ pressed }) => [st.sos, pressed && { opacity: 0.9 }]}>
-        <View style={{ flex: 1 }}>
-          <Text style={st.sosTitle}>Want a drink right now?</Text>
-          <Text style={st.sosSub}>Ride the wave with me. It takes 3 minutes.</Text>
-        </View>
-        <View style={st.sosPill}>
-          <Text style={st.sosPillText}>Open</Text>
-        </View>
-      </Pressable>
-
-      {/* Lesson */}
-      <Card style={{ marginTop: 14 }} onPress={() => router.push({ pathname: '/lesson/[day]', params: { day: String(nextLesson.day) } })}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={T.label}>Day {nextLesson.day} of 30</Text>
-          {lessonLocked ? <PlusBadge /> : <Text style={T.small}>{nextLesson.read}</Text>}
-        </View>
-        <Text style={[T.h2, { marginTop: 6, fontSize: 21 }]}>{nextLesson.title}</Text>
-        <Text style={[T.dim, { marginTop: 4 }]} numberOfLines={2}>
-          {nextLesson.body[0]}
-        </Text>
-      </Card>
-
-      {/* More */}
-      <View style={{ marginTop: 22 }}>
-        <Text style={[T.label, { marginBottom: 10 }]}>More</Text>
-        <Card style={{ paddingVertical: 4 }}>
+        {/* More */}
+        <Card style={{ marginTop: 14, paddingVertical: 4 }}>
+          <Row label="Sunday letter from Dew" plus={!isPro} onPress={() => router.push('/letter')} />
           <Row label="Progress and calendar" onPress={() => router.push('/progress')} />
           <Row label="Your 30-day program" onPress={() => router.push('/lessons')} />
-          <Row label="Alcohol-free drinks to try" locked={!isPro} onPress={() => router.push('/recipes')} />
+          <Row label="Alcohol-free drinks to try" onPress={() => router.push('/recipes')} />
           <Row label="Get support" onPress={() => router.push('/help')} last />
         </Card>
-      </View>
 
-      {!isPro ? (
-        <Pressable onPress={() => router.push('/paywall')} style={st.upsell}>
-          <Text style={[T.h3, { color: C.text }]}>Try Sundew Plus free for 7 days</Text>
-          <Text style={[T.small, { marginTop: 4 }]}>The full 30-day program, insights and alcohol-free drink ideas.</Text>
-        </Pressable>
-      ) : null}
+        {!isPro ? (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')} style={({ pressed }) => [st.upsell, pressed && { opacity: 0.85 }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={T.h3}>{trialDays ? `Try Sundew Plus free for ${trialDays} days` : 'See what’s in Sundew Plus'}</Text>
+              <Text style={[T.dim, { marginTop: 2 }]}>The full program, Dew’s letters and more skies.</Text>
+            </View>
+            <Chevron color={C.plum} />
+          </Pressable>
+        ) : null}
+      </View>
     </ScrollView>
   );
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <View style={st.stat}>
+    <View style={{ flex: 1 }}>
       <Text style={st.statNum} numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
@@ -201,7 +215,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-function Row({ label, onPress, last, locked }: { label: string; onPress: () => void; last?: boolean; locked?: boolean }) {
+function Row({ label, onPress, last, plus }: { label: string; onPress: () => void; last?: boolean; plus?: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -212,8 +226,8 @@ function Row({ label, onPress, last, locked }: { label: string; onPress: () => v
       style={({ pressed }) => [st.row, last && { borderBottomWidth: 0 }, pressed && { opacity: 0.6 }]}
     >
       <Text style={[T.body, { flex: 1 }]}>{label}</Text>
-      {locked ? <Lock size={13} color={C.faint} /> : null}
-      <View style={{ marginLeft: 10 }}>
+      {plus ? <PlusBadge /> : null}
+      <View style={{ marginLeft: 12 }}>
         <Chevron />
       </View>
     </Pressable>
@@ -221,28 +235,24 @@ function Row({ label, onPress, last, locked }: { label: string; onPress: () => v
 }
 
 const st = StyleSheet.create({
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  gearBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
-  bigNum: { fontFamily: F.serif, fontSize: 52, lineHeight: 58, color: C.text },
-  bar: { height: 10, borderRadius: 5, backgroundColor: C.surface2, marginTop: 6, overflow: 'hidden' },
-  barFill: { height: 10, borderRadius: 5 },
-  weekRow: { flexDirection: 'row', marginTop: 16 },
-  dot: { width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
-  dotNum: { fontFamily: F.semi, fontSize: 12, color: C.text },
-  dotLabel: { fontFamily: F.medium, fontSize: 12, color: C.faint, marginTop: 6 },
-  editBtn: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: C.surface2 },
-  editText: { fontFamily: F.semi, fontSize: 14, color: C.text },
-  checkBtn: { flex: 1, minHeight: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  checkText: { fontFamily: F.semi, fontSize: 15 },
-  statsRow: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  stat: { flex: 1, backgroundColor: C.surface, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 10, alignItems: 'center' },
-  statNum: { fontFamily: F.serif, fontSize: 24, color: C.plum },
-  statLabel: { fontFamily: F.medium, fontSize: 11.5, color: C.dim, textAlign: 'center', marginTop: 2 },
-  sos: { marginTop: 14, backgroundColor: C.plum, borderRadius: 22, padding: 18, flexDirection: 'row', alignItems: 'center' },
-  sosTitle: { fontFamily: F.serif, fontSize: 20, color: C.white },
-  sosSub: { fontFamily: F.body, fontSize: 14, color: 'rgba(255,255,255,0.8)', marginTop: 4 },
-  sosPill: { backgroundColor: C.sun, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9, marginLeft: 12 },
-  sosPillText: { fontFamily: F.semi, fontSize: 14, color: C.text },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
-  upsell: { marginTop: 16, backgroundColor: C.sunSoft, borderRadius: 20, padding: 18 },
+  hello: { fontFamily: F.serif, fontSize: 28, lineHeight: 35 },
+  gearBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.72)', alignItems: 'center', justifyContent: 'center', marginLeft: 12 },
+  editBtn: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 18, borderRadius: 999, backgroundColor: C.lilacSoft, marginLeft: 12 },
+  editText: { fontFamily: F.semi, fontSize: 15, color: C.plum },
+  checkBtn: { flex: 1, minHeight: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
+  checkText: { fontFamily: F.semi, fontSize: 16 },
+  quietLink: { fontFamily: F.medium, fontSize: 14, color: C.dew, textAlign: 'center' },
+  sos: { marginTop: 14, backgroundColor: C.plum, borderRadius: 26, padding: 20, flexDirection: 'row', alignItems: 'center', ...shadow },
+  sosTitle: { fontFamily: F.serif, fontSize: 22, lineHeight: 28, color: C.white },
+  sosSub: { fontFamily: F.body, fontSize: 15, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
+  weekRow: { flexDirection: 'row', marginTop: 14 },
+  dropNum: { position: 'absolute', top: 15, fontFamily: F.semi, fontSize: 13, color: C.text },
+  dayLabel: { fontFamily: F.medium, fontSize: 12, color: C.faint, marginTop: 5 },
+  stats: { flexDirection: 'row', gap: 12, marginTop: 16, paddingTop: 14, borderTopWidth: 1, borderTopColor: C.line },
+  statNum: { fontFamily: F.medium, fontSize: 25, lineHeight: 32, color: C.plum },
+  statLabel: { fontFamily: F.medium, fontSize: 12.5, color: C.dim },
+  planCard: { marginTop: 14, backgroundColor: C.sunSoft, borderRadius: 26, padding: 20 },
+  move: { fontFamily: F.serif, fontSize: 21, lineHeight: 30, color: C.text, marginTop: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: C.line },
+  upsell: { marginTop: 14, backgroundColor: C.lilacSoft, borderRadius: 26, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 10 },
 });

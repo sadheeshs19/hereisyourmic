@@ -62,5 +62,5 @@ export default function LessonScreen() {
 const st = StyleSheet.create({
   para: { fontFamily: F.body, fontSize: 17.5, lineHeight: 28, color: C.text, marginTop: 16 },
   try: { marginTop: 26, backgroundColor: C.dewSoft, borderRadius: 20, padding: 18 },
-  tryLabel: { fontFamily: F.semi, fontSize: 12, letterSpacing: 1.2, color: C.dew, textTransform: 'uppercase' },
+  tryLabel: { fontFamily: F.semi, fontSize: 14, color: C.dew },
 });

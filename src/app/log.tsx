@@ -118,7 +118,7 @@ const st = StyleSheet.create({
   typeRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
   round: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
   sign: { fontSize: 22, color: C.plum, fontFamily: F.medium, marginTop: -2 },
-  count: { width: 40, textAlign: 'center', fontFamily: F.serif, fontSize: 22, color: C.text },
+  count: { width: 40, textAlign: 'center', fontFamily: F.medium, fontSize: 21, color: C.text },
   mood: { flex: 1, paddingVertical: 12, borderRadius: 14, borderWidth: 1.5, borderColor: C.line, backgroundColor: C.surface, alignItems: 'center' },
   moodText: { fontFamily: F.medium, fontSize: 13, color: C.text },
   note: {

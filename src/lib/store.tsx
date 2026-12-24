@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { addDays, daysBetween, dayKey, fromKey, startOfWeek } from './dates';
 import { guessCurrency } from './money';
+import type { SkyId } from './theme';
 
 export type Goal = 'cutback' | 'break' | 'free';
 export type DrinkType = 'wine' | 'beer' | 'cocktail' | 'spirits' | 'other';
@@ -33,6 +34,10 @@ export type Profile = {
   startKey: string;
   onboarded: boolean;
   reminder: { on: boolean; hour: number; minute: number };
+  // Added in 1.1. Profiles saved by 1.0 load with the defaults below.
+  moments: string[];
+  need: string;
+  sky: SkyId;
 };
 
 const DEFAULT_PROFILE: Profile = {
@@ -46,6 +51,9 @@ const DEFAULT_PROFILE: Profile = {
   startKey: dayKey(),
   onboarded: false,
   reminder: { on: false, hour: 20, minute: 0 },
+  moments: [],
+  need: '',
+  sky: 'dawn',
 };
 
 const K_PROFILE = 'sundew.profile.v1';
