@@ -11,4 +11,5 @@ URL options, combined with `&`:
 - `?time=morning|afternoon|night`
 - `?state=playing` starts the waveform moving; `?t=42` sets the start second
 
-Fonts: Gloock and Figtree, both under the SIL Open Font License (`fonts/`).
+Fonts: Cormorant Garamond and Hanken Grotesk, both under the SIL Open Font License (`fonts/`). The fonts,
+`icon.webp` and the palette come from alreadymanifest.com.

@@ -55,5 +55,5 @@ window.drawScene=(svg,time)=>{
  for(let i=0;i<46;i++){const x=rr(20,1060),y=rr(620,1230);o+=`<ellipse cx="${x.toFixed()}" cy="${y.toFixed()}" rx="${rr(4,8).toFixed(1)}" ry="${rr(2.500,4.500).toFixed(1)}" transform="rotate(${rr(0,180).toFixed()} ${x.toFixed()} ${y.toFixed()})" fill="${c.bl[i%3]}"/>`}
  svg.innerHTML=o;
 };
-window.sceneInk={morning:'#3E1531',afternoon:'#3E1531',night:'#FFF1F4'};
+window.sceneInk={morning:'#35123F',afternoon:'#35123F',night:'#FFF1F4'};
 })();
