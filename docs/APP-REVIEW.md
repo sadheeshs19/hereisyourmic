@@ -1,14 +1,16 @@
 # App Review pack
 
+Product IDs in point 4 are proposed. Update them if the final ones differ.
+
 ## Notes to paste into App Store Connect (App Review Information)
 
 Fill in the two brackets in point 10 after testing on a real iPhone. 1909 of 4,000 characters.
 
 ```
-1. PURPOSE: Waqtara shows the five daily Muslim prayer times for the user's place, the qibla direction, a dhikr (remembrance) counter, a daily Quran verse and dua, and a Ramadan countdown.
+1. PURPOSE: Noorvia shows the five daily Muslim prayer times for the user's place, the qibla direction, a dhikr (remembrance) counter, a daily Quran verse and dua, and a Ramadan countdown.
 2. ACCESS: No account or login. Tap "Set my place", then "Use my location" or search for a city, then "These look right". All features are reachable from the five tabs.
 3. FREE: Prayer times, a reminder at each prayer, qibla, dhikr counter, daily verse and Ramadan countdown need no purchase. The app has no ads for anyone.
-4. PREMIUM: Settings > See Premium. Two auto-renewable subscriptions, waqtara_premium_weekly and waqtara_premium_yearly (7-day free trial for eligible users). They unlock early, Suhoor, Friday and daily-verse reminders, four themes, a 30-day timetable, and custom dhikr with history. Prices are read from the App Store. "Continue with free" and the X close the screen. Restore purchases is on that screen and in Settings.
+4. PREMIUM: Settings > See Premium. Two auto-renewable subscriptions, noorvia_premium_weekly and noorvia_premium_yearly (free trial for eligible users where offered). They unlock early, Suhoor, Friday and daily-verse reminders, four themes, a 30-day timetable, and custom dhikr with history. Prices are read from the App Store. "Continue with free" and the X close the screen. Restore purchases is on that screen and in Settings.
 5. LOCATION: Used only while the app is open, to calculate times and qibla on the device. It is not sent to us. If refused, the user picks a city. The live compass needs location access for true north; without it the bearing in degrees is shown.
 6. COMPASS: Needs an iPhone with a magnetometer. Where there is none, the app shows the bearing and says so.
 7. SERVICES: Apple geocoding (town name) and RevenueCat (subscription status). Prayer times use the open-source Adhan library on the device. No AI service and no server of ours.
@@ -23,7 +25,7 @@ Delete the app first so the permission prompts appear. Use a sandbox Apple Accou
 
 | # | Show | What must be visible |
 |---|---|---|
-| 1 | Home Screen, open Waqtara | App icon, launch screen, welcome |
+| 1 | Home Screen, open Noorvia | App icon, launch screen, welcome |
 | 2 | Set my place, Use my location | The location prompt with our sentence, tap Allow While Using |
 | 3 | Today's times, Calculation, Change, Done, These look right | The method list and both Asr choices |
 | 4 | Turn on reminders | The notification prompt, tap Allow |

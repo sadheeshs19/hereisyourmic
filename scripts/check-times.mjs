@@ -48,5 +48,10 @@ for (const [name, , , co, lat, lng, z] of c.rows) {
 }
 ok('cities', bad === 0, bad);
 ok('12h clock', clock(new Date('2026-12-24T00:05:00Z'), 'Europe/London', false) === '12:05 AM', clock(new Date('2026-12-24T00:05:00Z'), 'Europe/London', false));
+// Prices must only ever come from the App Store, never from the app or its web pages.
+const root = new URL('../', import.meta.url).pathname;
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+for (const f of [...walk(`${root}src`), ...walk(`${root}site`), `${root}App.tsx`].filter((x) => /\.(tsx?|html)$/.test(x)))
+  ok(`typed-in price in ${f.replace(root, '')}`, !/[$£€₹]\s?\d|\b\d+\.99\b/.test(readFileSync(f, 'utf8')), 'price');
 console.log(fail.length ? `FAILED\n${fail.join('\n')}` : `All checks passed (${c.rows.length} cities)`);
 process.exit(fail.length ? 1 : 0);

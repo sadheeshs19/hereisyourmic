@@ -49,7 +49,7 @@ export function Settings({ now, open }: { now: Now; open: Open }) {
         <Row title="Hijri date" sub={hijriLabel(hijriFor(now.today.ymd, s.hijriShift))} right={<Stepper label="Hijri date" value={s.hijriShift} min={-2} max={2} onChange={(hijriShift) => update({ hijriShift })} />} last />
       </Group>
 
-      <Group title="Reminders" note="Reminders are planned about a week or more ahead. Open Waqtara now and then so they keep coming.">
+      <Group title="Reminders" note="Reminders are planned about a week or more ahead. Open Noorvia now and then so they keep coming.">
         {PRAYERS.map((p) => (
           <Row key={p} title={PRAYER_NAME[p]} role="switch" checked={!!s.remind[p]} right={<Toggle on={!!s.remind[p]} />} onPress={async () => {
             if (!s.remind[p] && !(await allowReminders())) return askForReminders();
@@ -83,7 +83,7 @@ export function Settings({ now, open }: { now: Now; open: Open }) {
       </View>
       <T k="small" style={{ marginTop: 8 }}>Sky follows the light outside through the day.</T>
 
-      <Group title="Waqtara Premium">
+      <Group title="Noorvia Premium">
         {isPremium ? <Row title="Manage subscription" sub="Premium is active" onPress={() => void Linking.openURL('https://apps.apple.com/account/subscriptions')} /> : <Row title="See Premium" sub="Themes, early reminders, timetable, dhikr history" onPress={() => open({ name: 'paywall' })} />}
         <Row title="Restore purchases" onPress={doRestore} last />
       </Group>

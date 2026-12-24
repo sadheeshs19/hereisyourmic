@@ -15,7 +15,7 @@ export const DATE = (y: { y: number; m: number; d: number }, long = true) =>
   new Date(y.y, y.m - 1, y.d, 12).toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' });
 
 export function askForReminders() {
-  Alert.alert('Notifications are off', 'Turn them on for Waqtara in the Settings app to get prayer reminders.', [
+  Alert.alert('Notifications are off', 'Turn them on for Noorvia in the Settings app to get prayer reminders.', [
     { text: 'Not now', style: 'cancel' },
     { text: 'Open Settings', onPress: () => void Linking.openSettings() },
   ]);

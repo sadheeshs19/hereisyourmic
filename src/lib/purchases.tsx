@@ -26,8 +26,8 @@ const DAYS: Record<string, number> = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
 const DEMO: Plan[] | null =
   __DEV__ && process.env.EXPO_PUBLIC_DEMO_STORE === '1'
     ? [
-        { id: 'yearly', price: 'DEMO 24.99', perWeek: 'DEMO 0.48', trialDays: 7, pkg: null },
-        { id: 'weekly', price: 'DEMO 2.99', perWeek: null, trialDays: 0, pkg: null },
+        { id: 'yearly', price: 'DEMO YEAR', perWeek: null, trialDays: 7, pkg: null },
+        { id: 'weekly', price: 'DEMO WEEK', perWeek: null, trialDays: 0, pkg: null },
       ]
     : null;
 

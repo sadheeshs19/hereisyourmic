@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Waqtara",
-    "slug": "waqtara",
+    "name": "Noorvia",
+    "slug": "noorvia",
     "owner": "vishhhhhh8",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,7 +13,7 @@
       "web"
     ],
     "ios": {
-      "bundleIdentifier": "com.snowpark.waqtara",
+      "bundleIdentifier": "com.snowpark.noorvia",
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -34,7 +34,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Waqtara uses your location to work out prayer times and the direction of the qibla where you are.",
+          "locationWhenInUsePermission": "Noorvia uses your location to work out prayer times and the direction of the qibla where you are.",
           "locationAlwaysPermission": false,
           "locationAlwaysAndWhenInUsePermission": false,
           "motionUsagePermission": false
