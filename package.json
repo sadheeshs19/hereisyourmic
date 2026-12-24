@@ -39,5 +39,10 @@
     "typecheck": "tsc --noEmit",
     "test:plans": "node scripts/test-plans.js"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "react-native-worklets": "0.14.2",
+    "react-native-reanimated": "4.8.1",
+    "react-native-gesture-handler": "3.5.1"
+  }
 }
