@@ -2,8 +2,7 @@
 # No signing, no Expo build, no upload. This repository is public, so these machines are free.
 name: TwoPad checks
 on:
-  push:
-    branches: [twopad-app]
+  workflow_dispatch: # started by hand only, never on a push
 permissions:
   contents: write   # saves the widget pictures on the twopad-shots branch
 concurrency:

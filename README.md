@@ -21,4 +21,4 @@ npm run typecheck && npm test
 tests/postgres.sh
 ```
 
-The last one needs PostgreSQL installed. GitHub runs all of these on each push, compiles the Swift on a Mac, and saves widget pictures on the `twopad-shots` branch.
+The last one needs PostgreSQL installed. GitHub can run all of these too, compile the Swift on a Mac, and save widget pictures on the `twopad-shots` branch. It does so only when someone starts the workflow by hand.
