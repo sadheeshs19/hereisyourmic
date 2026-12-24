@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { DEMO, freeScansLeft, nextSample, pollScan, preparePhoto, startScan } from './api';
-import { keepPhoto, removeFile } from './files';
+import { currentPhoto, keepPhoto, removeFile } from './files';
 import { dayKey, Item, makePlan, MealResult, Plan, Profile } from './nutrition';
 
 export type Meal = MealResult & {
@@ -10,7 +10,7 @@ export type Meal = MealResult & {
   at: number;
   photo?: string | null;
   factor: number;
-  source: 'photo' | 'text';
+  source: 'photo' | 'text' | 'manual';
 };
 
 export type Weight = { day: string; kg: number };
@@ -45,7 +45,7 @@ type Ctx = {
   updateSettings: (p: Partial<Settings>) => void;
   setProfile: (p: Profile) => void;
   scan: (input: { photo?: string; text?: string; note?: string }, isPro: boolean) => Promise<ScanResult>;
-  saveMeal: (m: MealResult, opts: { photo?: string | null; factor: number; source: 'photo' | 'text'; day?: string }) => Promise<Meal>;
+  saveMeal: (m: MealResult, opts: { photo?: string | null; factor: number; source: Meal['source']; day?: string }) => Promise<Meal>;
   updateMeal: (id: string, p: Partial<Meal>) => void;
   deleteMeal: (id: string) => void;
   logWeight: (kg: number) => void;
@@ -58,7 +58,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const MESSAGES: Record<string, string> = {
   network: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.',
   daily_limit: 'Hoy ya analizaste muchas comidas. Vuelve a intentarlo mañana o añade esta a mano.',
-  not_configured: 'El análisis aún no está disponible. Inténtalo más tarde.',
+  not_configured: 'El análisis no está disponible ahora. Inténtalo más tarde o añade la comida a mano.',
   bad_photo: 'No pudimos leer esa foto. Prueba con otra.',
   server: 'Algo salió mal. Inténtalo de nuevo.',
   free_used: 'Ya usaste tus análisis gratis.',
@@ -76,7 +76,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const [m, w, s] = await Promise.all([AsyncStorage.getItem(K_MEALS), AsyncStorage.getItem(K_WEIGHTS), AsyncStorage.getItem(K_SETTINGS)]);
-        const parsed: Meal[] = m ? JSON.parse(m) : [];
+        const parsed: Meal[] = (m ? (JSON.parse(m) as Meal[]) : []).map(x => ({ ...x, photo: currentPhoto(x.photo) }));
         mealsRef.current = parsed;
         setMeals(parsed);
         setWeights(w ? JSON.parse(w) : []);
@@ -153,7 +153,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const saveMeal = useCallback(
-    async (m: MealResult, opts: { photo?: string | null; factor: number; source: 'photo' | 'text'; day?: string }) => {
+    async (m: MealResult, opts: { photo?: string | null; factor: number; source: Meal['source']; day?: string }) => {
       const id = newId();
       let photo = opts.photo ?? null;
       if (photo) photo = await keepPhoto(photo, `meal-${id}.jpg`).catch(() => opts.photo ?? null);

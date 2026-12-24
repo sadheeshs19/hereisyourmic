@@ -19,6 +19,7 @@
         "resourceClass": "default"
       },
       "env": {
+        "EXPO_PUBLIC_RC_IOS_KEY": "appl_RvASiHQpAxXZpxrHRZLmQwGIYDk",
         "EXPO_PUBLIC_API_URL": "https://bocado-calorias.netlify.app",
         "EXPO_PUBLIC_PRIVACY_URL": "https://bocado-calorias.netlify.app/privacy.html"
       }

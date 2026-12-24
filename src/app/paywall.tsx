@@ -2,23 +2,23 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import React, { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Close, Mark } from '../components/icons';
-import { PrimaryButton, tap } from '../components/ui';
+import { GhostButton, PrimaryButton, tap } from '../components/ui';
 import { LEGAL } from '../lib/legal';
 import { Plan, usePro } from '../lib/pro';
 import { C, F } from '../lib/theme';
 
 const PERKS = [
-  ['Fotos sin límite', 'Analiza todas tus comidas del día con una foto.'],
+  ['Hasta 30 análisis al día', 'Todas tus comidas del día, con foto o con palabras. Hasta 10 al día durante la prueba gratis.'],
   ['Comida de aquí', 'Reconoce tacos, arepas, paella, empanadas y la comida de casa.'],
   ['Corrige con tus palabras', 'Escribe "eran 4 y con queso" y Bocado vuelve a calcular.'],
   ['Tu progreso', 'Peso, racha y semanas en una sola vista.'],
 ];
 
 const HEADLINES: Record<string, string> = {
-  limit: 'Ya usaste tus 3 fotos gratis. ¿Seguimos?',
+  limit: 'Ya usaste tus 3 análisis gratis. ¿Seguimos?',
   onboarding: 'Tu plan está listo. Cúmplelo sin contar a mano.',
   banner: 'Cuenta calorías sin esfuerzo.',
 };
@@ -26,7 +26,7 @@ const HEADLINES: Record<string, string> = {
 export default function Paywall() {
   const insets = useSafeAreaInsets();
   const { from = 'banner' } = useLocalSearchParams<{ from?: string }>();
-  const { plans, purchase, restore, isPro, testMode } = usePro();
+  const { plans, plansState, reloadPlans, purchase, restore, isPro, testMode } = usePro();
   const [sel, setSel] = useState<Plan['id']>('annual');
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function Paywall() {
 
   const plan = plans.find(p => p.id === sel) ?? plans[0];
   const cta = plan?.trial ? `Probar ${plan.trial}` : 'Continuar';
-  const sub = plan?.trial ? `después ${plan.price}, cancela cuando quieras` : `${plan?.price}, cancela cuando quieras`;
+  const sub = !plan ? undefined : plan.trial ? `Después ${plan.price}. Se renueva sola.` : `${plan.price}. Se renueva sola.`;
 
   const buy = async () => {
     if (!plan) return;
@@ -74,6 +74,13 @@ export default function Paywall() {
         </View>
 
         <View style={{ marginTop: 28, gap: 10 }}>
+          {plansState === 'loading' ? <ActivityIndicator color={C.tomato} style={{ marginVertical: 30 }} /> : null}
+          {plansState === 'failed' ? (
+            <View style={st.failed}>
+              <Text style={st.perkBody}>No pudimos cargar los precios. Revisa tu internet.</Text>
+              <GhostButton label="Intentar de nuevo" onPress={reloadPlans} textStyle={{ color: C.tomato }} />
+            </View>
+          ) : null}
           {plans.map(p => {
             const on = p.id === sel;
             return (
@@ -95,11 +102,11 @@ export default function Paywall() {
         </View>
       </ScrollView>
       <View style={[st.footer, { paddingBottom: insets.bottom + 10 }]}>
-        <PrimaryButton label={cta} sub={sub} onPress={buy} loading={busy} />
+        {plan ? <PrimaryButton label={cta} sub={sub} onPress={() => !busy && buy()} loading={busy} /> : null}
         {testMode ? <Text style={st.test}>Versión de prueba: esto activa Pro en este teléfono sin pagar.</Text> : null}
         <View style={st.links}>
           <Pressable onPress={() => restore()} hitSlop={8}>
-            <Text style={st.link}>Restaurar</Text>
+            <Text style={st.link}>Restaurar compras</Text>
           </Pressable>
           <Text style={st.sep}>·</Text>
           <Pressable onPress={() => WebBrowser.openBrowserAsync(LEGAL.terms)} hitSlop={8}>
@@ -111,8 +118,8 @@ export default function Paywall() {
           </Pressable>
         </View>
         <Text style={st.fine}>
-          {Platform.OS === 'ios'
-            ? 'El pago se carga a tu Apple ID. La suscripción se renueva sola salvo que la canceles al menos 24 horas antes de que termine el periodo, en los ajustes de tu cuenta del App Store.'
+          {Platform.OS !== 'android'
+            ? 'El pago se carga a tu cuenta de Apple. Si hay prueba gratis, el cobro empieza cuando termina. La suscripción se renueva sola salvo que la canceles al menos 24 horas antes de que termine el periodo, en los ajustes de tu cuenta del App Store.'
             : 'La suscripción se renueva sola hasta que la canceles en Suscripciones de Google Play.'}
         </Text>
       </View>
@@ -136,7 +143,8 @@ const st = StyleSheet.create({
   radioOn: { borderColor: C.tomato },
   radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.tomato },
   planTitle: { color: C.text, fontFamily: F.semi, fontSize: 16 },
-  planPrice: { color: C.dim, fontFamily: F.body, fontSize: 13, marginTop: 2 },
+  planPrice: { color: C.text, fontFamily: F.heading, fontSize: 18, marginTop: 2 },
+  failed: { alignItems: 'center', gap: 4, paddingVertical: 16 },
   perWeek: { color: C.dim, fontFamily: F.medium, fontSize: 12 },
   save: { position: 'absolute', right: 14, top: -10, backgroundColor: C.tomato, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
   saveText: { color: '#FFFFFF', fontFamily: F.semi, fontSize: 10, letterSpacing: 0.8 },
@@ -145,5 +153,5 @@ const st = StyleSheet.create({
   links: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 10 },
   link: { color: C.dim, fontFamily: F.medium, fontSize: 13 },
   sep: { color: C.faint },
-  fine: { color: C.faint, fontFamily: F.body, fontSize: 10.5, lineHeight: 15, textAlign: 'center', marginTop: 8 },
+  fine: { color: C.dim, fontFamily: F.body, fontSize: 11, lineHeight: 15, textAlign: 'center', marginTop: 8 },
 });

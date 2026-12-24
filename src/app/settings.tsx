@@ -60,6 +60,8 @@ export default function Settings() {
 
       <Text style={st.section}>INFORMACIÓN</Text>
       <View style={st.group}>
+        <Row label="Cómo calculamos y fuentes" onPress={() => router.push('/sources')} />
+        <View style={st.div} />
         <Row label="Política de privacidad" onPress={() => WebBrowser.openBrowserAsync(LEGAL.privacy)} />
         <View style={st.div} />
         <Row label="Términos de uso" onPress={() => WebBrowser.openBrowserAsync(LEGAL.terms)} />

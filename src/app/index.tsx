@@ -48,8 +48,9 @@ export default function Home() {
   if (!settings.onboarded || !settings.plan) return <Redirect href="/onboarding" />;
   const plan = settings.plan;
 
-  const start = (mode: 'camera' | 'library' | 'text') => {
+  const start = (mode: 'camera' | 'library' | 'text' | 'manual') => {
     setSheet(false);
+    if (mode === 'manual') return router.push({ pathname: '/scan', params: { mode, day } });
     if (!settings.aiConsent) return router.push('/consent');
     if (!isPro && settings.freeLeft <= 0) return router.push({ pathname: '/paywall', params: { from: 'limit' } });
     router.push({ pathname: '/scan', params: { mode, day } });
@@ -114,8 +115,8 @@ export default function Home() {
           <Pressable onPress={() => router.push({ pathname: '/paywall', params: { from: 'banner' } })} style={st.banner}>
             <Text style={st.bannerText}>
               {settings.freeLeft > 0
-                ? `Te ${settings.freeLeft === 1 ? 'queda 1 foto gratis' : `quedan ${settings.freeLeft} fotos gratis`}`
-                : 'Ya usaste tus fotos gratis'}
+                ? `Te ${settings.freeLeft === 1 ? 'queda 1 análisis gratis' : `quedan ${settings.freeLeft} análisis gratis`}`
+                : 'Ya usaste tus análisis gratis'}
             </Text>
             <Text style={st.bannerCta}>Bocado Pro ›</Text>
           </Pressable>
@@ -150,6 +151,7 @@ export default function Home() {
             <SheetRow icon={<Camera color={C.ink} />} dark title="Tomar foto" body="La forma más rápida" onPress={() => start('camera')} />
             <SheetRow icon={<Gallery />} title="Elegir de la galería" body="Una foto que ya tienes" onPress={() => start('library')} />
             <SheetRow icon={<Pencil />} title="Describir con palabras" body={'"2 tacos al pastor y una horchata"'} onPress={() => start('text')} />
+            <SheetRow icon={<Plus size={20} color={C.text} />} title="Añadir a mano" body="Gratis, sin IA y sin límite" onPress={() => start('manual')} />
           </Pressable>
         </Pressable>
       </Modal>

@@ -10,9 +10,9 @@ import { C, F } from '../lib/theme';
 
 // Asked once, before the first photo leaves the phone (App Store guideline 5.1.2).
 const POINTS = [
-  ['Qué se envía', 'La foto de tu comida o lo que escribas. Nada más sobre ti: ni tu nombre, ni tu peso, ni tus metas.'],
+  ['Qué se envía', 'La foto de tu comida o lo que escribas, tu país y un identificador aleatorio. No enviamos tu nombre, tu peso ni tus metas.'],
   ['Quién la analiza', 'Claude, la IA de Anthropic, mira la foto y estima el plato, las porciones, las calorías y los macros.'],
-  ['Qué guardamos', 'Bocado no guarda tus fotos en sus servidores. Se borran en cuanto termina el análisis. Tu diario vive solo en este teléfono.'],
+  ['Qué guardamos', 'Bocado no guarda tus fotos en sus servidores. Se borran en cuanto termina el análisis. Anthropic puede conservar los datos por un tiempo limitado, normalmente hasta 30 días. Tu diario vive en este teléfono.'],
   ['Solo para tu análisis', 'Tus fotos no se usan para entrenar ninguna IA ni se venden.'],
 ];
 

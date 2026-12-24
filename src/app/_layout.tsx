@@ -31,6 +31,7 @@ function Gate() {
         <Stack.Screen name="meal/[id]" />
         <Stack.Screen name="progress" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="sources" />
         <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
       </Stack>
     </ProProvider>

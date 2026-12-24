@@ -87,7 +87,7 @@ const s = StyleSheet.create({
     elevation: 6,
   },
   primaryLabel: { color: '#FFFFFF', fontFamily: F.semi, fontSize: 17, letterSpacing: 0.2 },
-  primarySub: { color: '#FFE1D6', fontFamily: F.medium, fontSize: 12, marginTop: 2 },
+  primarySub: { color: '#FFFFFF', fontFamily: F.medium, fontSize: 14, marginTop: 2 },
   ghost: { paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
   ghostLabel: { color: C.dim, fontFamily: F.medium, fontSize: 14 },
   icon: {

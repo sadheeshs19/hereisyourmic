@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Alert, Platform } from 'react-native';
-import Purchases, { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
+import Purchases, { CustomerInfo, INTRO_ELIGIBILITY_STATUS, PurchasesPackage } from 'react-native-purchases';
 
 // RevenueCat public SDK keys come from the build's environment (EAS env vars).
 // With no key the paywall shows the planned prices, and only a test build
@@ -24,7 +24,8 @@ export type Plan = {
   pkg?: PurchasesPackage;
 };
 
-// Shown until the stores return real prices. Planned prices wait for the owner's okay.
+// Only for builds with no store key (demo and test). Live builds show nothing but the store's own prices.
+// Same as the US prices in App Store Connect.
 const FALLBACK_PLANS: Plan[] = [
   { id: 'annual', title: 'Anual', price: '$29.99 / año', perWeek: '$0.58 / semana', trial: '3 días gratis' },
   { id: 'weekly', title: 'Semanal', price: '$3.99 / semana' },
@@ -33,6 +34,8 @@ const FALLBACK_PLANS: Plan[] = [
 type Ctx = {
   isPro: boolean;
   storeLive: boolean;
+  plansState: 'loading' | 'ready' | 'failed';
+  reloadPlans: () => void;
   testMode: boolean;
   plans: Plan[];
   purchase: (p: Plan) => Promise<boolean>;
@@ -52,20 +55,41 @@ function hasPro(ci: CustomerInfo | null) {
 }
 
 function weekly(pkg: PurchasesPackage): string | undefined {
-  const p = pkg.product;
-  if (pkg.packageType !== 'ANNUAL' || !p.price) return undefined;
-  try {
-    return new Intl.NumberFormat('es', { style: 'currency', currency: p.currencyCode }).format(p.price / 52) + ' / semana';
-  } catch {
-    return undefined;
-  }
+  const p = pkg.product.pricePerWeekString;
+  return p ? `${p} / semana` : undefined;
 }
 
 // uid is the app's own user id; the server checks Pro against the same id in RevenueCat.
 export function ProProvider({ uid, children }: { uid: string; children: React.ReactNode }) {
   const [isPro, setIsPro] = useState(false);
-  const [plans, setPlans] = useState<Plan[]>(FALLBACK_PLANS);
+  const [plans, setPlans] = useState<Plan[]>(RC_KEY ? [] : FALLBACK_PLANS);
+  const [plansState, setPlansState] = useState<Ctx['plansState']>(RC_KEY ? 'loading' : 'ready');
   const storeLive = !!RC_KEY;
+
+  const reloadPlans = useCallback(async () => {
+    if (!RC_KEY) return;
+    setPlansState('loading');
+    try {
+      const cur = (await Purchases.getOfferings()).current;
+      const out: Plan[] = [];
+      if (cur?.annual) {
+        const product = cur.annual.product;
+        const intro = product.introPrice;
+        let trial = intro && intro.price === 0 ? trialText(intro.periodNumberOfUnits, intro.periodUnit) : undefined;
+        // Someone who already had the trial must see the full price, not "free".
+        if (trial && Platform.OS === 'ios') {
+          const e = await Purchases.checkTrialOrIntroductoryPriceEligibility([product.identifier]).catch(() => null);
+          if (e?.[product.identifier]?.status !== INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE) trial = undefined;
+        }
+        out.push({ id: 'annual', title: 'Anual', price: `${product.priceString} / año`, perWeek: weekly(cur.annual), trial, pkg: cur.annual });
+      }
+      if (cur?.weekly) out.push({ id: 'weekly', title: 'Semanal', price: `${cur.weekly.product.priceString} / semana`, pkg: cur.weekly });
+      setPlans(out);
+      setPlansState(out.length ? 'ready' : 'failed');
+    } catch {
+      setPlansState('failed');
+    }
+  }, []);
 
   useEffect(() => {
     if (!uid) return;
@@ -76,35 +100,17 @@ export function ProProvider({ uid, children }: { uid: string; children: React.Re
     try {
       Purchases.configure({ apiKey: RC_KEY, appUserID: uid });
     } catch {
+      setPlansState('failed');
       return;
     }
     const listener = (ci: CustomerInfo) => setIsPro(hasPro(ci));
     Purchases.addCustomerInfoUpdateListener(listener);
     Purchases.getCustomerInfo().then(ci => setIsPro(hasPro(ci))).catch(() => {});
-    Purchases.getOfferings()
-      .then(o => {
-        const cur = o.current;
-        if (!cur) return;
-        const out: Plan[] = [];
-        if (cur.annual) {
-          const intro = cur.annual.product.introPrice;
-          out.push({
-            id: 'annual',
-            title: 'Anual',
-            price: `${cur.annual.product.priceString} / año`,
-            perWeek: weekly(cur.annual),
-            trial: intro && intro.price === 0 ? trialText(intro.periodNumberOfUnits, intro.periodUnit) : undefined,
-            pkg: cur.annual,
-          });
-        }
-        if (cur.weekly) out.push({ id: 'weekly', title: 'Semanal', price: `${cur.weekly.product.priceString} / semana`, pkg: cur.weekly });
-        if (out.length) setPlans(out);
-      })
-      .catch(() => {});
+    reloadPlans();
     return () => {
       Purchases.removeCustomerInfoUpdateListener(listener);
     };
-  }, [uid]);
+  }, [uid, reloadPlans]);
 
   const purchase = useCallback(
     async (p: Plan) => {
@@ -154,8 +160,8 @@ export function ProProvider({ uid, children }: { uid: string; children: React.Re
   }, [storeLive]);
 
   const value = useMemo(
-    () => ({ isPro, storeLive, testMode: !storeLive && TEST_UNLOCK, plans, purchase, restore }),
-    [isPro, storeLive, plans, purchase, restore],
+    () => ({ isPro, storeLive, testMode: !storeLive && TEST_UNLOCK, plans, plansState, reloadPlans, purchase, restore }),
+    [isPro, storeLive, plans, plansState, reloadPlans, purchase, restore],
   );
   return <ProCtx.Provider value={value}>{children}</ProCtx.Provider>;
 }

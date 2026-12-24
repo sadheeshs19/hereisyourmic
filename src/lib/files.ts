@@ -23,6 +23,12 @@ export async function keepPhoto(uri: string, name: string): Promise<string> {
   return to;
 }
 
+// iOS gives the app a new folder on each update, so point saved photos at today's folder.
+export const currentPhoto = (uri?: string | null) => {
+  const at = uri?.lastIndexOf('/meals/') ?? -1;
+  return uri && at >= 0 && Platform.OS !== 'web' ? DIR + uri.slice(at + 7) : (uri ?? null);
+};
+
 export async function removeFile(uri?: string | null) {
   if (!uri || Platform.OS === 'web' || !uri.startsWith(DIR)) return;
   await FS.deleteAsync(uri, { idempotent: true }).catch(() => {});

@@ -17,7 +17,7 @@ export type Plan = { kcal: number; protein: number; carbs: number; fat: number }
 
 export type Item = { name: string; portion: string; grams: number; kcal: number; protein: number; carbs: number; fat: number };
 
-export type MealResult = { dish: string; items: Item[]; healthScore: number; confidence: 'alta' | 'media' | 'baja'; tip: string };
+export type MealResult = { dish: string; items: Item[]; healthScore: number; confidence: 'alta' | 'media' | 'baja'; tip: string; manual?: boolean };
 
 const FACTOR: Record<Activity, number> = { low: 1.2, some: 1.375, active: 1.55, very: 1.725 };
 

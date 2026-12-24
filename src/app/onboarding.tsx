@@ -190,6 +190,9 @@ function PlanReveal({ profile, plan }: { profile: Profile; plan: { kcal: number;
         <Text style={st.when}>Con este plan mantienes tu peso y comes con más equilibrio.</Text>
       )}
       <Text style={st.fine}>Es una estimación general, no un consejo médico. Puedes cambiar tus datos cuando quieras.</Text>
+      <Pressable accessibilityRole="link" onPress={() => router.push('/sources')} hitSlop={8}>
+        <Text style={[st.fine, { color: C.tomatoDeep, textDecorationLine: 'underline' }]}>Cómo lo calculamos y fuentes</Text>
+      </Pressable>
     </View>
   );
 }

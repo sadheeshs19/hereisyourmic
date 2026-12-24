@@ -73,7 +73,7 @@ export function MealDetail({
   return (
     <View>
       <Text style={st.dish}>{meal.dish}</Text>
-      <Text style={st.conf}>{CONF[meal.confidence] ?? ''}</Text>
+      <Text style={st.conf}>{meal.manual ? 'Añadida a mano' : (CONF[meal.confidence] ?? '')}</Text>
       <View style={st.kcalCard}>
         <View>
           <Text style={st.kcalLabel}>Calorías</Text>
@@ -101,14 +101,14 @@ export function MealDetail({
         })}
       </View>
 
-      <Text style={st.label}>Lo que vemos en el plato</Text>
+      <Text style={st.label}>{meal.manual ? 'Lo que comiste' : 'Lo que vemos en el plato'}</Text>
       <View style={st.items}>
         {meal.items.map((it, i) => (
           <ItemRow key={i} item={it} factor={factor} last={i === meal.items.length - 1} onRemove={onRemoveItem && meal.items.length > 1 ? () => onRemoveItem(i) : undefined} />
         ))}
       </View>
 
-      <View style={st.score}>
+      {meal.manual ? null : <View style={st.score}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={st.scoreLabel}>Puntuación de salud</Text>
           <Text style={st.scoreValue}>{meal.healthScore}/10</Text>
@@ -116,7 +116,7 @@ export function MealDetail({
         <View style={st.track}>
           <View style={[st.fill, { width: `${meal.healthScore * 10}%`, backgroundColor: meal.healthScore >= 7 ? C.green : meal.healthScore >= 4 ? C.carbs : C.tomato }]} />
         </View>
-      </View>
+      </View>}
       {meal.tip ? (
         <View style={st.tip}>
           <View style={st.tipIcon}>
@@ -125,7 +125,7 @@ export function MealDetail({
           <Text style={st.tipText}>{meal.tip}</Text>
         </View>
       ) : null}
-      <Text style={st.fine}>Estimación hecha con IA. Puede no ser exacta.</Text>
+      {meal.manual ? null : <Text style={st.fine}>Estimación hecha con IA. Puede no ser exacta. No la uses para detectar alérgenos.</Text>}
     </View>
   );
 }
