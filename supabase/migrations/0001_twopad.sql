@@ -265,7 +265,7 @@ create function public.create_pad(p_tz text) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare v_user uuid := app.need_user(); v_pad uuid;
 begin
-  if (select count(*) from public.members where user_id = v_user) >= 20 then raise exception 'too_many_pads'; end if;
+  if (select count(*) from public.members where user_id = v_user) >= 100 then raise exception 'too_many_pads'; end if;
   insert into public.pads(code, code_expires, tz)
     values (app.make_code(), now() + interval '7 days', case when exists (select 1 from pg_timezone_names where name = p_tz) then p_tz else 'UTC' end)
     returning id into v_pad;
@@ -382,7 +382,7 @@ begin
   return (select coalesce(jsonb_agg(x.j order by x.closed_at desc), '[]') from (
     select g.closed_at, jsonb_build_object('id', g.id, 'closedAt', g.closed_at,
       'blocks', (select coalesce(jsonb_agg(app.block_json(b) order by b.created_at), '[]') from public.blocks b where b.page_id = g.id and b.release_at is null)) as j
-    from public.pages g where g.pad_id = p_pad and g.closed_at is not null order by g.closed_at desc limit least(greatest(p_limit, 1), 200)) x);
+    from public.pages g where g.pad_id = p_pad and g.closed_at is not null order by g.closed_at desc limit least(greatest(p_limit, 1), 10000)) x);
 end $$;
 
 -- What the widget may read, using its own long random token instead of the person's session.

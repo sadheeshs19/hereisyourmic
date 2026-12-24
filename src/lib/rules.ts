@@ -76,21 +76,7 @@ export function nextAnniversary(since: string, today: string): { years: number; 
   }
 }
 
-/** The free game changes every Monday. Every couple gets the same one. */
-export const ROTATION = ['picks', 'ttt', 'drawing', 'chain'] as const;
-export type PlayKind = (typeof ROTATION)[number] | 'quiz';
-export const freeGame = (today: string): PlayKind => ROTATION[Math.floor((dayNo(today) + 3) / 7) % ROTATION.length];
-
-/** Can this person start a new round? Joining, answering and finishing are always free. */
-export function canStart(kind: PlayKind, s: Snapshot, premium: boolean): 'yes' | 'premium' | 'tomorrow' {
-  if (premium) return 'yes';
-  if (kind !== freeGame(s.pad.today)) return 'premium';
-  const day = 20 * 3600 * 1000; // a new round each day, without counting minutes
-  const mine = [...s.games.filter((g) => g.kind === kind), ...s.rounds.filter((r) => r.kind === kind)].filter((x) => x.startedBy === s.me.id);
-  return mine.some((x) => Date.now() - Date.parse(x.at) < day) ? 'tomorrow' : 'yes';
-}
-
-export const FREE_PAGES = 5;
+export type PlayKind = 'picks' | 'ttt' | 'drawing' | 'chain' | 'quiz';
 export const MIN_SCORE = 5; // shared choices needed before a score means anything
 
 /** Questions for the love quiz: things your partner picked, from rounds you both finished. */

@@ -15,11 +15,9 @@
 
 Checked with Apple's own App Store search, up to 200 results for each name in each country. It cannot show names reserved by apps that are not out yet, so App Store Connect has the final say when the app is created. No trademark search has been done. "Pad" is a common word, but Apple owns iPad, so a quick legal check is sensible.
 
-## Prices: approved, not set anywhere yet
+## Price
 
-Weekly $3.99 without a trial. Yearly $24.99 with 7 days free. Approved by Sadheesh. Nothing has been created in App Store Connect or RevenueCat.
-
-One question worth deciding: should one subscription cover both partners? Today each person's Premium is their own, but the partner can see and play everything the subscriber starts.
+Free. Every feature is included, with no in-app purchases and no subscriptions.
 
 ## App Store text
 
@@ -53,38 +51,44 @@ Days together, and the next anniversary.
 JUST YOU TWO
 Pair with a code. No public profiles, no strangers, no ads. Unpair, block, report or delete everything whenever you want.
 
+MAKE IT YOURS
+Doodles and photos on the pad. Notes that open on the day you choose. Five question packs, five themes, and your own papers, handwriting and game pieces. Turn to a new page whenever you like, and look back through the old ones.
+
 FREE
-One shared pad, notes, checklists, widgets, the daily question and a different game each week.
-
-TWOPAD PREMIUM
-Doodles and photos on the pad, every game with unlimited rounds, four more question packs, notes that open later, your full history, more pads, and themes, papers, handwriting and Lock Screen styles. Your partner can see and play everything you start, without paying.
-
-Premium is a weekly or yearly subscription. The yearly plan starts with a free trial for new subscribers. It renews automatically unless cancelled at least 24 hours before the period ends. Manage it in your Apple Account.
+Every feature is included. There is nothing to buy in the app.
 
 Terms: https://twopad.netlify.app/terms.html
 Privacy: https://twopad.netlify.app/privacy.html
 
+**Availability:** every country and region except China mainland. Price: Free.
+
 **Categories:** Lifestyle, then Social Networking. **Support URL:** https://twopad.netlify.app
 
-**Age rating:** answer that the app has user-generated content and messaging between users. No gambling, no contests, no unrestricted web access.
+**Age rating:** answer that the app has user-generated content and messaging between users. No gambling, no contests, no unrestricted web access, no ads. The account holder answers these questions in App Store Connect.
 
-**App privacy:** no tracking. Linked to the person, for app functionality: name, other user content, photos, user ID, device ID (push token), purchase history.
+**Content rights:** the app shows no third-party content. The fonts are open licensed, and the questions, icon and artwork were made for TwoPad.
 
-## Screenshot plan
+**App privacy:** no tracking. Linked to the person, for app functionality: name, other user content, photos, user ID, device ID (push token).
 
-Take them on an iPhone in the real app with a real pair. Do not show the demo banner, and do not show a widget updating by itself.
+## Screenshots
 
-| # | Headline | Shows |
-|---|---|---|
-| 1 | One notepad for the two of you | The pad on two iPhones, both inks |
-| 2 | Their note, on your Home Screen | Medium widget among everyday apps |
-| 3 | A question a day. Answers open together | Daily question with both answers |
-| 4 | Take a turn. They'll take theirs later | Tic-tac-toe and "Your turn" on the widget |
-| 5 | Draw it. Let them guess | Guess my drawing |
-| 6 | Dinner, lemons, train tickets | A shared checklist |
-| 7 | A little love on your Lock Screen | Lock Screen widget with days together |
-| 8 | Every day you've had together | Days counter and anniversary |
-| 9 | Dress up your pad | The five themes, marked Premium |
-| 10 | Just you two | Invite code, with block and delete in Settings |
+Ready in `store/screenshots/iphone-6.9`: ten pictures, 1320 x 2868, the 6.9-inch iPhone size. App Store Connect scales them down for smaller iPhones. TwoPad is iPhone only, so no iPad set is needed.
 
-If a picture shows a Premium feature (5, 7 with the days style, and 9), say so in small text on it.
+| File | Headline |
+|---|---|
+| `01-shared-pad.png` | One notepad for the two of you |
+| `02-widget.png` | Their note, on your Home Screen |
+| `03-daily-question.png` | Answer in private. Reveal it together |
+| `04-tic-tac-toe.png` | Take a turn. They take theirs later |
+| `05-guess-my-drawing.png` | Draw it. Let them guess |
+| `06-this-or-that.png` | See how alike you choose |
+| `07-days-together.png` | Count every day together |
+| `08-themes.png` | Dress up your pad |
+| `09-everything-included.png` | Every game and theme is included |
+| `10-pairing.png` | Pair with a code. Just you two |
+
+How they were made: the app screens are the real TwoPad code, paired through the real database rules and photographed in a browser at iPhone size. The widgets are the real widget code in an iPhone simulator. Ana and Robin are made up. Compare them with the first TestFlight build on an iPhone, and retake any that differ, before App Review.
+
+The pictures say "included" and not "free", because Apple's guideline 2.3.7 asks for no price wording in screenshots. The description says that the app is free.
+
+To make them again, follow the steps at the top of `store/tools/capture.mjs`.

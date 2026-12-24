@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { DECKS, PACKS, dailyId, dealPicks, question, type DeckId } from '../lib/content.ts';
 import { GAME_NAMES, gameStatus } from '../lib/labels';
-import { usePurchases } from '../lib/purchases';
-import { canStart, freeGame, quizFrom, type PlayKind } from '../lib/rules.ts';
+import { quizFrom, type PlayKind } from '../lib/rules.ts';
 import { say, useStore } from '../lib/store';
 import { Btn, PadSheet, Row, T, useTheme } from './ui';
 
@@ -12,7 +11,6 @@ const ABOUT: Record<PlayKind, string> = { picks: 'Five quick choices each, then 
 
 export function Play() {
   const { snap: s, act } = useStore();
-  const { isPremium } = usePurchases();
   const t = useTheme();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -23,16 +21,12 @@ export function Play() {
   const run = async (job: () => Promise<void>) => { if (busy) return; setBusy(true); setError(''); try { await job(); } catch (e) { setError(say(e)); } finally { setBusy(false); } };
   const openDaily = () => run(async () => router.push(`/round/${daily?.id ?? await act<string>('open_round', { p_pad: snap.pad.id, p_kind: 'daily', p_questions: [today.id] })}`));
   const start = (kind: PlayKind, deck?: DeckId) => run(async () => {
-    const may = canStart(kind, snap, isPremium);
-    if (may === 'premium') return router.push('/paywall?from=games');
-    if (may === 'tomorrow') return setError('You have started your free round for today. Come back tomorrow, or see Premium for unlimited rounds.');
     if (!snap.partner) return setError('Your partner needs to join first.');
     if (kind === 'picks') router.push(`/round/${await act<string>('open_round', { p_pad: snap.pad.id, p_kind: 'picks', p_questions: dealPicks(deck!, snap.rounds.flatMap((r) => r.questions)) })}`);
     else if (kind === 'ttt') router.push(`/game/${await act<string>('start_game', { p_pad: snap.pad.id, p_kind: 'ttt', p_payload: {} })}`);
     else if (kind === 'quiz') { if (quizFrom(snap.rounds).length < 3) setError('Finish a few rounds of This or That first, so there is something to ask about.'); else router.push('/quiz'); }
     else router.push(`/new-${kind}` as never);
   });
-  const free = freeGame(snap.pad.today);
   const games: { kind: PlayKind; name: string; deck?: DeckId }[] = [
     { kind: 'picks', name: DECKS.tot.name, deck: 'tot' }, { kind: 'picks', name: DECKS.wyr.name, deck: 'wyr' },
     ...(['ttt', 'drawing', 'chain', 'quiz'] as const).map((kind) => ({ kind, name: GAME_NAMES[kind] })),
@@ -58,9 +52,9 @@ export function Play() {
         ...live.map((g) => <Row key={g.id} title={GAME_NAMES[g.kind]} note={gameStatus(g, snap)} onPress={() => router.push(`/game/${g.id}`)} />)]}</Sheet>
       <T k="head">Start something</T>
       {error ? <T accessibilityLiveRegion="polite" style={{ marginTop: 6 }}>{error}</T> : null}
-      <Sheet>{games.map((g) => <Row key={g.name} title={g.name} note={ABOUT[g.kind]} onPress={() => void start(g.kind, g.deck)} right={isPremium ? undefined : <T k="small" c={g.kind === free ? t.mine : t.ink}>{g.kind === free ? 'Free this week' : 'Premium'}</T>} />)}</Sheet>
+      <Sheet>{games.map((g) => <Row key={g.name} title={g.name} note={ABOUT[g.kind]} onPress={() => void start(g.kind, g.deck)} />)}</Sheet>
       <T k="head">Question packs</T>
-      <Sheet>{PACKS.map((p) => <Row key={p.id} title={p.name} note={p.about} onPress={() => (p.premium && !isPremium ? router.push('/paywall?from=packs') : void run(async () => { await act('set_pad', { p_pad: snap.pad.id, p_key: 'pack', p_value: p.id }); }))} right={<T k="small" c={snap.pad.pack === p.id ? t.mine : t.ink}>{snap.pad.pack === p.id ? 'In use' : p.premium && !isPremium ? 'Premium' : 'Use'}</T>} />)}</Sheet>
+      <Sheet>{PACKS.map((p) => <Row key={p.id} title={p.name} note={p.about} onPress={() => void run(async () => { await act('set_pad', { p_pad: snap.pad.id, p_key: 'pack', p_value: p.id }); })} right={<T k="small" c={snap.pad.pack === p.id ? t.mine : t.ink}>{snap.pad.pack === p.id ? 'In use' : 'Use'}</T>} />)}</Sheet>
       {past.length ? <><T k="head">Finished</T><Sheet>{past.map((p) => <Row key={p.id} title={p.name} note={p.note} onPress={p.go} />)}</Sheet></> : null}
     </ScrollView>
   );

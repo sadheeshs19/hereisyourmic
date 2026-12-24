@@ -13,7 +13,6 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTheme } from '../components/ui';
 import { onOpen } from '../lib/notify';
-import { PurchaseProvider } from '../lib/purchases';
 import { StoreProvider, useStore } from '../lib/store';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -35,7 +34,6 @@ function Gate() {
       <StatusBar style={t.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.desk } }}>
         <Stack.Screen name="main" options={{ animation: 'fade', gestureEnabled: false }} />
-        <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
         <Stack.Screen name="note" options={{ presentation: 'modal' }} />
         <Stack.Screen name="doodle" options={{ gestureEnabled: false }} />
       </Stack>
@@ -43,5 +41,5 @@ function Gate() {
   );
 }
 export default function Root() {
-  return <SafeAreaProvider><StoreProvider><PurchaseProvider><Gate /></PurchaseProvider></StoreProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><StoreProvider><Gate /></StoreProvider></SafeAreaProvider>;
 }

@@ -1,6 +1,6 @@
 # Setting up TwoPad
 
-Everything here needs your own accounts. Nothing on this list has been done yet. The app already runs without any of it in demo mode, with Robin, a pretend partner.
+Everything here needs your own accounts. Nothing on this list has been done yet. The app runs without any of it in demo mode, with Robin, a pretend partner.
 
 ## A. See it on your iPhone first (no server, no store)
 
@@ -12,7 +12,7 @@ npx eas-cli@latest init
 ```bash
 npx eas-cli@latest build --platform ios --profile demo
 ```
-3. Install it, go through the welcome, choose the demo, add the widget. Settings has a "preview Premium" switch in builds without a store key.
+3. Install it, go through the welcome, choose the demo, add the widget.
 
 All three identifiers must have the App Group `group.com.snowpark.twopad`, and the first two need Push Notifications. If signing fails, check these at developer.apple.com under Identifiers.
 
@@ -42,17 +42,12 @@ npx supabase functions deploy widget-push --no-verify-jwt
 ```
 4. In the SQL Editor add two rows to `app.config`: `widget_push_url` (the function's address) and `widget_push_secret` (the same random text).
 
-## D. Subscriptions
+## D. App Store record
 
-The prices below are approved. The products have not been created yet.
-
-1. App Store Connect: sign the Paid Apps agreement, create the app (`TwoPad: Couples Shared Notepad`, `com.snowpark.twopad`), and one subscription group with:
-   - `twopad_weekly`, 1 week, $3.99, no trial
-   - `twopad_yearly`, 1 year, $24.99, introductory offer: 7 days free for new subscribers
-2. RevenueCat: the project, App Store app, entitlement `premium`, both products and the current offering `default` (packages `$rc_annual` and `$rc_weekly`) exist. Still to do: upload the In-App Purchase key (`.p8`) in the app's settings there.
-3. Save the App Store public key (starts with `appl_`) in Expo's production environment as `EXPO_PUBLIC_RC_IOS_KEY`.
-
-The app shows whatever price and trial the App Store returns, so no price is written in the code.
+1. App Store Connect, Apps, New App: iOS, name `TwoPad: Couples Shared Notepad`, English (U.S.), bundle ID `com.snowpark.twopad`, SKU `twopad`.
+2. Pricing and Availability: Free, every country and region except China mainland.
+3. No in-app purchases and no subscriptions. The app has no purchase code.
+4. Copy the app's Apple ID (a number) into `eas.json` as `submit.production.ios.ascAppId`.
 
 ## E. Web pages
 
@@ -71,11 +66,11 @@ Reports are in Supabase, Table Editor, `reports`, with a copy of the reported no
 ```bash
 npx eas-cli@latest build --platform ios --profile production
 ```
-It stops with a plain message if a key from B or D is missing or is a secret key. It does not submit anything.
+It stops with a plain message if a Supabase value from B is missing or is a secret key. It does not submit anything.
 
 ## Known limits
 
 - There is no password. A new iPhone keeps the pad only through a direct transfer or an encrypted backup. Sign in with Apple could be added later.
 - iOS decides when widgets redraw. New notes ask for a refresh, but it can take a while.
-- Premium is checked on the phone, not on the server. Each person's subscription is their own, but the other person can see and play whatever a subscriber starts.
+- One person can be on up to 100 pads, to stop abuse of the server.
 - iPhone only, iOS 16.4 or later, English.

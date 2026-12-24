@@ -1,15 +1,13 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Linking, Platform, Switch, View } from 'react-native';
+import { Alert, Linking, Platform, View } from 'react-native';
 import { Card, Pick, Row, Screen, T } from '../components/ui';
 import { PRIVACY_URL, SUPPORT_EMAIL, SUPPORT_URL, TERMS_URL } from '../lib/legal';
 import { allowed, askPermission, setReminder, type Reminder } from '../lib/notify';
-import { usePurchases } from '../lib/purchases';
 import { say, useStore } from '../lib/store';
 
 export default function Settings() {
   const { snap, local, set, demo, closePad, deleteEverything, registerPush } = useStore();
-  const { isPremium, restore, preview } = usePurchases();
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const them = snap?.partner?.name ?? 'your partner';
@@ -20,12 +18,6 @@ export default function Settings() {
   return (
     <Screen title="Settings">
       {msg ? <T accessibilityLiveRegion="polite" style={{ marginBottom: 12 }}>{msg}</T> : null}
-      <Card>
-        <Row title={isPremium ? 'Premium is on' : 'See Premium'} note={isPremium ? 'Thank you for supporting TwoPad' : 'More pads, doodles, photos, games and themes'} onPress={() => router.push('/paywall')} />
-        <Row title="Restore purchases" onPress={() => void run(async () => { const r = await restore(); setMsg(r === 'restored' ? 'Premium is back on.' : r === 'none' ? 'No active subscription was found for this Apple Account.' : 'The App Store could not be reached. Try again later.'); })} />
-        {isPremium && !preview ? <Row title="Manage subscription" onPress={() => void Linking.openURL('https://apps.apple.com/account/subscriptions')} /> : null}
-        {preview ? <Row title="Test build: preview Premium" note="Only in builds without a store key. No purchase is made." right={<Switch accessibilityLabel="Preview Premium" value={isPremium} onValueChange={preview} />} /> : null}
-      </Card>
       <Card>
         <Row title="Your pads and invite code" onPress={() => router.push('/pads')} />
         <Row title="Theme, paper and handwriting" onPress={() => router.push('/style')} />
@@ -45,7 +37,7 @@ export default function Settings() {
         <Row title="Write to us" note={SUPPORT_EMAIL} onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=TwoPad`)} />
         <Row title="Terms and content rules" onPress={() => void Linking.openURL(TERMS_URL)} />
         <Row title="Privacy" onPress={() => void Linking.openURL(PRIVACY_URL)} />
-        <Row title={demo ? 'Erase the demo and start over' : 'Delete my account and shared history'} note={demo ? undefined : 'Erases every pad you are on, for both people. A subscription is cancelled separately, in your Apple Account.'} danger onPress={busy ? undefined : () => sure(demo ? 'Erase the demo?' : 'Delete your account?', demo ? 'You go back to the welcome screen.' : 'Your account and every pad you share are erased for both people. This cannot be undone. It does not cancel a subscription.', demo ? 'Erase' : 'Delete everything', async () => { await setReminder('off'); await deleteEverything(); router.replace('/onboarding'); })} />
+        <Row title={demo ? 'Erase the demo and start over' : 'Delete my account and shared history'} note={demo ? undefined : 'Erases every pad you are on, for both people.'} danger onPress={busy ? undefined : () => sure(demo ? 'Erase the demo?' : 'Delete your account?', demo ? 'You go back to the welcome screen.' : 'Your account and every pad you share are erased for both people. This cannot be undone.', demo ? 'Erase' : 'Delete everything', async () => { await setReminder('off'); await deleteEverything(); router.replace('/onboarding'); })} />
       </Card>
     </Screen>
   );

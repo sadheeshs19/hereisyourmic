@@ -2,6 +2,8 @@
 
 ## Notes to paste
 
+Enter the review contact's name, email and phone directly in App Store Connect. They are not kept here because this repository is public.
+
 > TwoPad is a shared notepad for two people who already know each other. It is not a dating app: there is no way to find or contact strangers, and no public content. Two people pair with a 6-character code.
 >
 > No login is needed. The app creates an anonymous account.
@@ -12,7 +14,7 @@
 > 3. You are paired with Robin, a scripted partner on the device. A banner at the top says this is a demo. Robin replies to notes, answers the daily question and plays games a few seconds after you do. Nothing is sent to a server.
 > 4. The Play tab has the daily question and games. The Us tab has the day counter. Tap a note from Robin to see Hide and Report.
 > 5. Add the widget: touch and hold the Home Screen, Edit, Add Widget, TwoPad.
-> 6. The paywall is at Settings, See Premium. Restore is on the paywall and in Settings.
+> 6. Everything is free. There are no in-app purchases or subscriptions.
 >
 > TO REVIEW REAL PAIRING ON TWO DEVICES
 > 1. On device A: Settings, Your pads and invite code, Leave the demo and share a real pad (or choose Start our pad during the welcome). A 6-character code appears.
@@ -26,7 +28,7 @@
 >
 > ACCOUNT DELETION (5.1.1): Settings, Delete my account and shared history. It is immediate.
 >
-> GAMES have no prizes, stakes, currency or chance-based purchases. The compatibility score is labelled as just for fun.
+> GAMES have no prizes, stakes or currency. The compatibility score is labelled as just for fun.
 
 Check every step against the final build before pasting.
 
@@ -44,9 +46,8 @@ Expect Apple to ask for a recording from a physical iPhone. Use two iPhones with
 8. Daily question: A answers and sees "waiting". B answers. Both answers open.
 9. Tic-tac-toe: a move on each phone, with "Your turn" showing.
 10. This or That: both pick, then the comparison.
-11. Guess my drawing (Premium): A draws, B guesses without a subscription.
+11. Guess my drawing: A draws, B guesses.
 12. Us tab: day counter and score.
-13. Paywall: both prices, the trial text, the close button, Terms and Privacy. Buy with a sandbox account, then Restore purchases.
-14. Premium features: a doodle, a photo (show the photo picker), a scheduled note, a theme change.
-15. Safety: tap a partner's note, Report. Then Settings, Block, showing the confirmation.
-16. Settings, Delete my account and shared history. The app returns to the welcome.
+13. The rest of the pad: a doodle, a photo (show the photo picker), a scheduled note, a theme change.
+14. Safety: tap a partner's note, Report. Then Settings, Block, showing the confirmation.
+15. Settings, Delete my account and shared history. The app returns to the welcome.

@@ -126,12 +126,12 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
   const t = useTheme();
   return <View style={[{ backgroundColor: t.paper, borderRadius: 6, paddingHorizontal: 18, paddingVertical: 6, marginBottom: 16 }, style]}>{children}</View>;
 }
-export function Pick({ label, on, onPress, locked }: { label: string; on: boolean; onPress: () => void; locked?: boolean }) {
+export function Pick({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={locked ? `${label}, Premium` : label} onPress={() => { tap(); onPress(); }}
+    <Pressable accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={label} onPress={() => { tap(); onPress(); }}
       style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 22, borderWidth: 2, borderColor: on ? t.accent : t.rule, backgroundColor: on ? t.accent : t.paper }}>
-      <Text style={{ fontFamily: UI.semi, fontSize: 16, color: on ? t.onAccent : t.ink }}>{label}{locked ? '  Premium' : ''}</Text>
+      <Text style={{ fontFamily: UI.semi, fontSize: 16, color: on ? t.onAccent : t.ink }}>{label}</Text>
     </Pressable>
   );
 }

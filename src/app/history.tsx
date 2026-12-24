@@ -1,19 +1,17 @@
-import { router, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Share, View } from 'react-native';
 import { BlockView } from '../components/blocks';
 import { Btn, PadSheet, Screen, T } from '../components/ui';
-import { usePurchases } from '../lib/purchases';
-import { FREE_PAGES, type Page } from '../lib/rules.ts';
+import type { Page } from '../lib/rules.ts';
 import { say, useStore } from '../lib/store';
 import { ROW } from '../lib/theme';
 
 export default function History() {
   const { snap, history } = useStore();
-  const { isPremium } = usePurchases();
   const [pages, setPages] = useState<Page[] | null>(null);
   const [error, setError] = useState('');
-  const n = isPremium ? 200 : FREE_PAGES;
+  const [n, setN] = useState(20);
   useFocusEffect(useCallback(() => { history(n).then(setPages).catch((e) => setError(say(e).replace('not saved', 'not loaded'))); }, [history, n]));
   const earlier = (snap?.pages ?? 1) - 1;
   const name = (id: string) => (id === snap?.me.id ? snap.me.name : snap?.partner?.name ?? 'Partner');
@@ -28,7 +26,7 @@ export default function History() {
           <PadSheet paper={snap?.pad.paper}><View style={{ paddingHorizontal: 18, paddingBottom: ROW / 2 }}>{p.blocks.map((b) => <BlockView key={b.id} block={b} />)}</View></PadSheet>
         </View>
       ))}
-      {!isPremium && earlier > FREE_PAGES ? <><T style={{ marginBottom: 10 }}>{earlier - FREE_PAGES} older {earlier - FREE_PAGES === 1 ? 'page is' : 'pages are'} kept safe. Premium opens them all.</T><Btn title="See Premium" onPress={() => router.push('/paywall?from=history')} /></> : null}
+      {pages && pages.length < earlier && pages.length >= n ? <Btn title="Show older pages" onPress={() => setN(n + 20)} /> : null}
       {pages?.length ? <Btn quiet title="Share these pages as text" onPress={share} /> : null}
     </Screen>
   );

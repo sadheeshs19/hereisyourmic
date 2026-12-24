@@ -2,10 +2,10 @@
 // Everything here is suitable for all ages.
 
 type Q = string | [prompt: string, a: string, b: string];
-export type Pack = { id: string; name: string; about: string; premium: boolean; questions: Q[] };
+export type Pack = { id: string; name: string; about: string; questions: Q[] };
 
 export const PACKS: Pack[] = [
-  { id: 'everyday', name: 'Everyday', about: 'Small questions for ordinary days', premium: false, questions: [
+  { id: 'everyday', name: 'Everyday', about: 'Small questions for ordinary days', questions: [
     'What made you smile today?', ['A free evening together', 'Stay in', 'Go out'], 'What is something I do that makes your day easier?', 'What are you looking forward to this week?',
     ['Dinner tonight', 'Cook together', 'Order in'], 'Which song feels like us right now?', 'What was the best thing you ate this week?', ['Your ideal morning', 'Slow and quiet', 'Up and out'],
     'What would you like more of in our week?', 'What is a small win you had lately?', ['When you are tired, you want', 'A long talk', 'Quiet company'], 'What smell reminds you of home?',
@@ -15,23 +15,23 @@ export const PACKS: Pack[] = [
     'What could we cook that we have never tried?', ['You feel most loved when I', 'Say it', 'Show it'], 'What would you do with one extra hour a day?', 'What is something kind a stranger did for you?',
     ['Photos of us', 'Posed and pretty', 'Blurry and real'], 'What is your comfort film?',
   ] },
-  { id: 'faraway', name: 'Far apart', about: 'For when there are miles between you', premium: true, questions: [
+  { id: 'faraway', name: 'Far apart', about: 'For when there are miles between you', questions: [
     'What will be the first thing we do when we see each other?', ['Tonight, a call or', 'A long voice note', 'A handwritten letter'], 'What did you see today that you wanted to show me?', 'What do you miss that you did not expect to miss?',
     ['When we meet again', 'At your place', 'Somewhere new'], 'Describe the view from where you are.', 'Which of my things would you like to have with you?', ['Watching a film apart', 'Press play together', 'Wait until we meet'],
     'What part of your day would you like me to be there for?', 'Where should we meet in the middle?', ['Airport hello', 'Running hug', 'Slow smile'], 'What is a small ritual we could keep every day?',
     'What does your street sound like at night?', ['Goodnight messages', 'Every night', 'When it feels right'], 'What has this distance taught you about us?',
   ] },
-  { id: 'memories', name: 'Remember when', about: 'Look back together', premium: true, questions: [
+  { id: 'memories', name: 'Remember when', about: 'Look back together', questions: [
     'What did you think when we first met?', 'What were you wearing on our first date?', ['Our best days are', 'Planned', 'Accidental'], 'Which trip would you do again tomorrow?', 'When did you first know?',
     ['Our first date was', 'Nervous', 'Easy'], 'What is a tiny moment with me you still think about?', 'What was the hardest we ever laughed?', ['Who said it first?', 'You', 'Me'], 'What did your friends say about me at first?',
     'Which photo of us is your favourite, and why?', ['Better memory for dates', 'Me', 'You'], 'What meal reminds you of our early days?', 'What is something we got through together?', 'What would you tell us on day one?',
   ] },
-  { id: 'dreams', name: 'Someday', about: 'Plans, places and what comes next', premium: true, questions: [
+  { id: 'dreams', name: 'Someday', about: 'Plans, places and what comes next', questions: [
     'Where would we live if money did not matter?', ['Home one day', 'By the sea', 'Near the mountains'], 'What would you like us to learn together?', 'What does a perfect Sunday look like in ten years?', ['A year off to', 'Travel', 'Build something'],
     'Which tradition should we start?', 'What is one thing on your list we could do this year?', ['Our garden', 'Vegetables', 'Wild flowers'], 'Who would we invite to our dream dinner?', 'What would our shop or café be called?',
     ['A big party or', 'Yes, everyone', 'Just us two'], 'What would you like to be known for?', 'Which skill of mine would you like to have?', ['The dream trip', 'One long one', 'Many short ones'], 'What do you hope never changes about us?',
   ] },
-  { id: 'silly', name: 'Very serious matters', about: 'Not serious at all', premium: true, questions: [
+  { id: 'silly', name: 'Very serious matters', about: 'Not serious at all', questions: [
     'If we were a snack, which snack?', ['A pet name for the car', 'Obviously', 'Absolutely not'], 'What would our reality show be called?', 'Which animal am I before breakfast?', ['Who survives longer on a desert island?', 'Me', 'You'],
     'What is the worst haircut you ever had?', 'Write the headline for our week.', ['Socks in bed', 'Yes', 'Never'], 'What is your most useless talent?', 'Which kitchen tool are you?', ['Pineapple on pizza', 'Yes please', 'No thank you'],
     'What would you name a boat?', 'What is my theme tune when I walk into a room?', ['The last slice belongs to', 'Whoever asks', 'Whoever is fastest'], 'What rule would you add to our house?',

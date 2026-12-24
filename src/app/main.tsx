@@ -9,7 +9,6 @@ import { Us } from '../components/us';
 import { Btn, DemoBar, Icon, IconBtn, PadSheet, T, tap, useTheme, type IconName } from '../components/ui';
 import { lineText } from '../lib/labels';
 import { shrinkPhoto } from '../lib/photo';
-import { usePurchases } from '../lib/purchases';
 import { say, useStore } from '../lib/store';
 import { ROW, fontOf } from '../lib/theme';
 
@@ -60,7 +59,6 @@ export default function Main() {
 
 function Pad({ goPlay }: { goPlay: () => void }) {
   const { snap: s, addBlock, addPhoto, act } = useStore();
-  const { isPremium } = usePurchases();
   const t = useTheme();
   const [text, setText] = useState('');
   const [list, setList] = useState(false);
@@ -72,15 +70,14 @@ function Pad({ goPlay }: { goPlay: () => void }) {
   const run = async (job: () => Promise<unknown>) => { setBusy(true); setError(''); try { await job(); return true; } catch (e) { setError(say(e)); return false; } finally { setBusy(false); } };
   const write = async () => { const v = text.trim(); if (v && !busy && await run(() => addBlock(list ? 'check' : 'text', v))) { setText(''); scroll.current?.scrollToEnd(); } };
   const pickPhoto = async () => {
-    if (!isPremium) return router.push('/paywall?from=photo');
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
     if (!r.canceled) await run(async () => addPhoto(await shrinkPhoto(r.assets[0]), text.trim()).then(() => setText('')));
   };
   const turn = () => Alert.alert('Turn to a new page?', 'This page moves to your earlier pages.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Turn the page', onPress: () => void run(() => act('turn_page', { p_pad: snap.pad.id })) }]);
   const line = lineText(snap.line, snap.partner?.name ?? 'your partner');
   const tools: [IconName, string, () => void, boolean?][] = [
-    ['pen', 'Note', () => setList(false), !list], ['box', 'List', () => setList(true), list], ['draw', 'Doodle', () => router.push(isPremium ? '/doodle' : '/paywall?from=doodle')],
-    ['photo', 'Photo', () => void pickPhoto()], ['clock', 'Later', () => router.push(isPremium ? '/later' : '/paywall?from=later')],
+    ['pen', 'Note', () => setList(false), !list], ['box', 'List', () => setList(true), list], ['draw', 'Doodle', () => router.push('/doodle')],
+    ['photo', 'Photo', () => void pickPhoto()], ['clock', 'Later', () => router.push('/later')],
   ];
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={110} style={{ flex: 1 }}>

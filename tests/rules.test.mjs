@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DemoDb, ME, robinActs, seedDemo } from '../src/lib/demo.ts';
 import { DECKS, DRAW_WORDS, PACKS, dailyId, dealPicks, question } from '../src/lib/content.ts';
-import { ROTATION, canStart, daysTogether, freeGame, nextAnniversary, quizFrom } from '../src/lib/rules.ts';
+import { daysTogether, nextAnniversary, quizFrom } from '../src/lib/rules.ts';
 
 test('days together and anniversaries', () => {
   assert.equal(daysTogether('2026-12-24', '2026-12-24'), 1);
@@ -11,20 +11,6 @@ test('days together and anniversaries', () => {
   assert.deepEqual(nextAnniversary('2025-12-24', '2026-12-24'), { years: 1, days: 0 });
   assert.deepEqual(nextAnniversary('2026-12-20', '2026-12-24'), { years: 1, days: 361 });
   assert.deepEqual(nextAnniversary('2024-02-29', '2026-12-24'), { years: 3, days: 66 });
-});
-
-test('the free game changes on Mondays and covers every game', () => {
-  assert.equal(freeGame('2026-12-21'), freeGame('2026-12-27'));
-  assert.notEqual(freeGame('2026-12-27'), freeGame('2026-12-28')); // Sunday to Monday
-  assert.equal(new Set(['2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11'].map(freeGame)).size, ROTATION.length);
-});
-
-test('free and premium starts', () => {
-  const today = '2026-12-24'; const free = freeGame(today); const other = ROTATION.find((k) => k !== free);
-  const s = { pad: { today }, me: { id: 'a' }, games: [], rounds: [] };
-  assert.equal(canStart(free, s, false), 'yes'); assert.equal(canStart(other, s, false), 'premium'); assert.equal(canStart('quiz', s, false), 'premium'); assert.equal(canStart(other, s, true), 'yes');
-  const row = (startedBy) => ({ ...s, [free === 'picks' ? 'rounds' : 'games']: [{ kind: free, startedBy, at: new Date().toISOString() }] });
-  assert.equal(canStart(free, row('a'), false), 'tomorrow'); assert.equal(canStart(free, row('b'), false), 'yes'); assert.equal(canStart(free, row('a'), true), 'yes');
 });
 
 test('questions resolve and do not repeat until used up', () => {
@@ -38,7 +24,6 @@ test('questions resolve and do not repeat until used up', () => {
   assert.equal(new Set(dealPicks('tot', [])).size, 5);
   assert.match(question('q:nope:9').prompt, /newer version/);
   for (const w of DRAW_WORDS) assert.match(w, /^[a-z][a-z ]{1,23}$/);
-  assert.equal(PACKS.filter((p) => !p.premium).length, 1);
   assert.equal(Object.keys(DECKS).length, 2);
 });
 
@@ -60,14 +45,14 @@ test('the demo partner replies to everything, then stops', () => {
   assert.ok(s.rounds.find((r) => r.kind === 'daily').theirs); assert.match(s.blocks.at(-1).id, /^robin/);
 });
 
-test('no prices, keys or instant-update promises in the app', () => {
+test('nothing to buy, no keys, no instant-update promises in the app', () => {
   const files = [];
   const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((f) => (f.isDirectory() ? walk(`${d}/${f.name}`) : /\.(tsx?|swift|html)$/.test(f.name) && files.push(`${d}/${f.name}`)));
   ['src', 'targets', 'site'].forEach(walk);
   assert.ok(files.length > 20);
   for (const f of files) {
     const t = readFileSync(f, 'utf8');
-    assert.doesNotMatch(t, /[$£€]\s?\d+[.,]\d\d/, `${f}: prices come from the App Store only`);
+    assert.doesNotMatch(t, /[$£€₹]\s?\d+[.,]\d\d|premium|paywall|purchase|subscri(?!be\(\))|revenuecat|free trial|upgrade/i, `${f}: TwoPad is free, with nothing to buy`);
     assert.doesNotMatch(t, /appl_[A-Za-z0-9]{6,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|eyJhbGciOi/, `${f}: no keys in code`);
     assert.doesNotMatch(t, /\b(instantly|instant update|real-time widget|live widget)\b/i, `${f}: iOS decides when widgets refresh`);
   }
