@@ -1,6 +1,6 @@
 export type DocKind = 'invoice' | 'estimate';
 export type DocStatus = 'draft' | 'sent' | 'paid' | 'accepted';
-export type TemplateId = 'classic' | 'band' | 'ink';
+export type TemplateId = 'classic' | 'band' | 'ink' | 'headline' | 'column' | 'ledger';
 
 export type Business = {
   name: string;

@@ -24,9 +24,9 @@ export default function Settings() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.paper }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Header title="Settings" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 4, paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
-        <Pressable style={[st.pro, isPro && { backgroundColor: C.ledgerSoft }]} onPress={() => (isPro ? null : router.push('/paywall'))}>
+        <Pressable style={[st.pro, isPro && { backgroundColor: C.mintSoft }]} onPress={() => (isPro ? null : router.push('/paywall'))}>
           <Text style={st.proTitle}>{isPro ? 'Quillbill Pro is on' : 'Quillbill Pro'}</Text>
-          <Text style={st.proSub}>{isPro ? 'Unlimited sending, all designs.' : 'Send unlimited invoices and estimates. Try it free.'}</Text>
+          <Text style={st.proSub}>{isPro ? 'All six designs, payment reminders and no Quillbill line.' : 'Five more invoice designs, payment reminders and no Quillbill line.'}</Text>
         </Pressable>
 
         <SectionTitle>Your business</SectionTitle>
@@ -36,11 +36,11 @@ export default function Settings() {
             const uri = await pickLogo();
             if (uri) setB((x) => ({ ...x, logo: uri }));
           }}>
-          {b.logo ? <Image source={{ uri: b.logo }} style={st.logo} contentFit="contain" /> : <View style={[st.logo, { backgroundColor: '#EFE8DC' }]} />}
+          {b.logo ? <Image source={{ uri: b.logo }} style={st.logo} contentFit="contain" /> : <View style={[st.logo, { backgroundColor: C.line }]} />}
           <Text style={st.logoText}>{b.logo ? 'Change logo' : 'Add logo'}</Text>
           {b.logo ? (
             <Pressable hitSlop={10} onPress={() => setB((x) => ({ ...x, logo: null }))}>
-              <Text style={[st.logoText, { color: C.stamp }]}>Remove</Text>
+              <Text style={[st.logoText, { color: C.late }]}>Remove</Text>
             </Pressable>
           ) : null}
         </Pressable>
@@ -102,8 +102,8 @@ export default function Settings() {
 }
 
 const st = StyleSheet.create({
-  pro: { backgroundColor: C.stampSoft, borderRadius: 16, padding: 16 },
-  proTitle: { fontFamily: F.serif, fontSize: 20, color: C.ink },
+  pro: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 16 },
+  proTitle: { fontFamily: F.display, fontSize: 20, color: C.ink },
   proSub: { fontFamily: F.sans, fontSize: 14, color: C.ink2, marginTop: 4 },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 16 },
   logo: { width: 56, height: 56, borderRadius: 12 },

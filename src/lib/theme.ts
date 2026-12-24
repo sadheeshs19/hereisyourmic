@@ -1,25 +1,32 @@
+// Quillbill 1.1: navy carries the app, mint means money in (send, paid, buy). Nothing else is mint.
 export const C = {
-  paper: '#F4EFE6',
-  card: '#FFFDF8',
-  ink: '#1C1B19',
-  ink2: '#5C5750',
-  ink3: '#948D83',
-  line: '#E3DBCD',
-  stamp: '#D9472B',
-  stampSoft: '#F7DDD5',
-  ledger: '#2F6B4F',
-  ledgerSoft: '#DCEBE2',
-  amber: '#B7791F',
-  amberSoft: '#F6E9CF',
+  paper: '#F2F6F8',
+  card: '#FFFFFF',
+  ink: '#0B2447',
+  ink2: '#465A75',
+  ink3: '#62748B',
+  line: '#D6E0E9',
+  night: '#0B2447',
+  nightLine: '#28466F',
+  nightText: '#B4C6DC',
+  mint: '#35D6A4',
+  mintDeep: '#0A7557',
+  mintSoft: '#D9F6EB',
+  amber: '#865500',
+  amberSoft: '#FFEFC9',
+  late: '#B53727',
+  lateSoft: '#FDE6E1',
+  lateOnNight: '#FFB3A6',
+  amberOnNight: '#FFD37A',
 };
 
 export const F = {
-  serif: 'Fraunces_600SemiBold',
-  serifBold: 'Fraunces_700Bold',
-  serifItalic: 'Fraunces_400Regular_Italic',
-  sans: 'Inter_400Regular',
-  sansMed: 'Inter_500Medium',
-  sansBold: 'Inter_600SemiBold',
+  display: 'RedHatDisplay_700Bold',
+  displayHeavy: 'RedHatDisplay_800ExtraBold',
+  sans: 'RedHatText_400Regular',
+  sansMed: 'RedHatText_500Medium',
+  sansBold: 'RedHatText_600SemiBold',
 };
 
-export const ACCENTS = ['#D9472B', '#2F6B4F', '#2B4C7E', '#7A3E8C', '#1C1B19'];
+// Colors offered on invoices. Free for everyone.
+export const ACCENTS = ['#0B2447', '#0A7557', '#2459C9', '#7A3E8C', '#D9472B', '#1F2933'];

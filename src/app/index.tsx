@@ -4,5 +4,5 @@ import { useStore } from '@/lib/store';
 
 export default function Index() {
   const { business } = useStore();
-  return <Redirect href={business?.name ? '/home' : '/onboarding'} />;
+  return <Redirect href={business ? '/home' : '/onboarding'} />;
 }

@@ -2,8 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 
-// RevenueCat keys come from EAS env / .env. With no key the app runs in "test mode":
-// plans show sample prices, and only when EXPO_PUBLIC_TEST_PURCHASES=1 can Pro be unlocked without paying.
+// RevenueCat keys come from EAS env / .env. Prices on screen always come from the App Store.
+// Sample prices exist only for test builds (EXPO_PUBLIC_TEST_PURCHASES=1), where Pro unlocks without paying.
 const IOS_KEY = process.env.EXPO_PUBLIC_RC_IOS_KEY ?? '';
 const ANDROID_KEY = process.env.EXPO_PUBLIC_RC_ANDROID_KEY ?? '';
 export const TEST_PURCHASES = process.env.EXPO_PUBLIC_TEST_PURCHASES === '1';
@@ -21,19 +21,22 @@ export type Plan = {
 };
 
 const SAMPLE_PLANS: Plan[] = [
-  { id: 'yearly', title: 'Yearly', price: '$39.99', per: '/ year', note: 'Just $0.77 a week', trialDays: 3, pkg: null },
-  { id: 'weekly', title: 'Weekly', price: '$4.99', per: '/ week', note: 'Cancel anytime', trialDays: 0, pkg: null },
+  { id: 'yearly', title: 'Yearly', price: '$39.99', per: 'a year', note: 'Works out at $0.77 a week', trialDays: 3, pkg: null },
+  { id: 'weekly', title: 'Weekly', price: '$4.99', per: 'a week', note: 'Billed every week', trialDays: 0, pkg: null },
 ];
 
 type Pro = {
   isPro: boolean;
   plans: Plan[];
-  live: boolean; // real store purchases available
+  state: 'loading' | 'ready' | 'failed'; // failed = the App Store gave us no plans
+  reload: () => void;
   buy: (plan: Plan) => Promise<'done' | 'cancelled' | 'error' | 'unavailable'>;
   restore: () => Promise<boolean>;
 };
 
 const Ctx = createContext<Pro | null>(null);
+
+const UNIT_DAYS: Record<string, number> = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
 
 function apiKey() {
   if (Platform.OS === 'ios') return IOS_KEY;
@@ -43,8 +46,9 @@ function apiKey() {
 
 export function ProProvider({ children }: { children: ReactNode }) {
   const [isPro, setPro] = useState(false);
-  const [plans, setPlans] = useState<Plan[]>(SAMPLE_PLANS);
-  const [live, setLive] = useState(false);
+  const [plans, setPlans] = useState<Plan[]>(TEST_PURCHASES ? SAMPLE_PLANS : []);
+  const [state, setState] = useState<Pro['state']>(TEST_PURCHASES ? 'ready' : apiKey() ? 'loading' : 'failed');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const key = apiKey();
@@ -56,41 +60,58 @@ export function ProProvider({ children }: { children: ReactNode }) {
     (async () => {
       try {
         const Purchases = (await import('react-native-purchases')).default;
-        Purchases.configure({ apiKey: key });
-        Purchases.addCustomerInfoUpdateListener((info) => setPro(!!info.entitlements.active[ENTITLEMENT]));
-        const info = await Purchases.getCustomerInfo();
-        if (!cancelled) setPro(!!info.entitlements.active[ENTITLEMENT]);
+        if (!(await Purchases.isConfigured())) {
+          Purchases.configure({ apiKey: key });
+          Purchases.addCustomerInfoUpdateListener((info) => setPro(!!info.entitlements.active[ENTITLEMENT]));
+        }
+        // Entitlement and plans load separately, so a paying customer keeps Pro even if plans fail to load.
+        Purchases.getCustomerInfo()
+          .then((info) => !cancelled && setPro(!!info.entitlements.active[ENTITLEMENT]))
+          .catch(() => {});
         const offerings = await Purchases.getOfferings();
         const pkgs = offerings.current?.availablePackages ?? [];
         const yearly = pkgs.find((p) => p.packageType === 'ANNUAL');
         const weekly = pkgs.find((p) => p.packageType === 'WEEKLY');
         const next: Plan[] = [];
         if (yearly) {
-          const perWeek = yearly.product.price / 52;
+          const intro = yearly.product.introPrice;
+          let trialDays = intro?.price === 0 ? intro.periodNumberOfUnits * (UNIT_DAYS[intro.periodUnit] ?? 0) : 0;
+          if (trialDays && Platform.OS === 'ios') {
+            // Someone who already used the trial must not be promised another one.
+            const id = yearly.product.identifier;
+            const res = await Purchases.checkTrialOrIntroductoryPriceEligibility([id]).catch(() => null);
+            if (res?.[id]?.status !== 2) trialDays = 0; // 2 = eligible
+          }
+          const week = yearly.product.pricePerWeekString;
           next.push({
             id: 'yearly',
             title: 'Yearly',
             price: yearly.product.priceString,
-            per: '/ year',
-            note: `Just ${yearly.product.currencyCode} ${perWeek.toFixed(2)} a week`,
-            trialDays: yearly.product.introPrice?.price === 0 ? yearly.product.introPrice.periodNumberOfUnits * (yearly.product.introPrice.periodUnit === 'WEEK' ? 7 : 1) : 0,
+            per: 'a year',
+            note: week ? `Works out at ${week} a week` : 'Billed once a year',
+            trialDays,
             pkg: yearly,
           });
         }
         if (weekly) {
-          next.push({ id: 'weekly', title: 'Weekly', price: weekly.product.priceString, per: '/ week', note: 'Cancel anytime', trialDays: 0, pkg: weekly });
+          next.push({ id: 'weekly', title: 'Weekly', price: weekly.product.priceString, per: 'a week', note: 'Billed every week', trialDays: 0, pkg: weekly });
         }
-        if (!cancelled && next.length) {
-          setPlans(next);
-          setLive(true);
-        }
+        if (cancelled) return;
+        setPlans(next);
+        setState(next.length ? 'ready' : 'failed');
       } catch {
-        // stay on sample plans; buy() reports unavailable
+        if (!cancelled) setState('failed');
       }
     })();
     return () => {
       cancelled = true;
     };
+  }, [attempt]);
+
+  const reload = useCallback(() => {
+    if (!apiKey()) return;
+    setState('loading');
+    setAttempt((n) => n + 1);
   }, []);
 
   const buy = useCallback(async (plan: Plan) => {
@@ -109,7 +130,8 @@ export function ProProvider({ children }: { children: ReactNode }) {
       setPro(ok);
       return ok ? ('done' as const) : ('error' as const);
     } catch (e: unknown) {
-      if (e && typeof e === 'object' && 'userCancelled' in e && (e as { userCancelled?: boolean }).userCancelled) return 'cancelled' as const;
+      const { PURCHASES_ERROR_CODE } = await import('react-native-purchases');
+      if ((e as { code?: string } | null)?.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return 'cancelled' as const;
       return 'error' as const;
     }
   }, []);
@@ -127,7 +149,7 @@ export function ProProvider({ children }: { children: ReactNode }) {
     }
   }, [isPro]);
 
-  return <Ctx.Provider value={{ isPro, plans, live, buy, restore }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ isPro, plans, state, reload, buy, restore }}>{children}</Ctx.Provider>;
 }
 
 export function usePro() {

@@ -1,5 +1,5 @@
-import { Fraunces_400Regular_Italic, Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { RedHatDisplay_700Bold, RedHatDisplay_800ExtraBold } from '@expo-google-fonts/red-hat-display';
+import { RedHatText_400Regular, RedHatText_500Medium, RedHatText_600SemiBold } from '@expo-google-fonts/red-hat-text';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -16,12 +16,11 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 function Gate() {
   const { ready } = useStore();
   const [fonts] = useFonts({
-    Fraunces_400Regular_Italic,
-    Fraunces_600SemiBold,
-    Fraunces_700Bold,
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
+    RedHatDisplay_700Bold,
+    RedHatDisplay_800ExtraBold,
+    RedHatText_400Regular,
+    RedHatText_500Medium,
+    RedHatText_600SemiBold,
   });
   useEffect(() => {
     if (ready && fonts) SplashScreen.hideAsync().catch(() => {});
@@ -30,6 +29,7 @@ function Gate() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper }, animation: 'slide_from_right' }}>
       <Stack.Screen name="paywall" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="remind/[id]" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
     </Stack>
   );
 }

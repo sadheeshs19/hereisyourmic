@@ -11,10 +11,10 @@ function openPrint(html: string) {
   setTimeout(() => w.print(), 300);
 }
 
-export async function sharePdf(doc: Doc, b: Business) {
-  openPrint(docHtml(doc, b, { forPrint: true }));
+export async function sharePdf(doc: Doc, b: Business, credit: boolean) {
+  openPrint(docHtml(doc, b, { forPrint: true, credit }));
 }
 
-export async function printDoc(doc: Doc, b: Business) {
-  openPrint(docHtml(doc, b, { forPrint: true }));
+export async function printDoc(doc: Doc, b: Business, credit: boolean) {
+  openPrint(docHtml(doc, b, { forPrint: true, credit }));
 }

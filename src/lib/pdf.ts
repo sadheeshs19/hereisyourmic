@@ -5,8 +5,8 @@ import * as Sharing from 'expo-sharing';
 import { docHtml } from './html';
 import type { Business, Doc } from './types';
 
-export async function sharePdf(doc: Doc, b: Business) {
-  const html = docHtml(doc, b, { forPrint: true });
+export async function sharePdf(doc: Doc, b: Business, credit: boolean) {
+  const html = docHtml(doc, b, { forPrint: true, credit });
   const { uri } = await Print.printToFileAsync({ html, width: 612, height: 792 });
   let shareUri = uri;
   try {
@@ -21,6 +21,6 @@ export async function sharePdf(doc: Doc, b: Business) {
   await Sharing.shareAsync(shareUri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: `Send ${doc.number}` });
 }
 
-export async function printDoc(doc: Doc, b: Business) {
-  await Print.printAsync({ html: docHtml(doc, b, { forPrint: true }) });
+export async function printDoc(doc: Doc, b: Business, credit: boolean) {
+  await Print.printAsync({ html: docHtml(doc, b, { forPrint: true, credit }) });
 }

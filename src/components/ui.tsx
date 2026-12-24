@@ -13,20 +13,20 @@ export function tap() {
 export function Btn({
   label,
   onPress,
-  kind = 'ink',
+  kind = 'mint',
   style,
   disabled,
   small,
 }: {
   label: string;
   onPress: () => void;
-  kind?: 'ink' | 'stamp' | 'ghost' | 'line';
+  kind?: 'mint' | 'navy' | 'ghost' | 'line';
   style?: ViewStyle;
   disabled?: boolean;
   small?: boolean;
 }) {
-  const bg = kind === 'ink' ? C.ink : kind === 'stamp' ? C.stamp : 'transparent';
-  const fg = kind === 'ink' || kind === 'stamp' ? C.paper : C.ink;
+  const bg = kind === 'mint' ? C.mint : kind === 'navy' ? C.night : 'transparent';
+  const fg = kind === 'navy' ? '#FFFFFF' : C.ink;
   return (
     <Pressable
       accessibilityRole="button"
@@ -39,7 +39,7 @@ export function Btn({
         s.btn,
         small && s.btnSmall,
         { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.82 : 1 },
-        kind === 'line' && { borderWidth: 1.5, borderColor: C.ink },
+        kind === 'line' && { borderWidth: 1.5, borderColor: C.line, backgroundColor: C.card },
         style,
       ]}>
       <Text style={[s.btnText, small && { fontSize: 14 }, { color: fg }]}>{label}</Text>
@@ -71,7 +71,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
   return (
     <View style={{ marginBottom: 14 }}>
       <Text style={s.label}>{label}</Text>
-      <TextInput placeholderTextColor={C.ink3} {...props} style={[s.input, props.multiline && { minHeight: 76, textAlignVertical: 'top', paddingTop: 12 }, props.style]} />
+      <TextInput accessibilityLabel={label} placeholderTextColor={C.ink3} {...props} style={[s.input, props.multiline && { minHeight: 76, textAlignVertical: 'top', paddingTop: 12 }, props.style]} />
       {hint ? <Text style={s.hint}>{hint}</Text> : null}
     </View>
   );
@@ -92,19 +92,21 @@ export function Chip({ label, active, onPress }: { label: string; active?: boole
         tap();
         onPress();
       }}
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!active }}
       style={[s.chip, active && { backgroundColor: C.ink, borderColor: C.ink }]}>
-      <Text style={[s.chipText, active && { color: C.paper }]}>{label}</Text>
+      <Text style={[s.chipText, active && { color: '#FFFFFF' }]}>{label}</Text>
     </Pressable>
   );
 }
 
 export function Pill({ label, tone }: { label: string; tone: 'paid' | 'due' | 'late' | 'draft' | 'ok' }) {
   const map = {
-    paid: [C.ledgerSoft, C.ledger],
-    ok: [C.ledgerSoft, C.ledger],
+    paid: [C.mintSoft, C.mintDeep],
+    ok: [C.mintSoft, C.mintDeep],
     due: [C.amberSoft, C.amber],
-    late: [C.stampSoft, C.stamp],
-    draft: ['#ECE6DB', C.ink2],
+    late: [C.lateSoft, C.late],
+    draft: ['#E3EAF0', C.ink2],
   } as const;
   const [bg, fg] = map[tone];
   return (
@@ -115,16 +117,16 @@ export function Pill({ label, tone }: { label: string; tone: 'paid' | 'due' | 'l
 }
 
 export const s = StyleSheet.create({
-  btn: { height: 54, borderRadius: 16, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
-  btnSmall: { height: 42, borderRadius: 12, paddingHorizontal: 14 },
+  btn: { minHeight: 54, paddingVertical: 8, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  btnSmall: { minHeight: 44, paddingVertical: 4, borderRadius: 12, paddingHorizontal: 14 },
   btnText: { fontFamily: F.sansBold, fontSize: 16 },
   header: { paddingHorizontal: 20, paddingBottom: 10, backgroundColor: C.paper },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 32 },
   back: { paddingVertical: 4 },
   backText: { fontFamily: F.sansMed, fontSize: 16, color: C.ink2 },
-  hTitle: { fontFamily: F.serif, fontSize: 32, color: C.ink, letterSpacing: -0.6, marginTop: 6 },
+  hTitle: { fontFamily: F.display, fontSize: 30, color: C.ink, letterSpacing: -0.6, marginTop: 6 },
   hSub: { fontFamily: F.sans, fontSize: 15, color: C.ink2, marginTop: 2 },
-  label: { fontFamily: F.sansBold, fontSize: 12, color: C.ink2, letterSpacing: 0.6, textTransform: 'uppercase', marginBottom: 6 },
+  label: { fontFamily: F.sansBold, fontSize: 14, color: C.ink2, marginBottom: 6 },
   input: {
     backgroundColor: C.card,
     borderWidth: 1,
@@ -136,10 +138,10 @@ export const s = StyleSheet.create({
     fontSize: 16,
     color: C.ink,
   },
-  hint: { fontFamily: F.sans, fontSize: 12, color: C.ink3, marginTop: 4 },
+  hint: { fontFamily: F.sans, fontSize: 13, color: C.ink3, marginTop: 4 },
   card: { backgroundColor: C.card, borderRadius: 18, borderWidth: 1, borderColor: C.line, padding: 16 },
-  section: { fontFamily: F.serif, fontSize: 20, color: C.ink, marginTop: 22, marginBottom: 10 },
-  chip: { borderWidth: 1.5, borderColor: C.line, borderRadius: 999, paddingHorizontal: 14, height: 36, justifyContent: 'center', backgroundColor: C.card },
+  section: { fontFamily: F.display, fontSize: 19, color: C.ink, marginTop: 22, marginBottom: 10 },
+  chip: { borderWidth: 1.5, borderColor: C.line, borderRadius: 999, paddingHorizontal: 14, minHeight: 40, justifyContent: 'center', backgroundColor: C.card },
   chipText: { fontFamily: F.sansMed, fontSize: 14, color: C.ink },
   pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, alignSelf: 'flex-start' },
   pillText: { fontFamily: F.sansBold, fontSize: 12 },
