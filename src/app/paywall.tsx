@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import React, { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bell, Close, Map, Paw, People, Shield } from '../components/icons';
 import { PrimaryButton, tap } from '../components/ui';
@@ -14,7 +14,7 @@ export default function Paywall() {
   const insets = useSafeAreaInsets();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { profile } = useStore();
-  const { plans, purchase, restore, isPro, testMode } = usePro();
+  const { plans, plansState, reloadPlans, purchase, restore, isPro, testMode } = usePro();
   const [sel, setSel] = useState<Plan['id']>('annual');
   const [busy, setBusy] = useState(false);
   const name = profile?.name ?? 'your puppy';
@@ -30,8 +30,14 @@ export default function Paywall() {
   };
 
   const plan = plans.find(p => p.id === sel) ?? plans[0];
-  const cta = plan?.trial ? `Start ${plan.trial.replace(' free', '')} free` : 'Continue';
-  const sub = plan?.trial ? `then ${plan.price}, cancel any time` : `${plan?.price}, cancel any time`;
+  const cta = plan?.trial ? 'Start free trial' : 'Subscribe';
+  const sub = plan ? (plan.trial ? `${plan.trial} free, then ${plan.price}` : plan.price) : undefined;
+
+  useEffect(() => {
+    if (plansState === 'error') reloadPlans();
+    // Try once more each time the paywall opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const perks: [React.ReactNode, string, string][] = [
     [<Map size={18} color={C.accentDeep} />, 'The full 13-week plan', 'Every week’s steps, from settling in to graduation.'],
@@ -52,13 +58,13 @@ export default function Paywall() {
       <Pressable accessibilityLabel="Close" hitSlop={14} onPress={close} style={[st.closeBtn, { top: insets.top + 10 }]}>
         <Close size={14} color={C.dim} />
       </Pressable>
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 36, paddingHorizontal: 24, paddingBottom: 24 }}>
+      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 24, paddingBottom: 24 }}>
         <View style={st.hero}>
-          <Paw size={34} color={C.accent} />
+          <Paw size={26} color={C.accent} />
         </View>
         <Text style={st.brand}>Wagling Plus</Text>
         <Text style={st.h1}>{from === 'onboarding' ? `Give ${name} the best first 90 days.` : `Everything you need for ${name}’s first 90 days.`}</Text>
-        <View style={{ marginTop: 22, gap: 16 }}>
+        <View style={{ marginTop: 16, gap: 11 }}>
           {perks.map(([icon, t, d]) => (
             <View key={t} style={st.perk}>
               <View style={st.perkIcon}>{icon}</View>
@@ -70,7 +76,12 @@ export default function Paywall() {
           ))}
         </View>
 
-        <View style={{ marginTop: 28, gap: 12 }}>
+        <View style={{ marginTop: 22, gap: 12 }}>
+          {plansState !== 'ready' ? (
+            <View style={[st.plan, { justifyContent: 'center', minHeight: 72 }]}>
+              {plansState === 'loading' ? <ActivityIndicator color={C.accent} /> : <Text style={st.planNote}>Plans could not load. Check your connection and try again.</Text>}
+            </View>
+          ) : null}
           {plans.map(p => {
             const on = p.id === sel;
             return (
@@ -81,9 +92,9 @@ export default function Paywall() {
                   <Text style={st.planPrice}>{p.price}</Text>
                 </View>
                 {p.perWeek ? <Text style={st.perWeek}>{p.perWeek}</Text> : null}
-                {p.id === 'annual' && p.trial ? (
+                {p.trial ? (
                   <View style={st.save}>
-                    <Text style={st.saveText}>{p.trial.toUpperCase()}</Text>
+                    <Text style={st.saveText}>{`${p.trial} free`.toUpperCase()}</Text>
                   </View>
                 ) : null}
               </Pressable>
@@ -92,24 +103,28 @@ export default function Paywall() {
         </View>
       </ScrollView>
       <View style={[st.footer, { paddingBottom: insets.bottom + 10 }]}>
-        <PrimaryButton label={cta} sub={sub} onPress={buy} loading={busy} />
+        {plan ? (
+          <PrimaryButton label={cta} sub={sub} onPress={buy} loading={busy} />
+        ) : (
+          <PrimaryButton label="Try again" onPress={reloadPlans} loading={plansState === 'loading'} />
+        )}
         {testMode ? <Text style={st.test}>Test build: this unlocks Plus on this phone without paying.</Text> : null}
         <View style={st.links}>
           <Pressable onPress={() => restore()} hitSlop={8}>
-            <Text style={st.link}>Restore</Text>
+            <Text style={st.link}>Restore purchases</Text>
           </Pressable>
           <Text style={st.sep}>·</Text>
           <Pressable onPress={() => WebBrowser.openBrowserAsync(LEGAL.terms)} hitSlop={8}>
-            <Text style={st.link}>Terms</Text>
+            <Text style={st.link}>Terms of Use</Text>
           </Pressable>
           <Text style={st.sep}>·</Text>
           <Pressable onPress={() => WebBrowser.openBrowserAsync(LEGAL.privacy)} hitSlop={8}>
-            <Text style={st.link}>Privacy</Text>
+            <Text style={st.link}>Privacy Policy</Text>
           </Pressable>
         </View>
         <Text style={st.fine}>
           {Platform.OS === 'ios'
-            ? 'Payment is charged to your Apple ID. The subscription renews automatically unless you cancel at least 24 hours before the end of the period, in your App Store account settings.'
+            ? 'Payment is charged to your Apple ID when you confirm, or when a free trial ends. The subscription renews automatically unless you cancel at least 24 hours before the end of the period. Manage or cancel in your App Store account settings.'
             : 'The subscription renews automatically until you cancel it in Google Play subscriptions.'}
         </Text>
       </View>
@@ -119,20 +134,21 @@ export default function Paywall() {
 
 const st = StyleSheet.create({
   closeBtn: { position: 'absolute', right: 18, zIndex: 5, width: 34, height: 34, borderRadius: 17, backgroundColor: C.surface2, alignItems: 'center', justifyContent: 'center' },
-  hero: { width: 64, height: 64, borderRadius: 22, backgroundColor: C.accentSoft, alignItems: 'center', justifyContent: 'center' },
-  brand: { color: C.accentDeep, fontFamily: F.semi, fontSize: 14, letterSpacing: 0.4, marginTop: 18 },
-  h1: { color: C.text, fontFamily: F.serif, fontSize: 32, lineHeight: 38, marginTop: 6 },
+  hero: { width: 48, height: 48, borderRadius: 16, backgroundColor: C.accentSoft, alignItems: 'center', justifyContent: 'center' },
+  brand: { color: C.accentDeep, fontFamily: F.semi, fontSize: 14, letterSpacing: 0.4, marginTop: 12 },
+  h1: { color: C.text, fontFamily: F.serif, fontSize: 28, lineHeight: 33, marginTop: 4 },
   perk: { flexDirection: 'row', gap: 14 },
   perkIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: C.accentSoft, alignItems: 'center', justifyContent: 'center' },
   perkTitle: { color: C.text, fontFamily: F.semi, fontSize: 16 },
-  perkBody: { color: C.dim, fontFamily: F.body, fontSize: 14, lineHeight: 20, marginTop: 2 },
-  plan: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 18, backgroundColor: C.surface, borderWidth: 1.5, borderColor: C.line },
+  perkBody: { color: C.dim, fontFamily: F.body, fontSize: 14, lineHeight: 20, marginTop: 1 },
+  plan: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 11, borderRadius: 18, backgroundColor: C.surface, borderWidth: 1.5, borderColor: C.line },
   planOn: { borderColor: C.accent, backgroundColor: '#FFF8F3' },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: C.faint, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: C.accent },
   radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.accent },
-  planTitle: { color: C.text, fontFamily: F.semi, fontSize: 16 },
-  planPrice: { color: C.dim, fontFamily: F.body, fontSize: 13, marginTop: 2 },
+  planTitle: { color: C.dim, fontFamily: F.medium, fontSize: 14 },
+  planPrice: { color: C.text, fontFamily: F.semi, fontSize: 17, marginTop: 1 },
+  planNote: { color: C.dim, fontFamily: F.body, fontSize: 14, lineHeight: 20, textAlign: 'center' },
   perWeek: { color: C.dim, fontFamily: F.medium, fontSize: 12 },
   save: { position: 'absolute', right: 14, top: -10, backgroundColor: C.moss, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
   saveText: { color: C.onAccent, fontFamily: F.semi, fontSize: 10, letterSpacing: 0.8 },
@@ -141,5 +157,5 @@ const st = StyleSheet.create({
   links: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 10 },
   link: { color: C.dim, fontFamily: F.medium, fontSize: 13 },
   sep: { color: C.faint },
-  fine: { color: C.faint, fontFamily: F.body, fontSize: 10.5, lineHeight: 15, textAlign: 'center', marginTop: 8 },
+  fine: { color: C.dim, fontFamily: F.body, fontSize: 10.5, lineHeight: 15, textAlign: 'center', marginTop: 8 },
 });

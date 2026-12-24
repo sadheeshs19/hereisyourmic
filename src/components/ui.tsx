@@ -130,7 +130,7 @@ const s = StyleSheet.create({
     elevation: 4,
   },
   primaryLabel: { color: C.onAccent, fontFamily: F.semi, fontSize: 17, letterSpacing: 0.2 },
-  primarySub: { color: '#FFE7D9', fontFamily: F.medium, fontSize: 12, marginTop: 2 },
+  primarySub: { color: C.onAccent, fontFamily: F.semi, fontSize: 14, marginTop: 1 },
   ghost: { paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
   ghostLabel: { color: C.dim, fontFamily: F.medium, fontSize: 14 },
   card: { backgroundColor: C.surface, borderRadius: 22, padding: 18, borderWidth: 1, borderColor: C.line },
