@@ -8,7 +8,7 @@ import { WidgetSteps } from '../components/widget-steps';
 import { PRIVACY_URL, TERMS_URL } from '../lib/legal';
 import { askPermission } from '../lib/notify';
 import { useStore } from '../lib/store';
-import { ROW, UI } from '../lib/theme';
+import { ROW } from '../lib/theme';
 
 type Step = 'hello' | 'games' | 'name' | 'pair' | 'invite' | 'alerts' | 'widget';
 const Ink = ({ c, children }: { c: string; children: string }) => <Text style={{ fontFamily: 'Gaegu_700Bold', fontSize: 26, lineHeight: ROW, color: c }}>{children}</Text>;
@@ -27,7 +27,7 @@ export default function Onboarding() {
       <>
         <PadSheet style={{ marginBottom: 28, transform: [{ rotate: '-1.5deg' }] }}>
           <View style={{ paddingHorizontal: 20, paddingBottom: ROW }}>
-            <Ink c={t.mine}>Dinner at ours tonight?</Ink><Ink c={t.theirs}>Yes! I'll bring dessert</Ink><Ink c={t.mine}>Not the coconut one</Ink><Ink c={t.theirs}>…the coconut one</Ink>
+            <Ink c={t.mine}>Dinner at ours tonight?</Ink><Ink c={t.theirs}>Yes! I&apos;ll bring dessert</Ink><Ink c={t.mine}>Not the coconut one</Ink><Ink c={t.theirs}>…the coconut one</Ink>
           </View>
         </PadSheet>
         <T k="title">One notepad, two iPhones</T>

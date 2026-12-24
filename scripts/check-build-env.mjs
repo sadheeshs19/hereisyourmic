@@ -1,5 +1,6 @@
 // Runs on EAS before the native build. Stops a store build that would have an empty paywall or no server.
 // Never prints a value.
+import { Buffer } from 'node:buffer';
 const env = (k) => process.env[k] ?? '';
 const problems = [];
 if (process.env.EAS_BUILD_PROFILE === 'production') {

@@ -8,7 +8,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "node --no-warnings --experimental-strip-types --test tests/*.test.mjs",
-    "eas-build-post-install": "node scripts/check-build-env.mjs"
+    "eas-build-post-install": "node scripts/check-build-env.mjs",
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "@bacons/apple-targets": "5.0.0",
@@ -46,6 +47,8 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.0",
     "typescript": "~6.0.3"
   }
 }

@@ -13,7 +13,6 @@ export const BOT = 'robin';
 const fail = (why: string): never => { throw new Error(why); };
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export class DemoDb {
   s: DemoState;
   constructor(state: DemoState = emptyDemo()) { this.s = state; }

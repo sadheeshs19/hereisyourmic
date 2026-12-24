@@ -6,6 +6,8 @@ import { usePurchases } from '../lib/purchases';
 import { say, useStore } from '../lib/store';
 import { BOARDS, FONTS, PAPERS, ROW, THEMES } from '../lib/theme';
 
+const H = ({ children }: { children: string }) => <T k="head" style={{ marginTop: 22, marginBottom: 10 }}>{children}</T>;
+
 export default function Style() {
   const { snap, act, local, set } = useStore();
   const { isPremium } = usePurchases();
@@ -17,7 +19,6 @@ export default function Style() {
     setError(''); act('set_pad', { p_pad: snap.pad.id, p_key: key, p_value: o.id }).catch((e) => setError(say(e)));
   };
   const lock = (o: { premium: boolean }) => o.premium && !isPremium;
-  const H = ({ children }: { children: string }) => <T k="head" style={{ marginTop: 22, marginBottom: 10 }}>{children}</T>;
   return (
     <Screen title="Theme, paper, handwriting">
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>

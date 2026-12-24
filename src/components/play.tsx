@@ -47,7 +47,7 @@ export function Play() {
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 28 }}>
       <PadSheet style={{ marginBottom: 22 }}>
         <View style={{ padding: 18, paddingTop: 12 }}>
-          <T k="small" c={t.ink}>Today's question for you both</T>
+          <T k="small" c={t.ink}>Today&apos;s question for you both</T>
           <T c={t.mine} style={{ fontFamily: 'Gaegu_700Bold', fontSize: 28, lineHeight: 36, marginVertical: 6 }}>{today.prompt}</T>
           <T k="small" c={t.ink} style={{ marginBottom: 12 }}>{dailyNote}</T>
           <Btn title={!daily?.mine ? 'Answer' : daily.theirs ? 'See both answers' : 'See your answer'} disabled={busy} onPress={() => void openDaily()} />

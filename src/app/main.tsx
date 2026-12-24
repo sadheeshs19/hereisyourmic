@@ -22,6 +22,8 @@ export default function Main() {
   const t = useTheme();
   const inset = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>(q.tab ?? 'pad');
+  // A tap on an alert or widget can name a tab while this screen is already open.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (q.tab) setTab(q.tab); }, [q.tab]);
   const waiting = snap?.line && snap.line.k !== 'waiting';
   return (

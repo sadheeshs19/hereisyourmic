@@ -100,13 +100,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Robin answers a moment after you do.
   const robin = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const wakeRobin = useCallback(() => {
+  const wakeRobin = useCallback(function wake() {
     if (ref.current.mode !== 'demo') return;
     if (robin.current) clearTimeout(robin.current);
     robin.current = setTimeout(() => {
       const id = ref.current.padId;
       if (ref.current.mode !== 'demo' || !id || !db.current!.s.pads.some((p) => p.id === id && p.members.length > 1)) return;
-      if (robinActs(db.current!, id)) { set({ demo: db.current!.s }); void refresh(); wakeRobin(); }
+      if (robinActs(db.current!, id)) { set({ demo: db.current!.s }); void refresh(); wake(); }
     }, 3500);
   }, [refresh, set]);
 

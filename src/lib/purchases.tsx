@@ -90,6 +90,7 @@ export function PurchaseProvider({ children }: { children: ReactNode }) {
     const on = (i: CustomerInfo) => setPremium(active(i));
     Purchases.addCustomerInfoUpdateListener(on);
     Purchases.getCustomerInfo().then(on).catch(() => {});
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     reload();
     return () => {
       Purchases.removeCustomerInfoUpdateListener(on);

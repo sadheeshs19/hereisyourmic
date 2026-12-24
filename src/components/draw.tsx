@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/refs -- the touch handler is made once and reads the latest pen from refs, so a stroke never restarts mid-line */
 import { useRef, useState } from 'react';
 import { PanResponder, Pressable, View } from 'react-native';
 import type { Stroke } from '../lib/rules.ts';
