@@ -64,7 +64,8 @@ export default async req => {
   if (!job || job.status !== 'waiting') return;
 
   const fail = async message => {
-    await s.setJSON(`job/${id}`, { ...job, status: 'failed', message });
+    // What the person wrote is not kept once the analysis is over.
+    await s.setJSON(`job/${id}`, { uid: job.uid, status: 'failed', at: job.at, message });
     // A failed scan doesn't use up a free scan or the daily count.
     const u = await usage(s, job.uid);
     if (u.freeUsed > 0) u.freeUsed -= 1;
@@ -88,7 +89,7 @@ export default async req => {
       model: MODEL,
       max_tokens: 4000,
       // Only these models take part in Claude's server-side fallback; skip it for others.
-      ...(/^claude-(opus-5|fable-5|sonnet-5-5)/.test(MODEL) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {}),
+      ...(/^claude-(opus-5|fable-5|sonnet-5-[56])/.test(MODEL) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {}),
       output_config: { effort: 'low', format: betaZodOutputFormat(Meal) },
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content }],

@@ -12,7 +12,8 @@
 //   BOCADO_MODEL       Claude model (default claude-opus-5-5)
 //   RC_SECRET_KEY      RevenueCat secret API key (v1), to check Pro
 //   FREE_SCANS (3), PRO_DAILY_LIMIT (30), TRIAL_DAILY_LIMIT (10), IP_FREE_DAILY (8)
-import { FREE, internalSecret, IP_DAILY, PRO_DAILY, TRIAL_DAILY, json, proStatus, store, today, usage, validId, validUid } from './_shared.mjs';
+//   MAX_DAILY_SCANS (500)  ceiling a day across everyone, to cap the AI bill
+import { FREE, internalSecret, IP_DAILY, MAX_DAILY, PRO_DAILY, TRIAL_DAILY, json, proStatus, store, today, usage, validId, validUid } from './_shared.mjs';
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
 
@@ -54,6 +55,10 @@ export default async (req, context) => {
   const cleanText = typeof text === 'string' ? text.trim().slice(0, 400) : '';
   if (!hasImage && !cleanText) return json({ error: 'bad_photo', message: 'No pudimos leer esa foto.' }, 400);
 
+  const totalKey = `total/${today()}`;
+  const total = (await s.get(totalKey, { type: 'json' })) || 0;
+  if (total >= MAX_DAILY) return json({ error: 'server', message: 'Hoy hay demasiados análisis. Inténtalo mañana o añade la comida a mano.' }, 503);
+
   const u = await usage(s, uid);
   const { pro, trial } = await proStatus(uid);
   if (pro) {
@@ -90,6 +95,7 @@ export default async (req, context) => {
     return json({ error: 'server', message: 'El servicio está ocupado. Inténtalo de nuevo.' }, 502);
   }
 
+  await s.setJSON(totalKey, total + 1);
   if (pro) u.dayCount += 1;
   else {
     u.freeUsed += 1;

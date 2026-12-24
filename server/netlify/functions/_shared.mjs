@@ -7,6 +7,8 @@ export const FREE = num(process.env.FREE_SCANS, 3);
 export const PRO_DAILY = num(process.env.PRO_DAILY_LIMIT, 30);
 export const TRIAL_DAILY = num(process.env.TRIAL_DAILY_LIMIT, 10);
 export const IP_DAILY = num(process.env.IP_FREE_DAILY, 8);
+// Ceiling on analyses a day across everyone, so the AI bill can never run away. 0 switches the AI off.
+export const MAX_DAILY = num(process.env.MAX_DAILY_SCANS, 500);
 
 export const store = () => globalThis.__bocadoStore || getStore('bocado');
 export const json = (body, status = 200) =>
