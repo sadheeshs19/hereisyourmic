@@ -1,0 +1,5 @@
+# Web pages for Sprechprobe 34a: the Netlify site sprechprobe-34a, connected to the branch sprechprobe-app.
+# base points at server/, where server/netlify.toml sets the folder that is published (public) and the functions.
+[build]
+  base = "server"
+  publish = "public"

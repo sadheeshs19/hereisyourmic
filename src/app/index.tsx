@@ -72,6 +72,8 @@ export default function Home() {
           })}
         </View>
       </ScrollView>
+      {/* Keeps the white clock readable when the list scrolls under it. */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: ins.top, backgroundColor: C.wine }} />
     </View>
   );
 }

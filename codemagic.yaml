@@ -1,0 +1,42 @@
+# Builds the iPhone app and uploads it to App Store Connect, where TestFlight picks it up.
+# Started by hand only: there is no `triggering` section, so pushes never start a build.
+# Setup, names and steps: store/CODEMAGIC.md
+workflows:
+  ios-release:
+    name: Sprechprobe iOS release
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic-asc
+    environment:
+      node: 22
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.snowpark.sprechprobe
+    scripts:
+      - name: Install packages
+        script: npm ci --legacy-peer-deps
+      - name: Check questions and types
+        script: node --no-warnings scripts/check-questions.mjs && npx tsc --noEmit
+      - name: Set the build number and RevenueCat key
+        script: python3 scripts/ios_release.py prepare
+      - name: Create the Xcode project
+        script: npx expo prebuild --platform ios --no-install
+      - name: Install CocoaPods packages
+        script: cd ios && pod install
+      - name: Use the uploaded signing profile
+        script: xcode-project use-profiles --project ios/Sprechprobe34a.xcodeproj
+      - name: Build the app
+        script: xcode-project build-ipa --workspace ios/Sprechprobe34a.xcworkspace --scheme Sprechprobe34a
+      - name: Check the finished app before upload
+        script: python3 scripts/ios_release.py check "$(ls build/ios/ipa/*.ipa)"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Upload only. true would also send the build to Apple's beta review.
+        submit_to_testflight: false
+        submit_to_app_store: false

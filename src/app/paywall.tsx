@@ -45,7 +45,7 @@ export default function Paywall() {
         </View>
         <View style={{ padding: 24, gap: 16 }}>
           <Txt w="semi" size={29} accessibilityRole="header">{t.pw}</Txt>
-          {[t.p1, t.p2, t.p3, t.p4].map(x => <Row key={x} style={{ gap: 12, alignItems: 'flex-start' }}><Mark ok /><Txt size={17} style={{ flex: 1 }}>{x}</Txt></Row>)}
+          {[t.p1, t.p2].map(x => <Row key={x} style={{ gap: 12, alignItems: 'flex-start' }}><Mark ok /><Txt size={17} style={{ flex: 1 }}>{x}</Txt></Row>)}
         </View>
       </ScrollView>
       <View style={{ backgroundColor: C.wine, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 24, paddingTop: 20, paddingBottom: ins.bottom + 8 }}>
@@ -55,7 +55,7 @@ export default function Paywall() {
         </Row>
         <Button kind="butter" label={price ? t.buy : t.retry} busy={busy || (!price && loading)} onPress={() => (price ? run(() => purchase(t)) : load())} style={{ marginTop: 12 }} />
         {testMode ? <Txt size={13} color={C.wineDim} style={{ textAlign: 'center', marginTop: 6 }}>{t.test}</Txt> : null}
-        <Row style={{ justifyContent: 'center', gap: 20, flexWrap: 'wrap' }}>
+        <Row style={{ justifyContent: 'center', columnGap: 20, flexWrap: 'wrap' }}>
           <LinkBtn label={t.restore} color={C.onWine} onPress={() => run(() => restore(t))} />
           <LinkBtn label={t.terms} color={C.onWine} onPress={() => WebBrowser.openBrowserAsync(LEGAL.terms)} />
           <LinkBtn label={t.privacy} color={C.onWine} onPress={() => WebBrowser.openBrowserAsync(LEGAL.privacy)} />

@@ -19,7 +19,7 @@ HOW TO TEST
 
 FREE AND PAID
 The 5-question practice exam is free and can be repeated without limit. One non-consumable in-app purchase (com.snowpark.sprechprobe.full) unlocks all topics and the 15-minute mock oral. There is no subscription and no trial.
-To see the purchase screen, go to Home and tap any topic with a lock. The close button is at the top and "Restore purchase" is below the buy button. Restore is also in Settings.
+The app is free to download. To see the purchase screen, go to Home and tap any topic with a lock. The close button is at the top and "Restore purchase" is below the buy button. Restore is also in Settings.
 
 PERMISSIONS
 Microphone and speech recognition turn the spoken answer into text. Both are requested only when the user taps the microphone button. The app works by typing if they are refused.
