@@ -5,12 +5,11 @@ workflows:
     integrations:
       app_store_connect: codemagic-asc
     environment:
+      groups:
+        - codemagic_secrets
       node: 22
       xcode: latest
       cocoapods: default
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.snowpark.wagling
       vars:
         BUNDLE_ID: com.snowpark.wagling
         APP_STORE_APPLE_ID: 6849783598
@@ -23,6 +22,12 @@ workflows:
         script: npx expo prebuild --platform ios --no-install
       - name: Install CocoaPods dependencies
         script: cd ios && pod install
+      - name: Fetch signing files
+        script: app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+      - name: Set up keychain
+        script: |
+          keychain initialize
+          keychain add-certificates
       - name: Set up code signing settings on Xcode project
         script: xcode-project use-profiles
       - name: Increment build number
