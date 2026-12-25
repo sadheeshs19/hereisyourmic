@@ -40,7 +40,8 @@
       [
         "expo-notifications",
         {
-          "color": "#E2703A"
+          "color": "#E2703A",
+          "enableRemoteNotifications": false
         }
       ],
       "expo-font",
