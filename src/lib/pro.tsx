@@ -4,7 +4,8 @@ import { Alert, Platform } from 'react-native';
 import Purchases, { CustomerInfo, INTRO_ELIGIBILITY_STATUS, PurchasesPackage } from 'react-native-purchases';
 
 // RevenueCat public SDK keys come from the build's environment (eas.json).
-// Prices are only ever shown from the store. The fixed list below is for test builds
+// Prices come from the store. The fallback list below is shown only while the store
+// cannot be reached (it cannot be bought from), and in test builds
 // (EXPO_PUBLIC_TEST_UNLOCK=1), where Plus can be unlocked without paying.
 const RC_KEY = Platform.select({
   ios: process.env.EXPO_PUBLIC_RC_IOS_KEY,
@@ -24,10 +25,11 @@ export type Plan = {
   pkg?: PurchasesPackage;
 };
 
-const TEST_PLANS: Plan[] = [
-  { id: 'annual', title: 'Yearly', price: '$49.99 / year', perWeek: '$0.96 / week', trial: '7 days' },
-  { id: 'monthly', title: 'Monthly', price: '$12.99 / month', trial: '7 days' },
-  { id: 'weekly', title: 'Weekly', price: '$4.99 / week', trial: '3 days' },
+// US prices. No trials here: only the store knows who can still get one.
+const FALLBACK_PLANS: Plan[] = [
+  { id: 'annual', title: 'Yearly', price: '$49.99 / year', perWeek: '$0.96 / week' },
+  { id: 'monthly', title: 'Monthly', price: '$9.99 / month' },
+  { id: 'weekly', title: 'Weekly', price: '$4.99 / week' },
 ];
 
 export type PlansState = 'loading' | 'ready' | 'error';
@@ -95,7 +97,7 @@ async function loadPlans(): Promise<Plan[]> {
 
 export function ProProvider({ children }: { children: React.ReactNode }) {
   const [isPro, setIsPro] = useState(false);
-  const [plans, setPlans] = useState<Plan[]>(!RC_KEY && TEST_UNLOCK ? TEST_PLANS : []);
+  const [plans, setPlans] = useState<Plan[]>(FALLBACK_PLANS);
   const [plansState, setPlansState] = useState<PlansState>(RC_KEY ? 'loading' : TEST_UNLOCK ? 'ready' : 'error');
   const storeLive = !!RC_KEY;
 
@@ -104,7 +106,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     setPlansState('loading');
     loadPlans()
       .then(p => {
-        setPlans(p);
+        setPlans(p.length ? p : FALLBACK_PLANS);
         setPlansState(p.length ? 'ready' : 'error');
       })
       .catch(() => setPlansState('error'));

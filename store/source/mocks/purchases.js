@@ -1,6 +1,6 @@
-// Store stand-in for screenshots: values copied from App Store Connect (US) on 2026-12-24.
+// Store stand-in for screenshots: US prices of the App Store Connect plans.
 const mk=(id,type,p,s,u,n)=>({packageType:type,product:{identifier:id,price:p,priceString:s,currencyCode:'USD',introPrice:{price:0,periodUnit:u,periodNumberOfUnits:n,cycles:1}}});
-const o={annual:mk('com.snowpark.wagling.plus.yearly','ANNUAL',49.99,'$49.99','WEEK',1),monthly:mk('com.snowpark.wagling.plus.monthly','MONTHLY',12.99,'$12.99','WEEK',1),weekly:mk('com.snowpark.wagling.plus.weekly','WEEKLY',4.99,'$4.99','DAY',3)};
+const o={annual:mk('com.snowpark.wagling.plus.yearly','ANNUAL',49.99,'$49.99','WEEK',1),monthly:mk('com.snowpark.wagling.plus.monthly','MONTHLY',9.99,'$9.99','WEEK',1),weekly:mk('com.snowpark.wagling.plus.weekly','WEEKLY',4.99,'$4.99','DAY',3)};
 const pro=()=>({entitlements:{active:localStorage.getItem('mockPro')?{pro:{}}:{}}});
 export const INTRO_ELIGIBILITY_STATUS={INTRO_ELIGIBILITY_STATUS_ELIGIBLE:2};
 export default {configure(){},addCustomerInfoUpdateListener(){},removeCustomerInfoUpdateListener(){},getCustomerInfo:async()=>pro(),

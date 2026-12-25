@@ -77,12 +77,8 @@ export default function Paywall() {
         </View>
 
         <View style={{ marginTop: 22, gap: 12 }}>
-          {plansState !== 'ready' ? (
-            <View style={[st.plan, { justifyContent: 'center', minHeight: 72 }]}>
-              {plansState === 'loading' ? <ActivityIndicator color={C.accent} /> : <Text style={st.planNote}>Plans could not load. Check your connection and try again.</Text>}
-            </View>
-          ) : null}
-          {plans.map(p => {
+          {plansState === 'error' ? <Text style={st.planNote}>{`The ${Platform.OS === 'ios' ? 'App Store' : 'store'} could not be reached. These are US prices; yours may differ. Check your connection and try again.`}</Text> : null}
+          {plansState === 'loading' ? <ActivityIndicator color={C.accent} style={{ paddingVertical: 60 }} /> : plans.map(p => {
             const on = p.id === sel;
             return (
               <Pressable key={p.id} onPress={() => (tap(), setSel(p.id))} style={[st.plan, on && st.planOn]}>
@@ -103,7 +99,7 @@ export default function Paywall() {
         </View>
       </ScrollView>
       <View style={[st.footer, { paddingBottom: insets.bottom + 10 }]}>
-        {plan ? (
+        {plansState === 'ready' && plan ? (
           <PrimaryButton label={cta} sub={sub} onPress={buy} loading={busy} />
         ) : (
           <PrimaryButton label="Try again" onPress={reloadPlans} loading={plansState === 'loading'} />
