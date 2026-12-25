@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const cap = process.argv[2];
 const here = new URL('.', import.meta.url).pathname;
-const out = `${here}../screenshots/iphone-6.9`;
+const out = `${here}../../docs/submission-pack/screenshots/iphone-6.9`;
 const uri = (f, t = 'image/png') => `data:${t};base64,${fs.readFileSync(f).toString('base64')}`;
 const font = uri(`${here}../../node_modules/@expo-google-fonts/gabarito/800ExtraBold/Gabarito_800ExtraBold.ttf`, 'font/ttf');
 const RASP = '#A3174F', SEA = '#0F5E73';

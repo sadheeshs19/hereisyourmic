@@ -1,0 +1,5 @@
+# TwoPad's web pages: plain files in /site, nothing to build.
+[build]
+  base = "site"
+  publish = "."
+  command = ""

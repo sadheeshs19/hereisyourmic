@@ -5,7 +5,7 @@ A notepad for two people. Both write on the same page, and it shows on both iPho
 Status: built and tested in code. Free, with every feature included and nothing to buy. Not yet run on an iPhone or connected to a server.
 
 - [docs/SETUP.md](docs/SETUP.md): every account, key and step, in order
-- [docs/LAUNCH.md](docs/LAUNCH.md): name check, App Store text, screenshot plan
+- [docs/LAUNCH.md](docs/LAUNCH.md): name check, price; the App Store pack is in [docs/submission-pack](docs/submission-pack/README.md)
 - [docs/APP-REVIEW.md](docs/APP-REVIEW.md): review notes, demo path, recording shot list
 - `src/app`: screens. `src/lib`: rules, content, storage. `src/lib/engine.ts` is what every action does, `src/lib/cloud.ts` keeps it in Firebase
 - `targets/widget`, `targets/notify`: the widget and the alert extension (Swift)
