@@ -1,8 +1,8 @@
 {
   "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
   "build": {
-    "production": { "environment": "production", "autoIncrement": true },
-    "demo": { "distribution": "internal", "autoIncrement": true }
+    "production": { "environment": "production", "node": "22.24.0", "autoIncrement": true },
+    "demo": { "node": "22.24.0", "distribution": "internal", "autoIncrement": true }
   },
   "submit": { "production": { "ios": { "appName": "TwoPad: Couples Shared Notepad", "ascAppId": "6852042692", "language": "en-US", "sku": "twopad" } } }
 }

@@ -13,6 +13,22 @@
 7. Check: price Free, China mainland off, no in-app purchases, the right build attached.
 8. Add for Review, then Submit.
 
+### The gate: nothing is submitted until every row is ticked
+
+The submitted app is the real one, working for two people. The pretend partner is only an extra for someone holding one phone.
+
+| Feature | Real Firebase project (`npm run check:live`) | Two iPhones, TestFlight |
+|---|---|---|
+| Pairing by code, wrong and used codes | [ ] | [ ] |
+| Notes, lists, doodles, photos on both phones | [ ] | [ ] |
+| Daily question stays hidden, then opens for both | [ ] | [ ] |
+| This or That, Would You Rather, tic-tac-toe, word chain, drawing, quiz | [ ] | [ ] |
+| Note for later opens at its time | [ ] | [ ] |
+| Home and Lock Screen widgets show the partner's note | data only [ ] | [ ] |
+| Alerts arrive with the app closed, and open the right screen | cannot be checked | [ ] |
+| Report arrives in Firebase | cannot be checked | [ ] |
+| Unpair, block, delete account, on both phones | [ ] | [ ] |
+
 ## Declarations
 
 ### Clear from the code
@@ -68,21 +84,21 @@ Enter the review contact's name, email and phone directly in App Store Connect. 
 >
 > No login is needed. The app creates an anonymous account.
 >
-> TO REVIEW ON ONE DEVICE
+> Everything is free. There are no in-app purchases or subscriptions.
+>
+> TO REVIEW THE APP ON TWO DEVICES
+> 1. On device A: open the app, tap Next twice, type any name, accept the terms, tap Next, then Start our pad. A 6-character code appears.
+> 2. On device B: go through the welcome and type the code under Join.
+> 3. Write on one device while the app is open on the other. The note appears on both. Then try the daily question and the games in the Play tab: each move shows on the other device.
+> A code works for one person and expires after 7 days. A pad never has more than two people.
+>
+> IF YOU HAVE ONLY ONE DEVICE
 > 1. Open the app, tap Next twice, type any name, accept the terms, tap Next.
 > 2. Tap "Look around first with a pretend partner".
 > 3. You are paired with Robin, a scripted partner on the device. A banner at the top says this is a demo. Robin replies to notes, answers the daily question and plays games a few seconds after you do. Nothing is sent to a server.
 > 4. Skip the alerts and widget steps with Next, then tap Open our pad. The Play tab has the daily question and games. The Us tab has the day counter. Tap a note from Robin to see Hide and Report.
 > 5. Add the widget: touch and hold the Home Screen, Edit, Add Widget, TwoPad.
-> 6. Everything is free. There are no in-app purchases or subscriptions.
->
-> THE DEMO IS NOT A REPLACEMENT FOR THE REAL APP. Real pairing needs no account or password either, so it can be reviewed in full:
->
-> TO REVIEW REAL PAIRING ON TWO DEVICES
-> 1. On device A: Settings, Your pads and invite code, Leave the demo and share a real pad (or choose Start our pad during the welcome). A 6-character code appears.
-> 2. On device B: go through the welcome and type the code under Join.
-> 3. Write on one device while the app is open on the other. The note appears on both.
-> A code works for one person and expires after 7 days. A pad never has more than two people.
+> 6. To go on to a real pad: Settings, Your pads and invite code, Leave the demo and share a real pad.
 >
 > WIDGETS: the app asks iOS to refresh when a note arrives, but iOS decides when. The app and its texts say so.
 >

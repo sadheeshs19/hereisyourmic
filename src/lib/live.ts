@@ -38,9 +38,9 @@ function fb() {
   return made;
 }
 /** Alerts go straight to Expo's free push service, which passes them to Apple. A lost alert never blocks a note. */
+const EXPO = LOCAL ? `http://${LOCAL}:8126/push` : 'https://exp.host/--/api/v2/push/send';
 function send(p: Push) {
-  if (LOCAL) return;
-  fetch('https://exp.host/--/api/v2/push/send', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(p) }).catch(() => {});
+  fetch(EXPO, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(p) }).catch(() => {});
 }
 
 export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {

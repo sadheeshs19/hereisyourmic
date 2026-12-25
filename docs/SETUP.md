@@ -72,7 +72,14 @@ To remove someone: copy `target` from the report. In `pads`, delete the pad with
 ```bash
 npx eas-cli@latest build --platform ios --profile production --auto-submit
 ```
-It stops with a plain message if a Firebase value from B is missing. The upload goes to TestFlight only. It does not submit the app to App Review. Then, in App Store Connect, TestFlight, add an **internal** group with yourself and the second tester.
+Before building, Expo plays two people and a stranger on your real Firebase project: pairing, sync, the daily reveal, every game, widget data, block, unpair and delete. If anything fails, the build stops and says which step in B to fix. So a store build without a working backend cannot be made. The test people are erased afterwards.
+
+To run the same check on its own, with both values from B in your environment:
+```bash
+npm run check:live
+```
+
+The build also stops if a Firebase value from B is missing. The upload goes to TestFlight only. It does not submit the app to App Review. Then, in App Store Connect, TestFlight, add an **internal** group with yourself and the second tester.
 
 ## Known limits
 
