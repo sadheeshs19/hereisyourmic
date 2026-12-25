@@ -1,6 +1,6 @@
 # Setting up TwoPad
 
-Everything here needs your own accounts. Nothing on this list has been done yet. The app runs without any of it in demo mode, with Robin, a pretend partner.
+Everything here needs your own accounts. Done so far: the bundle ID `com.snowpark.twopad` with Push Notifications, and the App Store Connect record 6852042692. The app runs without any of it in demo mode, with Robin, a pretend partner.
 
 ## A. See it on your iPhone first (no server, no store)
 
@@ -16,38 +16,42 @@ npx eas-cli@latest build --platform ios --profile demo
 
 All three identifiers must have the App Group `group.com.snowpark.twopad`, and the first two need Push Notifications. If signing fails, check these at developer.apple.com under Identifiers.
 
-## B. Server: Supabase
+## B. Server: Google Firebase, free Spark plan
 
-1. Create a project at supabase.com. The free plan is enough to test.
-2. Authentication, Sign In / Providers: turn on **Allow anonymous sign-ins**. Without this nobody can start a pad.
-3. SQL Editor: run `supabase/migrations/0001_twopad.sql`, then `supabase/migrations/0002_push_and_schedule.sql`. If the second stops at an extension, turn on `pg_net` and `pg_cron` under Database, Extensions, and run it again.
-4. Project Settings, API Keys: copy the project URL and the **publishable** (or `anon`) key. Never use the secret or `service_role` key in the app.
-5. Save both in Expo, environment **production**, visibility plain text or sensitive (not secret, because the app has to contain them):
-   - `EXPO_PUBLIC_SUPABASE_URL`
-   - `EXPO_PUBLIC_SUPABASE_KEY`
-6. Before launch, read Authentication, Rate Limits: anonymous sign-ins are limited per hour for each network. Consider turning on a CAPTCHA only if abuse appears; the app does not support one yet.
+TwoPad uses two Firebase products: anonymous sign-in and the Firestore database. No card, no billing account, no server code. About 10 minutes.
 
-**Free plan limits to know:** a project pauses after a week without activity, and allows 500 MB of database, 1 GB of photos and 200 people with the app open at once. A paused project means no pad works, so plan for the paid plan at launch. That is your decision; nothing has been bought.
+1. Go to console.firebase.google.com and sign in with the Google account that should own TwoPad. Create a project named `TwoPad`. Turn Google Analytics **off**. Stay on the **Spark** plan: never press Upgrade.
+2. Build, Authentication, Get started, Sign-in method, **Anonymous**: Enable, Save. Without this nobody can start a pad. If the page offers an upgrade to Identity Platform, leave it.
+3. Build, Firestore Database, Create database:
+   - Edition: Standard. Database ID: leave `(default)`. The free quota covers only one database, and the app looks only for this one.
+   - Location: the region nearest most of your users. **It can never be changed.**
+   - Start in **production mode**.
+4. Firestore Database, **Rules**: delete what is there, paste all of `firebase/firestore.rules` from this repository, Publish. Until this is done the app cannot save anything. No indexes are needed.
+5. Project settings (the gear), General, Your apps: add a **Web** app (`</>`), nickname `TwoPad`, without Hosting. It shows a few values. You need two: `projectId` and `apiKey`. Choose Web even though TwoPad is an iPhone app, because the app uses Firebase's JavaScript library.
+6. Save both in Expo: the TwoPad project, Environment variables, environment **production**, visibility plain text (they are public by design and end up inside the app):
+   - `EXPO_PUBLIC_FIREBASE_PROJECT_ID`
+   - `EXPO_PUBLIC_FIREBASE_API_KEY`
+
+Do not paste them in chat or commit them. Never create or upload a "service account" key: the app does not need one.
+
+Do not add restrictions to the API key in Google Cloud. An iOS or website restriction would stop the app or the widget.
+
+**Free limits, for all users together:** 1 GiB stored, 50,000 document reads and 20,000 writes a day. The count starts again around midnight Pacific time. Rough estimates, not measured on real phones:
+- A note or a move is 2 to 4 writes and a few reads.
+- A widget can read up to about 24 times a day for each phone, so reads run out first, somewhere around 1,000 to 2,000 active phones.
+- A photo takes up to 0.4 MB, so 1 GiB holds at least 2,500 photos.
+
+Without billing, Google should refuse requests over the limit until the next day. The app then says that nothing can be saved. Look at Firestore Database, Usage once a week after launch. Unlike Supabase's free plan, we found no rule that pauses an idle project.
 
 ## C. Alerts
 
-`eas credentials` creates the Apple push key (choose iOS, production, Push Notifications). Nothing else: the database sends alerts through Expo's free push service.
+`eas build` or `eas credentials` creates the Apple push key (choose iOS, production, Push Notifications). Nothing else: each iPhone sends alerts through Expo's free push service.
 
-Optional, for a fresher widget on iOS 26 and later even when alerts are off:
-1. At developer.apple.com, Keys, create an APNs key. Keep the `.p8` file private.
-2. Set these four Supabase secrets under Edge Functions, Secrets: `WIDGET_PUSH_SECRET` (any long random text), `APNS_KEY_P8`, `APNS_KEY_ID`, `APPLE_TEAM_ID`.
-3. Deploy the function:
-```bash
-npx supabase functions deploy widget-push --no-verify-jwt
-```
-4. In the SQL Editor add two rows to `app.config`: `widget_push_url` (the function's address) and `widget_push_secret` (the same random text).
+In Expo, leave **enhanced push security** off. With it on, alerts need a secret that an app must not contain.
 
 ## D. App Store record
 
-1. App Store Connect, Apps, New App: iOS, name `TwoPad: Couples Shared Notepad`, English (U.S.), bundle ID `com.snowpark.twopad`, SKU `twopad`.
-2. Pricing and Availability: Free, every country and region except China mainland.
-3. No in-app purchases and no subscriptions. The app has no purchase code.
-4. Copy the app's Apple ID (a number) into `eas.json` as `submit.production.ios.ascAppId`.
+Created: Apple ID 6852042692, `TwoPad: Couples Shared Notepad`, bundle ID `com.snowpark.twopad`, SKU `twopad`, free, China mainland excluded. The number is in `eas.json`. No in-app purchases and no subscriptions.
 
 ## E. Web pages
 
@@ -59,18 +63,22 @@ The app links to `https://twopad.netlify.app`. Whether that address is free has 
 
 ## F. Looking after reports
 
-Reports are in Supabase, Table Editor, `reports`, with a copy of the reported note. Add a daily reminder to look. To remove an account, delete the person under Authentication, Users, then their pad in the `pads` table.
+Reports are in Firebase, Firestore Database, Data, `reports`, with a copy of the reported note. Nothing alerts you, so add a daily reminder to look.
 
-## G. Store build
+To remove someone: copy `target` from the report. In `pads`, delete the pad with the ID in the report, together with its subcollections. Then delete that ID under Authentication, Users, and in `people`.
+
+## G. Store build and internal TestFlight
 
 ```bash
-npx eas-cli@latest build --platform ios --profile production
+npx eas-cli@latest build --platform ios --profile production --auto-submit
 ```
-It stops with a plain message if a Supabase value from B is missing or is a secret key. It does not submit anything. After the build is checked in internal TestFlight, follow `docs/APP-REVIEW.md` to submit it.
+It stops with a plain message if a Firebase value from B is missing. The upload goes to TestFlight only. It does not submit the app to App Review. Then, in App Store Connect, TestFlight, add an **internal** group with yourself and the second tester.
 
 ## Known limits
 
 - There is no password. A new iPhone keeps the pad only through a direct transfer or an encrypted backup. Sign in with Apple could be added later.
 - iOS decides when widgets redraw. New notes ask for a refresh, but it can take a while.
-- One person can be on up to 100 pads, to stop abuse of the server.
+- A note for later shows once either person opens TwoPad after its time. The partner's iPhone plans its own alert, if TwoPad was open there after the note was written.
+- There is no server code. The security rules decide who can read and write, including hidden answers and notes for later. Word filtering, and grouping of alerts, happen in the app only.
+- Someone who takes the app apart could create junk data and use up the free limits. Google's App Check can reduce this later.
 - iPhone only, iOS 16.4 or later, English.

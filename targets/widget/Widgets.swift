@@ -17,7 +17,7 @@ struct Provider: TimelineProvider {
       let make = { (d: Date) in PadEntry(date: d, pad: pad, demo: Shared.demo, lock: Shared.lock) }
       let midnight = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400 + 60) // the day counter moves on
       // A request, not a promise: iOS decides when to ask again.
-      completion(Timeline(entries: [make(now), make(midnight)], policy: .after(now.addingTimeInterval(30 * 60))))
+      completion(Timeline(entries: [make(now), make(midnight)], policy: .after(now.addingTimeInterval(60 * 60))))
     }
   }
 }
@@ -57,31 +57,9 @@ struct HomeWidget: Widget { var body: some WidgetConfiguration { home() } }
 struct LockWidget: Widget { var body: some WidgetConfiguration { lock() } }
 struct TwoPadBundle: WidgetBundle { var body: some Widget { HomeWidget(); LockWidget() } }
 
-#if compiler(>=6.2)
-/// iOS 26 and later: the server can ask Apple to refresh the widget, even with alerts turned off.
-@available(iOS 26.0, *)
-struct PadPush: WidgetPushHandler {
-  func pushTokenDidChange(_ pushInfo: WidgetPushInfo, widgets: [WidgetInfo]) {
-    let token = pushInfo.token
-    Task { await Shared.send(pushToken: token) }
-  }
-}
-@available(iOS 26.0, *)
-struct HomeWidgetPush: Widget { var body: some WidgetConfiguration { home().pushHandler(PadPush.self) } }
-@available(iOS 26.0, *)
-struct LockWidgetPush: Widget { var body: some WidgetConfiguration { lock().pushHandler(PadPush.self) } }
-@available(iOS 26.0, *)
-struct TwoPadPushBundle: WidgetBundle { var body: some Widget { HomeWidgetPush(); LockWidgetPush() } }
-#endif
-
 #if !HARNESS
 @main
 enum Main {
-  static func main() {
-    #if compiler(>=6.2)
-    if #available(iOS 26.0, *) { TwoPadPushBundle.main(); return }
-    #endif
-    TwoPadBundle.main()
-  }
+  static func main() { TwoPadBundle.main() }
 }
 #endif

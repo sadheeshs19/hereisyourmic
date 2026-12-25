@@ -25,14 +25,29 @@ export type Reminder = 'off' | 'am' | 'pm';
 /** The gentle daily reminder is planned on the phone itself. */
 export async function setReminder(when: Reminder): Promise<boolean> {
   if (Platform.OS === 'web') return false;
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  await Notifications.cancelScheduledNotificationAsync('daily');
   if (when === 'off') return true;
   if (!(await askPermission())) return false;
   await Notifications.scheduleNotificationAsync({
+    identifier: 'daily',
     content: { title: 'TwoPad', body: "There's a new question for the two of you.", data: { url: '/main?tab=play' } },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: when === 'am' ? 8 : 19, minute: 30 },
   });
   return true;
+}
+
+/** Notes the partner has scheduled: this iPhone plans the alert itself, without knowing what the note says. */
+export async function planSoon(pad: string | null, partner: string, soon: { id: string; at: string }[]) {
+  if (Platform.OS === 'web' || !(await allowed())) return;
+  const want = new Map(soon.filter((x) => Date.parse(x.at) > Date.now() + 1000).map((x) => [`soon-${pad}-${x.id}-${x.at}`, x]));
+  for (const { identifier: id } of await Notifications.getAllScheduledNotificationsAsync()) {
+    if (want.delete(id) || !id.startsWith(pad ? `soon-${pad}-` : 'soon-')) continue;
+    await Notifications.cancelScheduledNotificationAsync(id);
+  }
+  for (const [identifier, x] of [...want].slice(0, 20)) await Notifications.scheduleNotificationAsync({
+    identifier, content: { title: 'TwoPad', body: `${partner} left something on your pad`, data: { url: '/main', pad } },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(x.at) },
+  });
 }
 
 export function onOpen(go: (url: string, pad?: string) => void) {

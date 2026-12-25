@@ -4,5 +4,5 @@
     "production": { "environment": "production", "autoIncrement": true },
     "demo": { "distribution": "internal", "autoIncrement": true }
   },
-  "submit": { "production": { "ios": { "appName": "TwoPad: Couples Shared Notepad", "language": "en-US", "sku": "twopad" } } }
+  "submit": { "production": { "ios": { "appName": "TwoPad: Couples Shared Notepad", "ascAppId": "6852042692", "language": "en-US", "sku": "twopad" } } }
 }

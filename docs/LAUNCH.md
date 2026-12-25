@@ -83,7 +83,7 @@ Ready in `store/screenshots/iphone-6.9`: ten pictures, 1320 x 2868, the 6.9-inch
 | `09-everything-included.png` | Every game and theme is included |
 | `10-pairing.png` | Pair with a code. Just you two |
 
-How they were made: the app screens are the real TwoPad code, paired through the real database rules and photographed in a browser at iPhone size. The widgets are the real widget code in an iPhone simulator. Ana and Robin are made up. Compare them with the first TestFlight build on an iPhone, and retake any that differ, before App Review.
+How they were made: the app screens are the real TwoPad code, paired through the real database rules of that day and photographed in a browser at iPhone size. The widgets are the real widget code in an iPhone simulator. Ana and Robin are made up. Compare them with the first TestFlight build on an iPhone, and retake any that differ, before App Review. On 25 December 2026 the same screens were photographed again on the new Firebase backend and looked the same, so the pictures did not change.
 
 The pictures say "included" and not "free", because Apple's guideline 2.3.7 asks for no price wording in screenshots. The description says "nothing to buy" for the same reason, and the App Store itself shows the price as free.
 

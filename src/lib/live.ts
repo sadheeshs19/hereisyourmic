@@ -1,86 +1,92 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
+import { initializeApp } from 'firebase/app';
+// @ts-expect-error getReactNativePersistence is in the iPhone build of firebase/auth but missing from its types
+import { browserLocalPersistence, connectAuthEmulator, deleteUser, getReactNativePersistence, initializeAuth, signInAnonymously, signOut as leave, type Auth } from 'firebase/auth';
+import { connectFirestoreEmulator, initializeFirestore } from 'firebase/firestore';
 import { AppState, Platform } from 'react-native';
+import { Cloud, type Push } from './cloud.ts';
 
-// Both values are public by design (row-level security protects the data) but still come from
+// Both values are public by design (firebase/firestore.rules protects the data) but still come from
 // the EAS environment, never from this repository.
-export const API_URL = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').replace(/\/$/, '');
-export const API_KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
-export const LIVE = Boolean(API_URL && API_KEY);
+const PROJECT = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? '';
+export const API_KEY = process.env.EXPO_PUBLIC_FIREBASE_API_KEY ?? '';
+export const LIVE = Boolean(PROJECT && API_KEY);
+/** Where the widget looks. It asks for one document by a long secret address. */
+export const API_URL = LIVE ? `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents` : '';
+/** Only for tests on a computer. scripts/check-build-env.mjs refuses a store build that has it. */
+const LOCAL = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR ?? '';
 
 // The sign-in is kept in the iPhone's keychain, so deleting and reinstalling TwoPad on the same phone keeps the pad.
 const opts = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK };
+const safe = (k: string) => k.replace(/[^A-Za-z0-9._-]/g, '_');
 const keychain = {
-  getItem: (k: string) => SecureStore.getItemAsync(k, opts),
-  setItem: (k: string, v: string) => SecureStore.setItemAsync(k, v, opts),
-  removeItem: (k: string) => SecureStore.deleteItemAsync(k, opts),
+  getItem: (k: string) => SecureStore.getItemAsync(safe(k), opts),
+  setItem: (k: string, v: string) => SecureStore.setItemAsync(safe(k), v, opts),
+  removeItem: (k: string) => SecureStore.deleteItemAsync(safe(k), opts),
 };
-let client: SupabaseClient | null = null;
-function sb(): SupabaseClient {
+let made: { auth: Auth; cloud: Cloud } | null = null;
+function fb() {
   if (!LIVE) throw new Error('not_connected');
-  if (!client) {
-    client = createClient(API_URL, API_KEY, {
-      auth: { storage: Platform.OS === 'web' ? AsyncStorage : keychain, storageKey: 'twopad.session', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
-    });
-    AppState.addEventListener('change', (s) => { if (s === 'active') client?.auth.startAutoRefresh(); else client?.auth.stopAutoRefresh(); });
+  if (!made) {
+    const app = initializeApp({ projectId: PROJECT, apiKey: API_KEY });
+    const auth = initializeAuth(app, { persistence: Platform.OS === 'web' ? browserLocalPersistence : getReactNativePersistence(keychain) });
+    const db = initializeFirestore(app, {});
+    if (LOCAL) { connectAuthEmulator(auth, `http://${LOCAL}:9199`, { disableWarnings: true }); connectFirestoreEmulator(db, LOCAL, 8180); }
+    made = { auth, cloud: new Cloud({ db, uid: () => auth.currentUser?.uid ?? null, uuid: () => Crypto.randomUUID(), send }) };
   }
-  return client;
+  return made;
+}
+/** Alerts go straight to Expo's free push service, which passes them to Apple. A lost alert never blocks a note. */
+function send(p: Push) {
+  if (LOCAL) return;
+  fetch('https://exp.host/--/api/v2/push/send', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(p) }).catch(() => {});
 }
 
 export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
-  const { data, error } = await sb().rpc(fn, args);
-  if (error) throw new Error(error.message || 'network');
-  return data as T;
+  const { auth, cloud } = fb();
+  await auth.authStateReady();
+  return (await cloud.call(fn, args)) as T;
 }
 
 /** Signs in without an email or password, then saves the name the partner will see. */
 export async function signIn(name: string) {
-  const { data } = await sb().auth.getSession();
-  if (!data.session) {
-    const { error } = await sb().auth.signInAnonymously();
-    if (error) throw new Error(error.message);
-  }
-  try {
-    await rpc('set_profile', { p_name: name });
+  const { auth } = fb();
+  await auth.authStateReady();
+  if (auth.currentUser) try {
+    await auth.currentUser.getIdToken(true);
   } catch (e) {
     // The keychain can hold a sign-in for an account that has since been deleted.
-    if (!/foreign key|signed_out|JWT/i.test((e as Error).message)) throw e;
-    await sb().auth.signOut({ scope: 'local' });
-    const { error } = await sb().auth.signInAnonymously();
-    if (error) throw new Error(error.message);
-    await rpc('set_profile', { p_name: name });
+    if (!/user-not-found|user-token-expired|user-disabled|invalid-user-token/.test((e as { code?: string }).code ?? '')) throw e;
+    await leave(auth);
   }
+  if (!auth.currentUser) await signInAnonymously(auth);
+  await rpc('set_profile', { p_name: name });
 }
-export const signOut = () => sb().auth.signOut({ scope: 'local' });
+/** After the data is gone, the account number goes too. */
+export async function forget() {
+  const { auth } = fb();
+  // Google can refuse this for an old sign-in. Then only an unused random number stays behind, with nothing attached.
+  if (auth.currentUser) await deleteUser(auth.currentUser).catch(() => {});
+  await leave(auth).catch(() => {});
+}
 
 /** Calls back whenever anything on the pad changes, while the app is open. */
 export function watch(pad: string, onChange: () => void) {
-  const ch = sb().channel(`pad-${pad}`).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'pads', filter: `id=eq.${pad}` }, onChange).subscribe();
-  return () => { void sb().removeChannel(ch); };
+  let on = true; let stop = () => {}; let again: ReturnType<typeof setTimeout> | undefined; let left = 0;
+  const { auth, cloud } = fb();
+  const listen = () => {
+    if (!on) return;
+    stop();
+    stop = cloud.watch(pad, onChange, () => { again = setTimeout(listen, 30000); });
+  };
+  void auth.authStateReady().then(listen);
+  const back = AppState.addEventListener('change', (s) => {
+    if (s !== 'active') { left ||= Date.now(); return; }
+    if (left && Date.now() - left > 30000) cloud.wake(pad).then(onChange).catch(() => {});
+    left = 0;
+  });
+  return () => { on = false; stop(); clearTimeout(again); back.remove(); };
 }
-
-const bucket = () => sb().storage.from('pad-photos');
-export async function putPhoto(path: string, uri: string) {
-  const bytes = await (await fetch(uri)).arrayBuffer();
-  const { error } = await bucket().upload(path, bytes, { contentType: 'image/jpeg', upsert: false });
-  if (error) throw new Error(error.message);
-}
-export async function photoUrl(path: string) {
-  const { data } = await bucket().createSignedUrl(path, 3600);
-  return data?.signedUrl ?? null;
-}
-export async function removePhoto(path: string) {
-  const { error } = await bucket().remove([path]);
-  if (error) throw new Error(error.message);
-}
-/** Photos are files, so they are removed before the pad itself. Stops with an error if any stay behind. */
-export async function removeAllPhotos(pad: string) {
-  for (;;) {
-    const { data, error } = await bucket().list(pad, { limit: 100 });
-    if (error) throw new Error(error.message);
-    if (!data?.length) return;
-    const gone = await bucket().remove(data.map((f) => `${pad}/${f.name}`));
-    if (gone.error || !gone.data?.length) throw new Error(gone.error?.message ?? 'network');
-  }
-}
+export const photo = (path: string) => fb().cloud.photo(path);
+export const remember = (s: Parameters<Cloud['remember']>[0]) => { if (LIVE) fb().cloud.remember(s); };

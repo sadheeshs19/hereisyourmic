@@ -1,0 +1,88 @@
+rules_version = '2';
+// Who may read and write what in TwoPad. Paste this whole file into Firebase, Firestore Database, Rules.
+// Tested in tests/cloud.test.mjs with Google's own Firestore emulator.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function path(p) { return /databases/$(db)/documents/pads/$(p); }
+    function mine(p) { return request.auth != null && me() in get(path(p)).data.members; }
+    function mineAfter(p) { return request.auth != null && me() in getAfter(path(p)).data.members; }
+    function onlyMine(a, b) { return a.diff(b).affectedKeys().hasOnly([me()]); }
+    function text(s, most) { return s is string && s.size() <= most; }
+
+    // A person's own name, alert address and block list. Nobody else can read them.
+    match /people/{uid} {
+      allow read, delete: if request.auth != null && me() == uid;
+      allow create, update: if request.auth != null && me() == uid
+        && request.resource.data.keys().hasOnly(['name', 'push'])
+        && text(request.resource.data.get('name', ''), 40) && (request.resource.data.get('push', null) == null || text(request.resource.data.push, 200));
+      match /blocked/{other} { allow read, create, delete: if request.auth != null && me() == uid; }
+    }
+
+    // An invite code. You can look one up only by typing it: codes can never be listed.
+    match /codes/{code} {
+      allow get: if request.auth != null;
+      allow create: if mineAfter(request.resource.data.pad) && request.resource.data.owner == me()
+        && request.resource.data.keys().hasOnly(['pad', 'owner', 'ends'])
+        && code.matches('[A-HJ-NP-Z2-9]{6}') && request.resource.data.ends <= request.time + duration.value(8, 'd');
+      allow delete: if resource.data.owner == me() || mineAfter(resource.data.pad);
+    }
+
+    match /pads/{pad} {
+      allow get, list, delete: if request.auth != null && me() in resource.data.members;
+      allow create: if request.auth != null && request.resource.data.members == [me()];
+      // Changing the pad never changes who is on it, or the other person's name and addresses.
+      allow update: if request.auth != null && (me() in resource.data.members ? writes() : joins());
+      function writes() {
+        let a = request.resource.data; let b = resource.data;
+        return a.members == b.members && a.tokens == b.tokens && onlyMine(a.names, b.names) && onlyMine(a.push, b.push) && a.joined == b.joined
+          && text(a.names[me()], 40);
+      }
+      // Joining: one free place, the current code, not run out, and neither person has blocked the other.
+      function joins() {
+        let a = request.resource.data; let b = resource.data; let owner = b.members[0];
+        let code = get(/databases/$(db)/documents/codes/$(b.code)).data;
+        return b.members.size() == 1 && a.members == b.members.concat([me()])
+          && a.diff(b).affectedKeys().hasOnly(['members', 'names', 'tokens', 'push', 'joined', 'code', 'joinedWith', 'rev'])
+          && onlyMine(a.names, b.names) && onlyMine(a.tokens, b.tokens) && onlyMine(a.push, b.push) && onlyMine(a.joined, b.joined)
+          && text(a.names[me()], 40)
+          && a.joinedWith == b.code && a.code == null && code.pad == pad && code.ends > request.time
+          && !exists(/databases/$(db)/documents/people/$(owner)/blocked/$(me()))
+          && !exists(/databases/$(db)/documents/people/$(me())/blocked/$(owner));
+      }
+
+      // Drawings and small pictures, full photos, and pages that have been turned.
+      match /media/{id} { allow read, write: if mine(pad); }
+      match /photos/{id} { allow read, write: if mine(pad); }
+      match /pages/{id} { allow read, write: if mine(pad); }
+
+      // A note for later. The partner cannot read it before its time.
+      match /later/{id} {
+        allow get: if mine(pad) && (resource == null || resource.data.by == me() || resource.data.at <= request.time);
+        allow create: if mine(pad) && request.resource.data.by == me();
+        allow update: if mine(pad) && resource.data.by == me() && request.resource.data.by == me();
+        allow delete: if mine(pad);
+      }
+      // An answer. The partner cannot read it until they have sent their own, and it cannot be changed.
+      match /sealed/{id} {
+        allow get: if mine(pad) && (resource == null || resource.data.by == me() || exists(/databases/$(db)/documents/pads/$(pad)/sealed/$(resource.data.round + '_' + me())));
+        allow create: if mine(pad) && request.resource.data.by == me() && id == request.resource.data.round + '_' + me();
+        allow delete: if mine(pad);
+      }
+    }
+
+    // What a widget shows. The widget has no sign-in, so its address is a long random secret. It cannot be listed.
+    match /widgets/{token} {
+      allow get: if true;
+      allow create, update: if token.size() >= 60 && mineAfter(request.resource.data.pad) && token in getAfter(path(request.resource.data.pad)).data.tokens.values()
+        && (resource == null || resource.data.pad == request.resource.data.pad);
+      allow delete: if mine(resource.data.pad);
+    }
+
+    // Reports can be sent but never read by the app. Look at them in the Firebase console.
+    match /reports/{id} {
+      allow create: if mine(request.resource.data.pad) && request.resource.data.reporter == me() && request.resource.data.at == request.time
+        && text(request.resource.data.reason, 60) && text(request.resource.data.details, 1000);
+    }
+  }
+}

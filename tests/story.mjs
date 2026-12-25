@@ -1,30 +1,27 @@
-// The same story is played on the real SQL and on the demo. Both must behave the same.
-import test from 'node:test';
+// One couple's story, from pairing to leaving. It is played on the demo here, and on the live app's
+// code with the real security rules in cloud.test.mjs. Both must behave the same.
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { DemoDb } from '../src/lib/demo.ts';
 import { gameLine, toWidget } from '../src/lib/rules.ts';
-import { fails, sqlBackend, uid } from './backend.mjs';
-
-const makers = {
-  sql: async () => { const b = await sqlBackend(); return { A: uid(1), B: uid(2), call: b.call, widget: (t) => b.call(null, 'widget_snapshot', { p_token: t }) }; },
-  demo: async () => { const d = new DemoDb(); return { A: 'a', B: 'b', call: async (...x) => d.call(...x) }; },
-};
+const fails = async (p) => { try { await p(); } catch (e) { return e.message; } return 'did not fail'; };
 const S = [{ c: '#000000', w: 10, p: [1, 2, 3, 4] }];
 
-for (const [name, make] of Object.entries(makers)) test(`a couple uses TwoPad (${name})`, async () => {
-  const { A, B, call, widget } = await make();
+export async function couple({ A, B, call, widget, code = /^[A-HJ-NP-Z2-9]{6}$/ }) {
+  let seen = 0;
   const snap = async (u) => {
     const s = await call(u, 'pad_snapshot', { p_pad: pad });
     assert.deepEqual(gameLine(s), s.line, 'the app and the server agree on the game line');
-    if (widget) assert.deepEqual(await widget(s.widgetToken), toWidget(s), 'the widget sees the same thing with the app closed');
+    if (widget) {
+      const w = await widget(s.widgetToken); // the partner's phone writes it, so it is current whenever the partner acted last
+      if (w?.rev === s.pad.rev) { assert.deepEqual(w, JSON.parse(JSON.stringify(toWidget(s))), 'the widget sees the same thing with the app closed'); seen++; }
+    }
     return s;
   };
   await call(A, 'set_profile', { p_name: ' Ana ' });
   await call(B, 'set_profile', { p_name: 'Bo' });
-  const pad = await call(A, 'create_pad', name === 'sql' ? { p_tz: 'Europe/London' } : {});
+  const pad = await call(A, 'create_pad', { p_tz: 'Europe/London' });
   let a = await snap(A);
-  assert.equal(a.me.name, 'Ana'); assert.equal(a.partner, null); assert.match(a.pad.code, /^[A-HJ-NP-Z2-9]{6}$/);
+  assert.equal(a.me.name, 'Ana'); assert.equal(a.partner, null); assert.match(a.pad.code, code);
   assert.match(await fails(() => call(A, 'start_game', { p_pad: pad, p_kind: 'ttt', p_payload: {} })), /no_partner/);
   assert.match(await fails(() => call(B, 'pad_snapshot', { p_pad: pad })), /not_member/);
   assert.deepEqual(await call(B, 'join_pad', { p_code: 'ZZZZZZ' }), { ok: false, why: 'bad_code' });
@@ -118,4 +115,5 @@ for (const [name, make] of Object.entries(makers)) test(`a couple uses TwoPad ($
   await call(B, 'unpair', { p_pad: pad });
   assert.match(await fails(() => call(A, 'pad_snapshot', { p_pad: pad })), /not_member/);
   assert.deepEqual(await call(A, 'my_pads'), []);
-});
+  return seen;
+}

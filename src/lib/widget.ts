@@ -17,7 +17,7 @@ export function feedWidget(s: Snapshot | null, demo: boolean, lock: string) {
   group.set('pad', pad);
   group.set('lock', lock);
   group.set('demo', demo ? '1' : '0');
-  // With these the widget can look for news on its own. In the demo there is nowhere to look.
+  // With these the widget can look for news on its own: one document, at a long secret address. In the demo there is nowhere to look.
   group.set('token', s && !demo ? s.widgetToken : '');
   group.set('api', s && !demo ? API_URL : '');
   group.set('key', s && !demo ? API_KEY : '');

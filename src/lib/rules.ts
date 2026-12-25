@@ -1,12 +1,13 @@
-// Pure rules shared by the app, the demo and the tests. The server has its own copy in
-// supabase/migrations/0001_twopad.sql, and tests/contract.test.mjs checks that the two agree.
+// Pure rules shared by the app, the demo and the tests. What each action does is in engine.ts.
 
 export type Stroke = { c: string; w: number; p: number[] }; // p = x,y,x,y... on a 1000 x 1000 sheet
 export type BlockKind = 'text' | 'check' | 'doodle' | 'photo';
 export type Block = {
   id: string; kind: BlockKind; text: string; done: boolean;
-  data: { strokes?: Stroke[]; thumb?: string; path?: string } | null;
+  data: { strokes?: Stroke[]; thumb?: string; path?: string; /** The live app keeps the drawing or picture in a document of its own. */ kept?: boolean } | null;
   author: string; editor: string; rev: number; at: string; updatedAt: string; releaseAt: string | null;
+  /** The live app has not opened this note for later yet. */
+  sealed?: boolean;
 };
 export type Round = {
   id: string; kind: 'daily' | 'picks'; day: string | null; questions: string[]; startedBy: string; at: string;
@@ -16,14 +17,16 @@ export type GameKind = 'ttt' | 'chain' | 'drawing' | 'quiz';
 export type Game = {
   id: string; kind: GameKind; status: 'active' | 'done'; turn: string | null; winner: string | null; startedBy: string;
   secret: string | null; at: string; updatedAt: string;
-  state: { b?: string; words?: { w: string; by: string }[]; strokes?: Stroke[]; guesses?: string[]; hint?: string; word?: string; score?: number; total?: number };
+  state: { b?: string; words?: { w: string; by: string }[]; strokes?: Stroke[]; guesses?: string[]; hint?: string; word?: string; score?: number; total?: number; kept?: boolean };
 };
 export type Line = { k: 'turn' | 'answered' | 'waiting'; game: GameKind | Round['kind'] };
 export type Person = { id: string; name: string };
 export type Snapshot = {
-  pad: { id: string; code: string | null; since: string | null; theme: string; font: string; paper: string; pack: string; today: string; updatedAt: string };
+  pad: { id: string; code: string | null; since: string | null; theme: string; font: string; paper: string; pack: string; today: string; updatedAt: string; rev: number };
   me: Person; partner: Person | null; widgetToken: string; pageId: string; pages: number;
   blocks: Block[]; rounds: Round[]; games: Game[]; score: { same: number; total: number }; line: Line | null;
+  /** Times of notes the partner has scheduled. What they say is not included. */
+  soon: { id: string; at: string }[];
 };
 export type Page = { id: string; closedAt: string; blocks: Block[] };
 
@@ -42,23 +45,30 @@ export function gameLine(s: Pick<Snapshot, 'games' | 'rounds' | 'me'>): Line | n
 }
 
 export type WidgetData = {
-  v: 1; partner: string | null; theme: string; font: string; paper: string; since: string | null; updatedAt: string | null; by: string | null;
+  v: 1; rev: number; partner: string | null; theme: string; font: string; paper: string; since: string | null; updatedAt: string | null; by: string | null;
   lines: { t: string; c: boolean; d: boolean; m: boolean }[];
   art: { k: 'doodle' | 'photo'; strokes: Stroke[] | null; thumb: string | null } | null;
   line: Line | null;
 };
+/** A widget is small, so a detailed drawing is sent to it with fewer points. */
+export function thin(strokes: Stroke[], most = 1200): Stroke[] {
+  const points = strokes.reduce((n, s) => n + s.p.length / 2, 0);
+  const step = Math.ceil(points / most);
+  if (step <= 1) return strokes;
+  return strokes.map((s) => ({ ...s, p: s.p.filter((_, i) => { const k = i >> 1; return k % step === 0 || k === (s.p.length >> 1) - 1; }) }));
+}
 export function toWidget(s: Snapshot): WidgetData {
   const b = s.blocks.filter((x) => !x.releaseAt);
   const newest = [...b].sort((x, y) => (x.at < y.at ? 1 : -1));
   const last = [...b].sort((x, y) => (x.updatedAt < y.updatedAt ? 1 : -1))[0];
   const art = newest.find((x) => x.kind === 'doodle' || x.kind === 'photo');
   return {
-    v: 1, partner: s.partner?.name ?? null, theme: s.pad.theme, font: s.pad.font, paper: s.pad.paper, since: s.pad.since,
+    v: 1, rev: s.pad.rev, partner: s.partner?.name ?? null, theme: s.pad.theme, font: s.pad.font, paper: s.pad.paper, since: s.pad.since,
     updatedAt: last?.updatedAt ?? null,
     by: last ? (last.editor === s.me.id ? 'You' : s.partner?.name ?? null) : null,
     lines: newest.filter((x) => x.text !== '' && (x.kind === 'text' || x.kind === 'check')).slice(0, 8)
       .map((x) => ({ t: [...x.text].slice(0, 160).join(''), c: x.kind === 'check', d: x.done, m: x.author === s.me.id })),
-    art: art ? { k: art.kind as 'doodle' | 'photo', strokes: art.kind === 'doodle' ? art.data?.strokes ?? null : null, thumb: art.kind === 'photo' ? art.data?.thumb ?? null : null } : null,
+    art: art ? { k: art.kind as 'doodle' | 'photo', strokes: art.kind === 'doodle' && art.data?.strokes ? thin(art.data.strokes) : null, thumb: art.kind === 'photo' ? art.data?.thumb ?? null : null } : null,
     line: s.line,
   };
 }

@@ -20,7 +20,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
-      - run: tests/postgres.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm run test:cloud
   widget:
     runs-on: macos-15-intel
     timeout-minutes: 30

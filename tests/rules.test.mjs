@@ -53,7 +53,7 @@ test('nothing to buy, no keys, no instant-update promises in the app', () => {
   for (const f of files) {
     const t = readFileSync(f, 'utf8');
     assert.doesNotMatch(t, /[$£€₹]\s?\d+[.,]\d\d|premium|paywall|purchase|subscri(?!be\(\))|revenuecat|free trial|upgrade/i, `${f}: TwoPad is free, with nothing to buy`);
-    assert.doesNotMatch(t, /appl_[A-Za-z0-9]{6,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|eyJhbGciOi/, `${f}: no keys in code`);
+    assert.doesNotMatch(t, /appl_[A-Za-z0-9]{6,}|sb_(secret|publishable)_[A-Za-z0-9]{6,}|eyJhbGciOi|AIza[\w-]{30}/, `${f}: no keys in code`);
     assert.doesNotMatch(t, /\b(instantly|instant update|real-time widget|live widget)\b/i, `${f}: iOS decides when widgets refresh`);
   }
 });

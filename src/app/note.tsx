@@ -32,7 +32,7 @@ export default function Note() {
       else { setClash(true); setMsg(r.why === 'gone' ? `${them} removed this note while you were writing. You can add yours as a new note.` : `${them} changed this while you were writing. Theirs is on the pad now. You can add yours next to it.`); }
     } catch (e) { setMsg(say(e)); } finally { setBusy(false); }
   };
-  const remove = () => Alert.alert('Remove this from the pad?', 'It goes for both of you.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Remove', style: 'destructive', onPress: () => void run(() => deleteBlock(id, start.data?.path)) }]);
+  const remove = () => Alert.alert('Remove this from the pad?', 'It goes for both of you.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Remove', style: 'destructive', onPress: () => void run(() => deleteBlock(id)) }]);
   return (
     <Screen close title={mine ? 'Your note' : `From ${them}`}>
       {start.kind === 'doodle' ? <View style={{ aspectRatio: 1, backgroundColor: t.paper, borderRadius: 6 }}><Strokes strokes={start.data?.strokes ?? []} size="100%" dark={t.dark} /></View> : null}

@@ -9,7 +9,5 @@ module.exports = (config) => ({
   colors: { $accent: '#A3174F', $widgetBackground: '#F6CCD6' },
   entitlements: {
     'com.apple.security.application-groups': config.ios.entitlements['com.apple.security.application-groups'],
-    // For WidgetKit push on iOS 26 and later.
-    'aps-environment': 'production',
   },
 });

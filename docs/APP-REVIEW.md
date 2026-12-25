@@ -1,13 +1,13 @@
 # App Review
 
-**Approved by Sadheesh:** submit version 1.0 to App Review, free, with no in-app purchases, China mainland excluded. Only after the checks below, and only once every open declaration has an answer.
+**Do not submit yet.** Sadheesh's latest instruction is to stop before App Review. Version 1.0 is prepared as free, with no in-app purchases, China mainland excluded. Submit only when Sadheesh says so.
 
 ## Order
 
 1. Finish `docs/SETUP.md` and get the build into internal TestFlight.
 2. Verify that build on two iPhones: do everything in the recording list below. Compare the screenshots with it.
 3. Open the three web pages and the invite link on a phone. They must be live.
-4. Check Supabase: not paused, both SQL files run, a test report shows in `reports`. A free project pauses after a week without activity, and a paused server fails review, so open the app daily until Apple decides.
+4. Check Firebase: the published rules match `firebase/firestore.rules`, Usage is far below the daily limits, and a test report shows in `reports`.
 5. Fill in the App Store page from `docs/LAUNCH.md`, upload the ten screenshots, and paste the notes below. "Sign-in required" stays off.
 6. Answer the declarations below. The account holder settles the open ones first.
 7. Check: price Free, China mainland off, no in-app purchases, the right build attached.
@@ -40,7 +40,9 @@
 - User ID: the random account number
 - Device ID: the notification address. Apple does not name this case; declaring it is the careful choice.
 
-### Open: the account holder decides before submitting
+### Decided and still open
+
+Sadheesh accepted the answers proposed here, so rows with a suggestion are settled. Rows 8 and 9 also need a named person and a read of the texts. Rows 1, 2, 4 and 10 have no suggestion, because only the account holder can answer them.
 
 | # | Question | What is unclear | Suggestion |
 |---|---|---|---|
@@ -84,7 +86,7 @@ Enter the review contact's name, email and phone directly in App Store Connect. 
 >
 > WIDGETS: the app asks iOS to refresh when a note arrives, but iOS decides when. The app and its texts say so.
 >
-> USER CONTENT (1.2): people accept rules that forbid abusive content before they start. Tap a partner's note to hide or report it. Settings, Safety has Report, Unpair and Block. The app and the server both refuse threats, abuse and slurs before they are posted, in names, notes, answers and games. Reports are looked at within 24 hours. Contact: snowparkinteractive@gmail.com.
+> USER CONTENT (1.2): people accept rules that forbid abusive content before they start. Tap a partner's note to hide or report it. Settings, Safety has Report, Unpair and Block. The app refuses threats, abuse and slurs before they are posted, in names, notes, answers and games. Reports are looked at within 24 hours. Contact: snowparkinteractive@gmail.com.
 >
 > ACCOUNT DELETION (5.1.1): Settings, Delete my account and shared history. It is immediate.
 >
@@ -123,7 +125,7 @@ Record this on the TestFlight build before submitting, so it is ready if Apple a
 
 - **Purpose and audience:** a shared notepad for two people who already know each other, 13 or older.
 - **How to use it:** the review notes above. No account or password.
-- **Outside services:** Supabase (accounts, pads, photos), Expo and Apple (alerts), Netlify (web pages). No AI, analytics, ads or payments.
+- **Outside services:** Google Firebase (accounts, pads, photos), Expo and Apple (alerts), Netlify (web pages). No AI, analytics, ads or payments.
 - **Regions:** the same everywhere. Not offered in China mainland.
 - **Regulated industry or protected material:** none that we know of; see open item 2.
 - **Devices tested:** fill in the iPhone models and iOS versions really used.
