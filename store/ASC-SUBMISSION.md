@@ -29,7 +29,7 @@ For Muse, to enter in Chrome. App Store Connect app 6849783598, bundle com.snowp
 | Field | Value |
 |---|---|
 | Version | 1.0.0 |
-| Build | **[PENDING]** the newest build made from the current wagling-app branch. Not 3f79aad3, which failed |
+| Build | **2** (EAS build 4321b6af), once App Store Connect has finished processing it |
 | Support URL | https://wagling-puppy.netlify.app/ |
 | Marketing URL | https://wagling-puppy.netlify.app/ (optional) |
 | Export compliance | Already answered in the build (no non-exempt encryption) |
@@ -147,7 +147,7 @@ Notifications are local reminders only and are asked for only when a Plus user t
 ```
 
 ## 8. Open items before submitting
-1. New EAS build. Build 3f79aad3 failed because its provisioning profile lacked Push Notifications. Push is now on for com.snowpark.wagling, so the old profile must be replaced first.
+1. Build 2 must finish on EAS, upload and process: https://expo.dev/accounts/vishhhhhh8/projects/wagling/builds/4321b6af-9514-4082-998f-df5aa9daf4f1
 2. Publish the `site` folder to wagling-puppy.netlify.app. It holds the page for both `/` and `/privacy/`. The live page has no contact address, which Apple requires on the support page, and does not mention the monthly plan.
 3. Monthly price: done, $9.99.
 4. Check China mainland is off for the app itself.
