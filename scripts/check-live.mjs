@@ -83,7 +83,7 @@ const HELP = [
   [/network|unavailable|timeout/, 'Firestore did not answer. Check that the (default) database exists in this project, then try again.'],
 ];
 let bad = null;
-const slow = new Promise((_, no) => { setTimeout(() => no(new Error('network timeout')), 240000).unref(); });
+const slow = new Promise((_, no) => { setTimeout(() => no(new Error('network timeout')), 480000).unref(); });
 try { await Promise.race([run(), slow]); } catch (e) { bad = e; }
 for (const p of people) { // leave nothing behind, also after a failure
   await Promise.race([p.cloud.call('delete_account', {}).catch(() => {}), new Promise((r) => { setTimeout(r, 15000); })]);
