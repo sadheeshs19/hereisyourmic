@@ -91,14 +91,14 @@ Group: Wagling Plus. All three unlock the same features, so put them on the same
 |---|---|---|---|
 | Product ID | com.snowpark.wagling.plus.weekly | com.snowpark.wagling.plus.monthly | com.snowpark.wagling.plus.yearly |
 | US price wanted | $4.99 | **$9.99** | $49.99 |
-| US price in App Store Connect on 25 Dec 2026 | $4.99 (read 24 Dec) | **$12.99: change it** | $49.99 (read 24 Dec) |
+| US price in App Store Connect | $4.99 (read 24 Dec) | $9.99 (reported set in Chrome, 25 Dec) | $49.99 (read 24 Dec) |
 | Free trial | 3 days | 7 days | 7 days |
 | Display name | Wagling Plus Weekly | Wagling Plus Monthly | Wagling Plus Yearly |
 | Description | Full 90-day puppy plan and all reminders | Full access to Wagling Plus, billed monthly. | Full 90-day puppy plan and all reminders |
 | Status | Ready to Submit | **Missing Metadata** (no review screenshot) | Ready to Submit |
 | Review screenshot | store/subscriptions/weekly-review-1320x2868.png | store/subscriptions/monthly-review-1320x2868.png | store/subscriptions/yearly-review-1320x2868.png |
 
-- Monthly: set the US price to $9.99 and let Apple recalculate every other country from it. Leave China mainland off.
+- Monthly: check the other countries were recalculated from $9.99 too. Leave China mainland off.
 - Upload all three review screenshots. Monthly has none. Weekly and yearly hold an image uploaded before the paywall had a monthly plan.
 - On the version page, under "In-App Purchases and Subscriptions", select all three so they go to review with the app.
 
@@ -127,9 +127,9 @@ Medical or treatment information: None. Health or wellness topics: No (the healt
 | Field | Value |
 |---|---|
 | Sign-in required | No |
-| First and last name | **[SADHEESH TO GIVE]** |
-| Phone | **[SADHEESH TO GIVE]** |
-| Email | **[SADHEESH TO CONFIRM]** suggested: snowparkinteractive@gmail.com |
+| First and last name | Confirmed by Sadheesh, 25 Dec 2026 (kept out of this public file) |
+| Phone | Confirmed by Sadheesh, 25 Dec 2026 (kept out of this public file) |
+| Email | Same address as on the support page (`site/index.html`) |
 
 Notes:
 ```text
@@ -148,8 +148,8 @@ Notifications are local reminders only and are asked for only when a Plus user t
 
 ## 8. Open items before submitting
 1. New EAS build. Build 3f79aad3 failed because its provisioning profile lacked Push Notifications. Push is now on for com.snowpark.wagling, so the old profile must be replaced first.
-2. Publish `site/index.html` to wagling-puppy.netlify.app, at both `/` and `/privacy/`. The live page has no contact address, which Apple requires on the support page, and does not mention the monthly plan.
-3. Monthly price to $9.99 in App Store Connect.
+2. Publish the `site` folder to wagling-puppy.netlify.app. It holds the page for both `/` and `/privacy/`. The live page has no contact address, which Apple requires on the support page, and does not mention the monthly plan.
+3. Monthly price: done, $9.99.
 4. Check China mainland is off for the app itself.
 5. On TestFlight: the paywall shows $4.99, $9.99 and $49.99, a sandbox purchase unlocks Plus, Restore works, and a reminder arrives.
 6. Check that the Paid Apps agreement, tax and banking are active, and the EU trader status is filled in.
