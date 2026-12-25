@@ -1,13 +1,10 @@
 # Setting up TwoPad
 
-Everything here needs your own accounts. Done so far: the bundle ID `com.snowpark.twopad` with Push Notifications, and the App Store Connect record 6852042692. The app runs without any of it in demo mode, with Robin, a pretend partner.
+Everything here needs your own accounts. Done so far: the bundle ID `com.snowpark.twopad` with Push Notifications, the App Store Connect record 6852042692, the Expo project, and the Firebase project `twopad-ce705` (Spark plan, Mumbai) with anonymous sign-in and the rules published. The app runs without any of it in demo mode, with Robin, a pretend partner.
 
 ## A. See it on your iPhone first (no server, no store)
 
-1. Create the Expo project. This adds a `projectId` to `app.json`; commit that change.
-```bash
-npx eas-cli@latest init
-```
+1. The Expo project exists: `@vishhhhhh8/twopad`. Its `projectId` is in `app.json`.
 2. Make a private test build. Expo asks you to sign in to Apple and register your iPhone. Say yes when it offers to create the App Group and the three identifiers: `com.snowpark.twopad`, `com.snowpark.twopad.widget` and `com.snowpark.twopad.notify`.
 ```bash
 npx eas-cli@latest build --platform ios --profile demo
@@ -74,9 +71,9 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 ```
 Before building, Expo plays two people and a stranger on your real Firebase project: pairing, sync, the daily reveal, every game, widget data, block, unpair and delete. If anything fails, the build stops and says which step in B to fix. So a store build without a working backend cannot be made. The test people are erased afterwards.
 
-To run the same check on its own, with both values from B in your environment:
+To run the same check on its own, with the values saved in Expo:
 ```bash
-npm run check:live
+npx eas-cli@latest env:exec production 'npm run check:live'
 ```
 
 The build also stops if a Firebase value from B is missing. The upload goes to TestFlight only. It does not submit the app to App Review. Then, in App Store Connect, TestFlight, add an **internal** group with yourself and the second tester.

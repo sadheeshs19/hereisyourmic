@@ -39,6 +39,7 @@
       "expo-system-ui",
       "@react-native-community/datetimepicker",
       "@bacons/apple-targets"
-    ]
+    ],
+    "extra": { "eas": { "projectId": "54a2d5c5-8632-496c-9321-2aeb6b3b0831" } }
   }
 }
