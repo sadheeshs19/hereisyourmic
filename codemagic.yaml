@@ -1,0 +1,41 @@
+workflows:
+  twopad-ios:
+    name: TwoPad iOS TestFlight
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic-asc
+    environment:
+      node: 22
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.snowpark.twopad
+      vars:
+        BUNDLE_ID: com.snowpark.twopad
+        APP_STORE_APPLE_ID: 6852042692
+        XCODE_WORKSPACE: ios/TwoPad.xcworkspace
+        XCODE_SCHEME: TwoPad
+    scripts:
+      - name: Install dependencies
+        script: npm ci --legacy-peer-deps
+      - name: Expo prebuild iOS
+        script: npx expo prebuild --platform ios --no-install
+      - name: Install CocoaPods dependencies
+        script: cd ios && pod install
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          cd ios
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
+          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+      - name: Build IPA for distribution
+        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
