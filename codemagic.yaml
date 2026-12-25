@@ -11,7 +11,10 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.snowpark.twopad
+      groups:
+        - twopad_firebase # holds EXPO_PUBLIC_FIREBASE_API_KEY
       vars:
+        EXPO_PUBLIC_FIREBASE_PROJECT_ID: twopad-ce705
         BUNDLE_ID: com.snowpark.twopad
         APP_STORE_APPLE_ID: 6852042692
         XCODE_WORKSPACE: ios/TwoPad.xcworkspace
@@ -19,6 +22,8 @@ workflows:
     scripts:
       - name: Install dependencies
         script: npm ci --legacy-peer-deps
+      - name: Two people use the real backend (a demo-only app is never built)
+        script: EAS_BUILD_PROFILE=production npm run eas-build-post-install
       - name: Expo prebuild iOS
         script: npx expo prebuild --platform ios --no-install
       - name: Install CocoaPods dependencies
