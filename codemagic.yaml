@@ -30,7 +30,7 @@ workflows:
       - name: Install CocoaPods dependencies
         script: cd ios && pod install
       - name: Set up code signing settings on Xcode project
-        script: xcode-project use-profiles
+        script: xcode-project use-profiles --project ios/TwoPad.xcodeproj
       - name: Increment build number
         script: |
           cd ios
