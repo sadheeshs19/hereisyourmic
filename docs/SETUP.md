@@ -52,9 +52,9 @@ Created: Apple ID 6852042692, `TwoPad: Couples Shared Notepad`, bundle ID `com.s
 
 ## E. Web pages
 
-The app links to `https://twopad.netlify.app`. Whether that address is free has not been checked. If you use another one, change `SITE` in `src/lib/legal.ts`.
+The app links to `https://twopad.netlify.app`, which is live. If you ever use another address, change `SITE` in `src/lib/legal.ts`.
 
-1. Create a Netlify site from the `site` folder.
+1. Done: Netlify publishes the `site` folder from its production branch, `twopad-app`.
 2. Read the privacy policy and terms. They are drafts, not legal advice.
 3. Make sure `snowparkinteractive@gmail.com` is read daily: the terms promise a look at reports within 24 hours.
 

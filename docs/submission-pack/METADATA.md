@@ -87,7 +87,7 @@ App Store Connect adds the © itself. The name must be the owner of the rights: 
 | Release | Manual |
 | Bundle ID, SKU, Apple ID | `com.snowpark.twopad`, `twopad`, `6852042692` |
 
-The web addresses are not live yet: see BLOCKERS.md.
+The support, privacy and terms addresses are live, checked on 25 December 2026.
 
 ## Counts
 

@@ -9,7 +9,7 @@ Version 1.0.0, prepared 25 December 2026. **Nothing has been submitted to Apple.
 | [DECLARATIONS.md](DECLARATIONS.md) | App privacy, age rating, encryption, content rights and the rest |
 | [BLOCKERS.md](BLOCKERS.md) | What must be done before submitting |
 | [screenshots/iphone-6.9](screenshots/iphone-6.9) | Ten pictures |
-| [`/site`](../../site), [`/netlify.toml`](../../netlify.toml) | The web pages, ready to deploy |
+| [`/site`](../../site), [`/netlify.toml`](../../netlify.toml) | The web pages, live on Netlify |
 
 ## Screenshots, in upload order
 
@@ -32,11 +32,13 @@ All are 1320 x 2868 PNG without transparency, the 6.9-inch iPhone size. TwoPad i
 
 ## Web pages
 
-| Page | Address once deployed |
+| Page | Live address |
 |---|---|
 | Support | `https://twopad.netlify.app/` |
 | Privacy policy | `https://twopad.netlify.app/privacy.html` |
 | Terms | `https://twopad.netlify.app/terms.html` |
 | Invite link | `https://twopad.netlify.app/join.html` |
 
-They are not live yet. See [BLOCKERS.md](BLOCKERS.md).
+All four loaded on 25 December 2026, with the same text as `/site`. `/privacy`, `/terms` and `/join` work too, and `/support` leads to the support page.
+
+Netlify publishes the `site` folder from its production branch, `twopad-app`.
