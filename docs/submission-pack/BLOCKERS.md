@@ -5,7 +5,7 @@ Not for pasting. Submit only when Sadheesh says so.
 ## 1. Web pages
 
 - [ ] Read `site/privacy.html` and `site/terms.html`. They are drafts, not legal advice.
-- [ ] Put the `site` folder on Netlify as `twopad.netlify.app`. If that name is taken, change `SITE` in `src/lib/legal.ts` and the addresses in this pack before building.
+- [ ] Deploy them. In Netlify: Add new project, Import an existing project, GitHub, this repository, branch `twopad-app`. `netlify.toml` fills in the rest. Then Project configuration, Change project name, `twopad`. On 25 December 2026 Netlify answered "Not Found" there, so the name looks free. If it is taken, change `SITE` in `src/lib/legal.ts` and the addresses in this pack before building.
 - [ ] Open the support, privacy, terms and invite pages on a phone.
 
 ## 2. The build
