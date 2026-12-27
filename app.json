@@ -15,7 +15,8 @@
         "ITSAppUsesNonExemptEncryption": false,
         "UIRequiresFullScreen": true,
         "CFBundleDevelopmentRegion": "en"
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.snowpark.melopiano",
@@ -37,7 +38,8 @@
             "backgroundColor": "#150e2e"
           }
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "owner": "vishhhhhh8"
   }

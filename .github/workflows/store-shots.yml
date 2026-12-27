@@ -1,0 +1,22 @@
+# Renders Melo Piano's App Store screenshots from the lessons page.
+name: Melo Piano store screenshots
+on:
+  push:
+    branches: [melo-shots]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-web.mjs
+      - run: npm i playwright@1.49.1 --no-save --no-package-lock --legacy-peer-deps --ignore-scripts && npx playwright install --with-deps chromium
+      - run: node store/shots.mjs
+      - name: Save the pictures to the branch
+        run: |
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add -f store/out/*.png && git commit -m "Rendered screenshots [skip ci]" && git push
