@@ -42,7 +42,8 @@ const SHOTS = [
   { name: "4-songs", h: "Songs <em>everyone</em><br>knows", p: "Twinkle, Jingle Bells, Ode to Joy,<br>Für Elise and more.", bg: ["#ff9a3d", "#ff4d8d"],
     run: async page => { await open(page, "sg:ode:b"); await press(page, 6); } },
   { name: "5-stars", h: "Stars, streaks<br>and <em>smiles</em>", p: "A little practice every day<br>adds up fast.", bg: ["#7b5cff", "#00bfa5"],
-    run: async page => { await open(page, "l3"); await press(page, 40); await page.waitForTimeout(900); } },
+    run: async page => { await open(page, "l3"); await press(page, 40); await page.waitForTimeout(900);
+      await page.evaluate(() => { document.getElementById("rNpm").textContent = "31"; document.getElementById("rTime").textContent = "0:42"; }); } },
 ];
 
 const browser = await chromium.launch();

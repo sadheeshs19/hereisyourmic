@@ -88,6 +88,7 @@
     if(needsPlus(l)){ post({type:"paywall", from:id}); return; }
     _open(id);
     if(!L || L.guide) return;
+    if(L.song) $("lessonTitle").textContent = L.group + " · " + L.title;
     stage.classList.add("show-tip");
     const first = L.steps && L.steps.find(s=>s.notes && s.notes.length);
     const ms = first ? first.notes.map(n=>n.midi) : [60];

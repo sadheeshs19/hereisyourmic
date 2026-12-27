@@ -110,6 +110,11 @@ body{background:var(--page) fixed;background-color:var(--bg);min-height:100vh;
   .stage-head h2{order:1;flex-basis:calc(100% - 110px)}
   .stage-head .speed,.stage-head .btn{order:2}
   .tip{font-size:13px;padding:10px 14px}
+  #stage .tip{display:none}
+  #stage.show-tip .tip{display:block}
+  .tipbtn{display:inline-flex!important}
+  .stats{font-size:12px;margin-bottom:6px}
+  .stats b{font-size:15px}
   .hands{height:150px}
   .kb{height:200px;min-width:calc(var(--whites, 29) * 44px)}
 }
