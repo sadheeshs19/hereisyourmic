@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Melo Piano",
+    "slug": "melo-piano",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "scheme": "melopiano",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#fff6ee",
+    "ios": {
+      "bundleIdentifier": "com.snowpark.melopiano",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIRequiresFullScreen": true,
+        "CFBundleDevelopmentRegion": "en"
+      }
+    },
+    "android": {
+      "package": "com.snowpark.melopiano",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#8b5cf6"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 150,
+          "backgroundColor": "#fff6ee",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#150e2e"
+          }
+        }
+      ]
+    ],
+    "owner": "vishhhhhh8"
+  }
+}

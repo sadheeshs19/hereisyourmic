@@ -1,0 +1,94 @@
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--accent)"/><rect x="7" y="7" width="4" height="16" rx="1.5" fill="#fff"/><rect x="13" y="7" width="4" height="16" rx="1.5" fill="#fff"/><rect x="19" y="7" width="4" height="16" rx="1.5" fill="#fff"/><rect x="10" y="7" width="3" height="9" rx="1" fill="var(--accent)"/><rect x="16.5" y="7" width="3" height="9" rx="1" fill="var(--accent)"/></svg>
+      <h1>Fingerwise Piano</h1>
+    </div>
+    <div class="controls">
+      <button class="chip" id="installBtn" type="button" hidden>⬇ Install app</button>
+      <button class="chip" id="midiBtn" type="button"><span class="dot"></span><span id="midiTxt">Connect MIDI keyboard</span></button>
+      <button class="chip" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+      <button class="chip" id="octBtn" type="button" aria-pressed="false" title="Count the right note in any octave">Exact octave only</button>
+    </div>
+  </div>
+  <p class="midi-note" id="midiNote"></p>
+
+  <!-- Lesson list -->
+  <section id="home">
+    <div class="banner" id="banner" hidden></div>
+    <p class="intro">Keep your eyes on the screen. The next key lights up in the colour of the finger that plays it, and the hands below show the same finger. You only move on when you hit the right key.</p>
+    <div id="nextBox"></div>
+    <div id="againBox"></div>
+    <div class="legend" id="legend"></div>
+    <div id="groups"></div>
+  </section>
+
+  <!-- Reading guide -->
+  <section id="guide" hidden>
+    <div class="stage-head">
+      <button class="back" id="gBack" type="button">← Lessons</button>
+      <h2 id="gTitle"></h2>
+    </div>
+    <div class="guide-body" id="gBody"></div>
+    <div class="startrow"><button class="btn" id="gDone" type="button">Got it, next lesson →</button></div>
+  </section>
+
+  <!-- Practice -->
+  <section id="stage" hidden>
+    <div class="stage-head">
+      <button class="back" id="backBtn" type="button">← Lessons</button>
+      <h2 id="lessonTitle"></h2>
+      <span class="speed" id="speedBox" title="Practice speed: Listen and the clicks follow it">
+        <button class="sbtn" id="slowerBtn" type="button" aria-label="Slower">−</button>
+        <span class="stxt"><small>Speed</small><b id="speedTxt">60%</b></span>
+        <button class="sbtn" id="fasterBtn" type="button" aria-label="Faster">+</button>
+      </span>
+      <button class="btn ghost" id="listenBtn" type="button">▶ Listen</button>
+      <button class="btn ghost" id="restartBtn" type="button">Restart</button>
+    </div>
+    <div class="tip" id="lessonTip"></div>
+    <div class="startrow" id="startRow" hidden>
+      <span class="modes" role="group" aria-label="How to practise">
+        <button class="mode" id="modeLearn" type="button">At my pace</button>
+        <button class="mode" id="modeClicks" type="button">With the clicks</button>
+      </span>
+      <button class="btn" id="startBtn" type="button" hidden>▶ Start</button>
+      <span class="beatdots" id="beatDots"></span>
+      <span class="tempo" id="tempoTxt"></span>
+    </div>
+    <div class="stats" id="stats">
+      <span><b id="sAcc">100</b><span id="sAccL">% accuracy</span></span>
+      <span><b id="sNpm">0</b><span id="sNpmL">notes / min</span></span>
+      <span><b id="sErr">0</b>mistakes</span>
+      <span><b id="sProg">0/0</b>steps</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="line" id="line" aria-live="polite"></div>
+    <div class="hands-wrap">
+      <div class="caption" id="caption"></div>
+      <svg class="hands" id="hands" viewBox="0 0 640 250" role="img" aria-label="Left and right hand with numbered fingers"></svg>
+    </div>
+    <div class="kb-scroll" id="kbScroll"><div class="kb" id="kb"></div></div>
+    <p class="kb-hint">No keyboard plugged in? Tap the keys, or use your computer keys: <kbd>Z</kbd>–<kbd>B</kbd> for the left-hand C to G, <kbd>A</kbd>–<kbd>K</kbd> for middle C up to the next C.</p>
+  </section>
+</div>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="result" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <h3 id="rTitle">Lesson complete</h3>
+    <div class="big" id="rStars"></div>
+    <p id="rMsg"></p>
+    <div class="grid">
+      <div><b id="rAcc"></b><span id="rAccL">accuracy</span></div>
+      <div><b id="rNpm"></b><span id="rNpmL">notes per minute</span></div>
+      <div><b id="rErr"></b><span>mistakes</span></div>
+      <div><b id="rTime"></b><span>time</span></div>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" id="rHome" type="button">Lessons</button>
+      <button class="btn ghost" id="rAgain" type="button">Try again</button>
+      <button class="btn" id="rNext" type="button">Next lesson →</button>
+    </div>
+  </div>
+</div>
