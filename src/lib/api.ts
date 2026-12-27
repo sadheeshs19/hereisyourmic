@@ -6,6 +6,8 @@ import type { MealResult } from './nutrition';
 // With no server address, the app runs in demo mode with sample results so the whole flow can be tried.
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || '').replace(/\/$/, '');
 export const DEMO = !API_URL;
+// That address belongs to someone else's app. Never send photos there.
+if (API_URL.includes('bocado-calorias')) throw new Error('EXPO_PUBLIC_API_URL points at a site we do not own');
 
 export type StartResult =
   | { ok: true; id: string; freeLeft?: number }

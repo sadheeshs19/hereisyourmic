@@ -26,7 +26,7 @@ With no `EXPO_PUBLIC_API_URL` the app runs in demo mode with sample results.
 
 ## Going live
 1. Owner approves the AI cost. Claude API account with prepaid credit (console.anthropic.com), API key.
-2. Deploy `server/` to Netlify as site `bocado-calorias` (base directory `server`). The team must be on a credit-based plan (Free is enough): the analysis runs in a background function, which the older Free, Starter and Pro plans do not have.
+2. Deploy `server/` to Netlify as site `snowpark-bocado` (base directory `server`). **Claim this site name before building the app.** If it is taken, choose another and replace it in `eas.json`, `src/lib/legal.ts` and `store/ASC-es-MX.md`. Never use `bocado-calorias.netlify.app`: it belongs to a different app, and builds pointed there would send it people's photos. The team must be on a credit-based plan (Free is enough): the analysis runs in a background function, which the older Free, Starter and Pro plans do not have.
 3. Netlify environment variables: `ANTHROPIC_API_KEY`, `BOCADO_MODEL`, `RC_SECRET_KEY` (RevenueCat secret key, v1; without it paying users are treated as free). Optional: `MAX_DAILY_SCANS` (500), `INTERNAL_SECRET`, `FREE_SCANS`, `PRO_DAILY_LIMIT`, `TRIAL_DAILY_LIMIT`, `IP_FREE_DAILY`.
 4. Without `ANTHROPIC_API_KEY` the legal pages still work, and the app answers "El análisis no está disponible ahora" and offers adding by hand. Do not submit to review in that state.
 5. TestFlight, signed in to Expo as the project owner: `eas init` once (it writes the project ID to `app.json`, commit it), then `eas build -p ios --profile production --auto-submit`. The RevenueCat public key is already in `eas.json`.

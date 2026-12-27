@@ -7,8 +7,9 @@ App Apple ID `6850249606`, bundle ID `com.snowpark.bocado`. Copy each block as i
 
 ## Before submitting
 
+- [ ] The Netlify site `snowpark-bocado` is created in Sadheesh's own account. Every web address below depends on it. (`bocado-calorias.netlify.app` belongs to another app; do not use it.)
 - [ ] Sadheesh approves the AI cost, and the server is live with its keys. Without this the photo analysis fails in review.
-- [ ] https://bocado-calorias.netlify.app/privacy.html and /support.html open in a browser.
+- [ ] https://snowpark-bocado.netlify.app/privacy.html and /support.html open in a browser.
 - [ ] A build is uploaded, and a photo, a text analysis, a purchase and a restore all work in TestFlight.
 - [ ] Sadheesh confirms the prices, the age rating and the privacy answers below.
 - [ ] Paid Apps Agreement, tax and banking are active (Business section).
@@ -41,7 +42,7 @@ Macros con foto de tu comida
 
 **Privacy Policy URL**
 ```
-https://bocado-calorias.netlify.app/privacy.html
+https://snowpark-bocado.netlify.app/privacy.html
 ```
 
 ## Version 1.0
@@ -82,7 +83,7 @@ Bocado Pro es una suscripción anual o semanal. El plan anual incluye 3 días de
 Las calorías y los macros son estimaciones y pueden no ser exactas. Bocado no es un producto médico, no detecta alérgenos y no sustituye el consejo de un médico o nutricionista. Las fuentes de los cálculos están en Ajustes > Cómo calculamos y fuentes.
 
 Términos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Política de privacidad: https://bocado-calorias.netlify.app/privacy.html
+Política de privacidad: https://snowpark-bocado.netlify.app/privacy.html
 ```
 
 **Keywords**
@@ -93,8 +94,8 @@ dieta,nutricion,proteina,carbohidratos,bajar,peso,adelgazar,kcal,alimentos,salud
 
 | Field | Value |
 |---|---|
-| Support URL | https://bocado-calorias.netlify.app/support.html |
-| Marketing URL | https://bocado-calorias.netlify.app/ |
+| Support URL | https://snowpark-bocado.netlify.app/support.html |
+| Marketing URL | https://snowpark-bocado.netlify.app/ |
 | Version | 1.0.0 |
 | Copyright | 2026 Snow Park Interactive |
 | What's New | not shown for a first version |
