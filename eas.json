@@ -14,12 +14,17 @@
       "autoIncrement": true,
       "ios": {
         "resourceClass": "default"
+      },
+      "env": {
+        "EXPO_PUBLIC_RC_IOS_KEY": "appl_xtraQpruQfgTmrMpJaSYmdHMcXe"
       }
     }
   },
   "submit": {
     "production": {
-      "ios": {}
+      "ios": {
+        "ascAppId": "6852838774"
+      }
     }
   }
 }

@@ -38,6 +38,8 @@ def check(ipa):
     # the page is one long string; Hermes keeps strings with non-ASCII letters as UTF-16
     if not any(m.encode(enc) in js for enc in ('utf-8', 'utf-16-le') for m in ['sg:elise']):
         bad.append('the lessons page is not in the app')
+    if b'appl_' not in js and 'appl_'.encode('utf-16-le') not in js:
+        bad.append('the RevenueCat key is not in the app (EXPO_PUBLIC_RC_IOS_KEY)')
     if bad:
         os.rename(ipa, ipa + '.rejected')
         sys.exit('Do not upload this build:\n- ' + '\n- '.join(bad))

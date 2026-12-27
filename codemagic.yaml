@@ -11,6 +11,9 @@ workflows:
       node: 22
       xcode: latest
       cocoapods: default
+      vars:
+        # Public RevenueCat SDK key; it ships inside the app.
+        EXPO_PUBLIC_RC_IOS_KEY: appl_xtraQpruQfgTmrMpJaSYmdHMcXe
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.snowpark.melopiano
